@@ -1,6 +1,6 @@
 # Reflexion
 
-> Stand: 2026-12-05. Zahlen der neuen Pipeline aus PR #58 (#51), Validierung 01.04. bis 31.08.2026, 152 Tage, identische Viertelstunden. Wird nach dem Test (#53) und der Auswertung von ENTSO-E (#37) ergänzt und beim Umbau von `docs/` (#42) zu `06_reflection.md`.
+> Stand: 2026-12-10. Zahlen der neuen Pipeline aus PR #58 (#51), Validierung 01.04. bis 31.08.2026, 152 Tage, identische Viertelstunden. Wird nach dem Test (#53) ergänzt.
 
 ## 1. Negative Ergebnisse
 
@@ -78,7 +78,8 @@ Details in #25.
 
 ### Fehlende Informationen
 
-- Last- und Erzeugungsprognosen sowie Day-Ahead-Preise von ENTSO-E sind erhoben, aber noch nicht ausgewertet (#37)
+- Last- und Erzeugungsprognosen sowie Day-Ahead-Preise werden seit Dezember 2026 täglich erhoben (#37). Laut Teamentscheid vom 10.12.2026 fliessen sie in kein Modell mehr ein, weil die Zeit bis zur Abgabe zu knapp ist
+- Der fachlich stärkste Wert, der Schweizer Day-Ahead-Preis von D, gilt laut Preisformel, wenn weder aFRR noch mFRR abgerufen wurden. Er erscheint aber erst um 11:10, zehn Minuten nach unserem Prognosezeitpunkt, und ist deshalb ausgeschlossen
 - Was die Richtung bestimmt, entsteht erst nach D−1 11:00 (Intraday-Handel, aktuelle Systembilanz)
 
 ## 3. Lehren
@@ -112,7 +113,7 @@ Details in #25.
 
 ## 4. Ausblick
 
-- ENTSO-E (#37) vor dem Freeze auswerten, weil danach kein Modell mehr geändert wird
+- Die Daten aus #37 in einem Modell prüfen, zuerst die Day-Ahead-Preise von D−1 (Feature-Set B5)
 - Den Test auf September und Oktober genau einmal laufen lassen (#53)
 - Den Wert der Richtung für das Regime-Modell in der neuen Pipeline nachrechnen
 - Prüfen, ob die Muster nach der Umstellung auf Viertelstunden stabil bleiben

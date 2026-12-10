@@ -1,6 +1,31 @@
 # energy_price_prediction
 CDS1 Balance Energy Price Prediction Challenge
 
+## Management Summary
+
+**Ziel:** Am Vortag um 11:00 (D−1) den Schweizer Ausgleichsenergiepreis für alle 96 Viertelstunden des Liefertags D vorhersagen, mit P10, P50 und P90 als Unsicherheitsmass pro Viertelstunde. Weil seit 01.01.2026 das Einpreissystem gilt, verwenden wir nur Daten ab 2026 ([Domäne](docs/overview.md), [Owner-Entscheide](docs/meetings/2026-10-01_owner.md)).
+
+**Vorgehen:**
+
+- **Daten:** Swissgrid-Preise und Systembilanz bis D−2, ECMWF-Wetterprognosen des Laufs D−2 18 UTC, Feiertage nach Kanton und Stauseen. Für jede Quelle ist belegt, was um D−1 11:00 bekannt ist, und Tests verhindern Data Leakage ([`data.md`](docs/data.md)). Last- und Day-Ahead-Preise (#37) werden seit Dezember 2026 täglich erhoben, fliessen aber in kein Modell mehr ein
+- **Bewertung:** Hauptmetrik ist der mittlere Pinball-Loss über P10, P50 und P90, dazu MAE von P50, Abdeckung und Bandbreite ([`evaluation.md`](docs/evaluation.md)). Massstab ist eine Referenz aus den Preisen derselben Viertelstunde der letzten 56 Tage
+- **Pipeline:** tägliches Walk-forward mit Training bis D−2, Auswahl auf der Validierung April bis August, Test September und Oktober im Code gesperrt und genau einmal ausgewertet ([`training_pipeline.md`](docs/training_pipeline.md))
+
+**Ergebnis** auf der Validierung 01.04. bis 31.08.2026 (152 Tage, ct/kWh, tiefer ist besser, alle Modelle in der [Modellübersicht](docs/models/README.md)):
+
+| Modell | Pinball | gegenüber Referenz [95 %] | MAE P50 | Abdeckung 80 % |
+|---|---|---|---|---|
+| Referenz (letzte 56 Tage) | 3.301 | Massstab | 9.943 | 76.2 % |
+| Baseline B2 (Kalender und Sonne) | 3.248 | −1.6 % (−0.105 bis +0.003) | 9.793 | 76.9 % |
+| Gradient Boosting | 3.202 | −3.0 % (−0.152 bis −0.044) | 9.773 | 76.1 % |
+| Gradient Boosting, kalibriert | **3.190** | **−3.4 % (−0.172 bis −0.050)** | 9.773 | 80.3 % |
+
+- **Der Mehrwert liegt im Band, nicht im Median:** Der MAE sinkt nur von 9.943 auf 9.773. Die Kalibrierung hebt die Abdeckung des Bands P10 bis P90 von 76.1 % auf 80.3 % und senkt dabei den Pinball-Loss
+- **Die Richtung ist am Vortag kaum vorhersagbar:** Der Sprung zwischen Preis A (short) und Preis B (long) treibt den Preis am stärksten, ist um D−1 11:00 aber weitgehend offen. Das Regime-Modell short/long bringt deshalb keinen Vorteil
+- **Vergangene Preise helfen nicht:** Preisniveau und Systembilanz bis D−2 verschlechtern das Quantil-LASSO
+
+**Grenzen:** Die Validierungszahlen sind leicht optimistisch, weil jedes Modell das beste von bis zu 48 Kandidaten ist. Der einmalige Test auf September und Oktober ist noch offen (#53). Die Daten decken nur Frühling bis Herbst ab, und seit 04.11.2026 wird der Schweizer Day-Ahead-Markt in Viertelstunden gehandelt. Negative Ergebnisse, Grenzen und Lehren stehen in der [Reflexion](docs/reflection.md).
+
 How models are trained, selected and compared: **[`docs/training_pipeline.md`](docs/training_pipeline.md)**.
 
 ## Documentation
@@ -13,6 +38,7 @@ How models are trained, selected and compared: **[`docs/training_pipeline.md`](d
 | [`docs/training_pipeline.md`](docs/training_pipeline.md) | **Training pipeline:** daily walk-forward, windows, selection on the validation months, comparison, locked test period, commands |
 | [`docs/evaluation.md`](docs/evaluation.md) | Forecast output (P10, P50, P90), metrics (mean pinball loss, MAE, coverage, width), reference and backtest, with reasons derived from the data (notebook chapter 1.4); code in `src/energy_price/metrics.py` |
 | [`docs/metric.md`](docs/metric.md) | Replaced by `docs/evaluation.md`, kept as a pointer |
+| [`docs/reflection.md`](docs/reflection.md) | Reflection: negative results, limits, lessons learned and outlook |
 | [`docs/project_management.md`](docs/project_management.md) | Kanban workflow, WIP limits, Definition of Ready/Done, labels, rituals |
 | [`docs/models/README.md`](docs/models/README.md) | Model structure: one folder per model, shared backtest, how to start a new model from the template |
 | [`docs/models/baseline_model.md`](docs/models/baseline_model.md) | Baseline: linear quantile regression against a historical reference, backtest and results |

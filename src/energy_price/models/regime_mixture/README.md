@@ -52,7 +52,11 @@ Ein Modell, das zuerst schätzt, ob die Regelzone short oder long ist, und den P
 
 „B2“ in diesen Grafiken ist B2 zum Zeitpunkt der Auswahl (`expanding`), das gewählte B2 ist jetzt `rolling_90d`.
 
-## 5. Belege
+## 5. Entscheid
+
+**Nicht übernommen**, weil das Modell weder gegenüber B2 (+0.004, 95 %: −0.017 bis +0.032) noch gegenüber der Referenz (−0.049, 95 %: −0.108 bis +0.025) gesichert besser ist und dafür 27 statt 3 Schätzungen je Fit braucht. Die Trennung nach Richtung lohnt sich nur, wenn die Richtung bekannt ist. Um D−1 11:00 ist sie aber kaum vorhersagbar ([Reflexion](../../../../docs/reflection.md#das-regime-modell-wird-nicht-übernommen)). Für eine kurzfristige Prognose mit Intraday-Daten bleibt der Ansatz der vielversprechendste.
+
+## 6. Belege
 
 - **Code:** `src/energy_price/models/regime_mixture/model.py`, `src/energy_price/models/regime_mixture/diagnostics.py`, Label in `src/energy_price/features/dataset.py`
 - **Tests:** `tests/test_regime_mixture.py`, Label in `tests/test_features_dataset.py`
