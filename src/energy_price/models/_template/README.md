@@ -21,7 +21,7 @@
 ## 3. Vorgehen
 
 - **Modell:** <Verfahren in einem Satz>
-- **Features:** <Feature-Set B1 bis B4 oder neue Blöcke, mit Datenquelle>
+- **Features:** <Feature-Set B1 bis B6 oder neue Blöcke, mit Datenquelle>
 - **Auswahl:** `GRID` <Settings ohne Fenster>, jedes mit den Fenstern aus `WINDOWS` (Standard `expanding`, `rolling_56d`, `rolling_90d`) und ihrem Mittel `window_mean`. Beispiel: 4 Settings × 3 Fenster + 4 Mittel = 16 Kandidaten, gewählt wird der kleinste mittlere tägliche Pinball-Loss über alle Validierungstage
 - **Neutraining:** täglich, ausser `REFIT_EVERY` ist gesetzt (nur wenn `select` länger als 8 h dauert)
 - **Gewählt:** <`CHOSEN` inklusive Fenster, aus `select_selection.json` übernommen, vor `make compare` festgelegt und danach nicht mehr geändert>

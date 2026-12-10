@@ -91,7 +91,7 @@ Grafiken (Pinball-Loss je Stunde, Coverage je Monat) landen in `docs/figures/my_
 
 | Baustein | Datei | Wofür |
 |---|---|---|
-| Feature-Sets `B1` bis `B4` | `features/design.py` | B1 Kalender, B2 plus Sonnenprognose, B3 plus Preisniveau bis D−2, B4 plus Systembilanz bis D−2 und Bewölkung ([Mindesthistorie](../data.md#mindesthistorie-der-preis--und-bilanzmerkmale)); neue Features als Block dort ergänzen |
+| Feature-Sets `B1` bis `B6` | `features/design.py` | B1 Kalender, B2 plus Sonnenprognose, B3 plus Preisniveau bis D−2, B4 plus Systembilanz bis D−2 und Bewölkung, B5 plus Day-Ahead-Preise von D−1, B6 plus Last ([Merkmale aus #37](../data.md#merkmale), [Mindesthistorie](../data.md#mindesthistorie-der-preis--und-bilanzmerkmale)); neue Features als Block dort ergänzen |
 | `PerQuantileModel`, `LinearQuantileModel`, `GradientBoostingQuantileModel` | `models/shared/base.py`, `linear.py`, `boosting.py` | Grundgerüst, lineare Quantilregression, Quantile Boosting mit festem Seed |
 | Kalibrierung, Importance, Referenz | `models/shared/calibration.py`, `importance.py`, `reference.py` | Hülle um eine Basis, Bedeutung einer Datenquelle, Massstab |
 | Design | `evaluation/design.py` | Perioden, Fenster, `refit_every`, Testsperre |
