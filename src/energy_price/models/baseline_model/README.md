@@ -49,7 +49,11 @@ Kalendermerkmale und die Sonnenprognose bringen mehr als der Blick in die Vergan
 
 ![Koeffizienten](../../../../docs/figures/baseline_model/select_coefficients.png)
 
-## 5. Belege
+## 5. Entscheid
+
+**Übernommen als Massstab, nicht als Prognosemodell**, weil B2 klar besser ist als B1 (B1 gegenüber B2 +0.061, 95 %: +0.012 bis +0.112) und dabei erklärbar und gegen Data Leakage getestet ist. Der Vorsprung auf die Referenz ist mit −0.053 (95 %: −0.105 bis +0.003) aber nicht gesichert. B2 bleibt deshalb der Massstab in `select` und `compare`, den jedes andere Modell schlagen muss.
+
+## 6. Belege
 
 - **Code:** `src/energy_price/models/baseline_model/model.py`, `src/energy_price/models/shared/linear.py`
 - **Tests:** `tests/test_baseline_model.py`
