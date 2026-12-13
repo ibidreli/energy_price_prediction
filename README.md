@@ -16,13 +16,20 @@ CDS1 Balance Energy Price Prediction Challenge
 | Modell | Pinball | gegenüber Referenz [95 %] | MAE P50 | Abdeckung 80 % |
 |---|---|---|---|---|
 | Referenz (letzte 56 Tage) | 3.301 | Massstab | 9.943 | 76.2 % |
+| Baseline B1 (nur Kalender) | 3.309 | +0.3 % (−0.044 bis +0.083) | 9.973 | 77.1 % |
+| Quantil-LASSO mit Preisen bis D−2 (`B3`) | 3.264 | −1.1 % (−0.090 bis +0.014) | 9.879 | 78.2 % |
+| Quantil-LASSO (`B2`) | 3.256 | −1.4 % (−0.098 bis +0.019) | 9.779 | 76.3 % |
+| Regime-Modell short/long | 3.252 | −1.5 % (−0.108 bis +0.025) | 9.817 | 77.8 % |
 | Baseline B2 (Kalender und Sonne) | 3.248 | −1.6 % (−0.105 bis +0.003) | 9.793 | 76.9 % |
-| Gradient Boosting | 3.202 | −3.0 % (−0.152 bis −0.044) | 9.773 | 76.1 % |
-| Gradient Boosting, kalibriert | **3.190** | **−3.4 % (−0.172 bis −0.050)** | 9.773 | 80.3 % |
+| Baseline B2, kalibriert | 3.238 | −1.9 % (−0.120 bis −0.006) | 9.793 | 80.5 % |
+| Gradient Boosting | 3.202 | −3.0 % (−0.152 bis −0.044) | **9.773** | 76.1 % |
+| Gradient Boosting, kalibriert | **3.190** | **−3.3 % (−0.172 bis −0.050)** | **9.773** | 80.3 % |
+
+Prozent: Pinball gegenüber der Referenz, negativ ist besser. In Klammern das 95 %-Intervall der mittleren täglichen Differenz in ct/kWh (Block-Bootstrap, 7-Tage-Blöcke). Schliesst es 0 ein, ist der Unterschied nicht gesichert. Quelle: `reports/compare/validation_scores.csv`, Lauf vom 20.11.2026 auf Commit `90aec86`.
 
 - **Der Mehrwert liegt im Band, nicht im Median:** Der MAE sinkt nur von 9.943 auf 9.773. Die Kalibrierung hebt die Abdeckung des Bands P10 bis P90 von 76.1 % auf 80.3 % und senkt dabei den Pinball-Loss
 - **Die Richtung ist am Vortag kaum vorhersagbar:** Der Sprung zwischen Preis A (short) und Preis B (long) treibt den Preis am stärksten, ist um D−1 11:00 aber weitgehend offen. Das Regime-Modell short/long bringt deshalb keinen Vorteil
-- **Vergangene Preise helfen nicht:** Preisniveau und Systembilanz bis D−2 verschlechtern das Quantil-LASSO
+- **Vergangene Preise helfen nicht:** Preisniveau und Systembilanz bis D−2 verbessern das Quantil-LASSO nicht. Der beste Kandidat mit Preisen (`B3`) erreicht 3.264 (MAE 9.879), der beste mit Preisen und Systembilanz (`B4`) 3.265 (MAE 9.893), ohne beides 3.256 (MAE 9.779). Die Unterschiede sind klein und gegenüber B2 nicht gesichert
 
 **Grenzen:** Die Validierungszahlen sind leicht optimistisch, weil jedes Modell das beste von bis zu 48 Kandidaten ist. Der einmalige Test auf September und Oktober ist noch offen (#53). Die Daten decken nur Frühling bis Herbst ab, und seit 04.11.2026 wird der Schweizer Day-Ahead-Markt in Viertelstunden gehandelt. Negative Ergebnisse, Grenzen und Lehren stehen in der [Reflexion](docs/reflection.md).
 
