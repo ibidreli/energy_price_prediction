@@ -78,7 +78,7 @@ Details in #25.
 
 ### Fehlende Informationen
 
-- Last- und Erzeugungsprognosen sowie Day-Ahead-Preise werden seit Dezember 2026 täglich erhoben (#37). Laut Teamentscheid vom 10.12.2026 fliessen sie in kein Modell mehr ein, weil die Zeit bis zur Abgabe zu knapp ist
+- Last- und Erzeugungsprognosen sowie Day-Ahead-Preise werden seit Dezember 2026 täglich erhoben (#37). Sie werden im besten Modell geprüft (#64), das Ergebnis steht noch aus
 - Der fachlich stärkste Wert, der Schweizer Day-Ahead-Preis von D, gilt laut Preisformel, wenn weder aFRR noch mFRR abgerufen wurden. Er erscheint aber erst um 11:10, zehn Minuten nach unserem Prognosezeitpunkt, und ist deshalb ausgeschlossen
 - Was die Richtung bestimmt, entsteht erst nach D−1 11:00 (Intraday-Handel, aktuelle Systembilanz)
 
@@ -105,6 +105,11 @@ Details in #25.
 - Der Mehrwert liegt in verlässlichen Bändern. Die Kalibrierung hebt die Abdeckung von 76.1 % auf 80.3 %, ohne P50 zu verändern, und senkt dabei den Pinball-Loss. Je Monat schwankt sie allerdings noch zwischen 78 % und 84 %
 - Für eine Bilanzgruppe zählt genau das, nämlich wie gut P10 und P90 ihr Preisrisiko abbilden
 
+### Modelle und Feature-Sets systematisch kombinieren
+
+- Wir haben nicht jedes Modell mit jedem Feature-Set geprüft
+- Nächstes Mal legen wir zu Beginn fest, welche Kombinationen wir testen, und arbeiten diese Liste ab
+
 ### Zusammenarbeit
 
 - Ein Issue und ein Pull Request pro Arbeit mit Review haben die Qualität gesichert
@@ -113,7 +118,6 @@ Details in #25.
 
 ## 4. Ausblick
 
-- Die Daten aus #37 in einem Modell prüfen, zuerst die Day-Ahead-Preise von D−1 (Feature-Set B5)
 - Den Test auf September und Oktober genau einmal laufen lassen (#53)
 - Den Wert der Richtung für das Regime-Modell in der neuen Pipeline nachrechnen
 - Prüfen, ob die Muster nach der Umstellung auf Viertelstunden stabil bleiben
