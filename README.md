@@ -7,7 +7,7 @@ CDS1 Balance Energy Price Prediction Challenge
 
 **Vorgehen:**
 
-- **Daten:** Swissgrid-Preise und Systembilanz bis D−2, ECMWF-Wetterprognosen des Laufs D−2 18 UTC, Feiertage nach Kanton und Stauseen. Für jede Quelle ist belegt, was um D−1 11:00 bekannt ist, und Tests verhindern Data Leakage ([`data.md`](docs/data.md)). Last- und Day-Ahead-Preise (#37) werden seit Dezember 2026 täglich erhoben, fliessen aber in kein Modell mehr ein
+- **Daten:** Swissgrid-Preise und Systembilanz bis D−2, ECMWF-Wetterprognosen des Laufs D−2 18 UTC, Feiertage nach Kanton und Stauseen. Für jede Quelle ist belegt, was um D−1 11:00 bekannt ist, und Tests verhindern Data Leakage ([`data.md`](docs/data.md)). Last- und Day-Ahead-Preise (#37) werden seit Dezember 2026 täglich erhoben und werden im besten Modell geprüft (#64)
 - **Bewertung:** Hauptmetrik ist der mittlere Pinball-Loss über P10, P50 und P90, dazu MAE von P50, Abdeckung und Bandbreite ([`evaluation.md`](docs/evaluation.md)). Massstab ist eine Referenz aus den Preisen derselben Viertelstunde der letzten 56 Tage
 - **Pipeline:** tägliches Walk-forward mit Training bis D−2, Auswahl auf der Validierung April bis August, Test September und Oktober im Code gesperrt und genau einmal ausgewertet ([`training_pipeline.md`](docs/training_pipeline.md))
 
@@ -46,6 +46,7 @@ How models are trained, selected and compared: **[`docs/training_pipeline.md`](d
 | [`docs/evaluation.md`](docs/evaluation.md) | Forecast output (P10, P50, P90), metrics (mean pinball loss, MAE, coverage, width), reference and backtest, with reasons derived from the data (notebook chapter 1.4); code in `src/energy_price/metrics.py` |
 | [`docs/metric.md`](docs/metric.md) | Replaced by `docs/evaluation.md`, kept as a pointer |
 | [`docs/reflection.md`](docs/reflection.md) | Reflection: negative results, limits, lessons learned and outlook |
+| [`docs/decision_log.md`](docs/decision_log.md) | Decision log: the project decisions with status, data and reasons |
 | [`docs/project_management.md`](docs/project_management.md) | Kanban workflow, WIP limits, Definition of Ready/Done, labels, rituals |
 | [`docs/models/README.md`](docs/models/README.md) | Model structure: one folder per model, shared backtest, how to start a new model from the template |
 | [`docs/models/baseline_model.md`](docs/models/baseline_model.md) | Baseline: linear quantile regression against a historical reference, backtest and results |
