@@ -49,6 +49,7 @@ The concept, periods and rules are in [`docs/training_pipeline.md`](docs/trainin
 ```bash
 make select MODEL=gbm_quantile    # every GRID setting x window on all validation days, reports/gbm_quantile/select_*
 make compare                      # CHOSEN of every model, reference and B2 on the same quarter hours, reports/compare/
+make final-test-preflight         # every check of the test run, writes and scores nothing (repeatable)
 make final-test UNLOCK_TEST=1     # once, after the freeze (#53); writes docs/test_protocol.json before scoring
 make bandit-exploration STEP=fit-spans|evaluate-spans   # rejected bandit check (#21), validation days only
 ```
