@@ -71,7 +71,7 @@ flowchart LR
 
 ### Explainability (#65)
 
-> **Vorläufig.** Lauf vom 13.12.2026 auf dem aktuellen `CHOSEN`, Code noch nicht committet (Basis `127ed71`, Daten `98a7e1ec65a3`). Nach dem Auswahllauf mit den Daten aus #37 wird `make explain` auf dem finalen Modell wiederholt und hier mit Commit eingetragen.
+> `make explain` vom 13.12.2026 auf Commit `9142706` (sauberer Stand, Daten `d4727f315c1d`), 22 Minuten mit 12 Kernen. Ergebnisse in `reports/explain/` (nicht versioniert), `explain_run_info.json` mit Commit und Daten. Das finale Modell bleibt nach #64 unverändert, die Day-Ahead-Preise aus #37 brachten keinen Gewinn.
 
 **Was erklärt wird:** das gelieferte Modell `calibrated_gbm_quantile`. Je Validierungstag das `window_mean` der Basis plus die Korrektur dieses Tages, identisch mit `CalibratedQuantileModel.predict` (Pinball ohne Mischen 3.190, wie in `compare`). Nur Validierungstage 01.04. bis 31.08.2026, 152 Tage, 14'592 Viertelstunden. Keine Zeile ab 01.09. wird gelesen.
 
@@ -94,6 +94,7 @@ Werte in ct/kWh, in Klammern relativ zum Pinball ohne Mischen (P10 2.680, P50 4.
 - **Position in der Stunde ist für P50 fast so wichtig wie die Strahlung** (+6.9 % gegen +7.3 %), für die Bänder kaum. **Passt zu H8:** Das Kippen der Bilanz innerhalb der Stunde verschiebt den mittleren Preis
 - **Tagtyp wirkt fast nur auf P10** (+8.5 %). Vermutung: Am Wochenende und an Feiertagen ist die Last tiefer, negative Preise bei Sonne werden wahrscheinlicher
 - **Uhrzeit allein trägt wenig.** Vermutung: Das Tagesprofil steckt zum grossen Teil schon in der Strahlung und in der Position
+- **Day-Ahead-Preise sind nicht im Modell.** Ihren Beitrag zeigt der Vergleich in [`gbm_day_ahead`](../gbm_day_ahead/README.md) (#64): gleiche Hyperparameter und Tage, B2 plus Preise von D−1 ergibt +0.035 Pinball (95 %: −0.029 bis +0.101), also keinen Gewinn. Das Weglassen eines ganzen Blocks misst das direkter als das Mischen
 
 **Vorbehalte:** gemessen wird, worauf sich das Modell stützt, nicht was den Preis verursacht. Korrelierte Gruppen teilen sich die Wirkung, die Werte addieren sich nicht. `hour` und `position` stecken auch in `trend_*` und in `radiation_change × position`, ihre Gruppen enthalten diese Wechselwirkungen. Beim Mischen der Strahlung bekommen auch Nachtviertelstunden Sonnenwerte, der Anstieg enthält also auch Zeilen ausserhalb der Daten.
 
