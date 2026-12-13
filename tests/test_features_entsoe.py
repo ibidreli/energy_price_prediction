@@ -9,6 +9,7 @@ import pytest
 
 from energy_price.data import entsoe
 from energy_price.data.entsoe import load_entsoe
+from energy_price.evaluation.backtest import development_inputs
 from energy_price.features.dataset import ENTSOE_COLUMNS, ENTSOE_PROVIDER, build_table
 from energy_price.features.design import FEATURE_SETS, design_matrix
 from entsoe_store import local, store
@@ -172,3 +173,21 @@ def test_residual_load_subtracts_solar_and_wind(tmp_path):
 def test_b5_adds_the_prices_and_b6_the_load():
     assert FEATURE_SETS["B5"] == [*FEATURE_SETS["B4"], "day_ahead_prices"]
     assert FEATURE_SETS["B6"] == [*FEATURE_SETS["B5"], "load_forecast"]
+
+
+def test_development_inputs_cut_the_issue_37_table_at_the_test_start(tmp_path):
+    store_prices(tmp_path, date(2026, 8, 30), fetched=local(date(2026, 8, 30), 10), last=date(2026, 9, 2))
+    data = replace(inputs(weather_for("2026-08-31")), entsoe=load_entsoe(tmp_path))
+    start = pd.Timestamp("2026-09-01").tz_localize("Europe/Zurich")
+
+    dev = development_inputs(data)
+
+    assert data.entsoe["timestamp_local"].max() >= start > dev.entsoe["timestamp_local"].max()
+    last_day = [pd.Timestamp("2026-08-31")]
+    cut, full = build_table(dev, days=last_day), build_table(data, days=last_day)
+    assert cut["da_price_ch_d1"].notna().all()
+    pd.testing.assert_frame_equal(cut, full)
+
+
+def test_development_inputs_accept_missing_issue_37_data():
+    assert development_inputs(inputs(weather_for("2026-08-31"))).entsoe is None

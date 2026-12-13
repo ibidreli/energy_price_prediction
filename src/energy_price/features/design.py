@@ -16,13 +16,18 @@ list of blocks; a new block is a function ``table -> dict of columns`` registere
   and AT. Never the price of D.
 - ``B6`` B5 plus the Swiss load: day-ahead forecast for D in GW, its change over the hour x position
   (the consumption part of H8) and the mean actual load of D-2.
+- ``B2_DA`` B2 plus the day-ahead prices of D-1, the block that B5 adds to B4. It leaves out the data
+  until D-2 of B3 and B4, so a comparison with B2 shows the effect of the prices alone (issue #64).
+- ``B2_ENTSOE`` B2 plus every issue #37 block: prices, load and residual load. Like B6 it has no
+  complete day in the history until the forecasts are confirmed; only the upper bound run
+  ``exploration.entsoe_upper_bound`` uses it (issue #64).
 
 The issue #37 columns only have values where ``known_at_issue_entsoe`` allows them. The prices of
 D-1 are allowed in the history: their auction closed on D-2, before any forecast for D. With the
 backfill from 2026-01-01, B5 therefore covers the same days as B4. The load only enters the history once the live check confirmed it
 (``entsoe.HISTORY_RULES``, docs/data.md, section 7); until then B6 has no complete day before the
 live period, and ``complete_days`` drops those days. The block ``residual_load`` is registered but
-in no set yet: in test fetches on 2026-11-24 at 13:56 and 16:48 the solar and wind forecast for the
+in no numbered set yet: in test fetches on 2026-11-24 at 13:56 and 16:48 the solar and wind forecast for the
 next day was still missing, so it may not be known at 11:00.
 
 Every column comes from ``features.dataset.build_table`` and is known at D-1, 11:00.
@@ -121,6 +126,8 @@ BLOCKS: dict[str, Callable[[pd.DataFrame], dict[str, pd.Series]]] = {
 FEATURE_SETS: dict[str, list[str]] = {
     "B1": ["hour", "trend", "day_type"],
     "B2": ["hour", "trend", "day_type", "radiation"],
+    "B2_DA": ["hour", "trend", "day_type", "radiation", "day_ahead_prices"],
+    "B2_ENTSOE": ["hour", "trend", "day_type", "radiation", "day_ahead_prices", "load_forecast", "residual_load"],
     "B3": ["hour", "trend", "day_type", "radiation", "price_level"],
     "B4": ["hour", "trend", "day_type", "radiation", "price_level", "system_balance", "cloud_cover"],
     "B5": ["hour", "trend", "day_type", "radiation", "price_level", "system_balance", "cloud_cover",
