@@ -16,6 +16,8 @@ list of blocks; a new block is a function ``table -> dict of columns`` registere
   and AT. Never the price of D.
 - ``B6`` B5 plus the Swiss load: day-ahead forecast for D in GW, its change over the hour x position
   (the consumption part of H8) and the mean actual load of D-2.
+- ``B2_DA`` B2 plus the day-ahead prices of D-1, the block that B5 adds to B4. It leaves out the data
+  until D-2 of B3 and B4, so a comparison with B2 shows the effect of the prices alone (issue #64).
 
 The issue #37 columns only have values where ``known_at_issue_entsoe`` allows them. The prices of
 D-1 are allowed in the history: their auction closed on D-2, before any forecast for D. With the
@@ -121,6 +123,7 @@ BLOCKS: dict[str, Callable[[pd.DataFrame], dict[str, pd.Series]]] = {
 FEATURE_SETS: dict[str, list[str]] = {
     "B1": ["hour", "trend", "day_type"],
     "B2": ["hour", "trend", "day_type", "radiation"],
+    "B2_DA": ["hour", "trend", "day_type", "radiation", "day_ahead_prices"],
     "B3": ["hour", "trend", "day_type", "radiation", "price_level"],
     "B4": ["hour", "trend", "day_type", "radiation", "price_level", "system_balance", "cloud_cover"],
     "B5": ["hour", "trend", "day_type", "radiation", "price_level", "system_balance", "cloud_cover",
