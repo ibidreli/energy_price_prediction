@@ -50,7 +50,7 @@ Der Einfluss der Sonnenstrahlung auf den Preis hängt von Uhrzeit und Position i
 | 2026-08 | 3.248 | 10.310 | 3.314 | 10.396 |
 | **alle Tage** | **3.202** | **9.773** | 3.301 | 9.943 |
 
-**Vergleich (`compare`):** gegenüber der Referenz −0.099 (95 %: −0.152 bis −0.044), an 68.4 % der Tage besser. Gegenüber B2 −0.046 (−0.069 bis −0.023). Beide Intervalle liegen ganz unter 0. Die Abdeckung bleibt mit 76.1 % unter 80 %, im August 72.9 %. Die kalibrierte Variante in [`calibrated_bands`](../calibrated_bands/README.md) ist mit 3.190 noch besser. Eine Permutation Importance gab es in diesem Lauf nicht, weil `window_mean` damals kein einzelnes Modell war. Seit #65 rechnet `select` sie über `WindowMeanModel`; für das finale Modell siehe [Explainability](../calibrated_bands/README.md#explainability-65).
+**Vergleich (`compare`):** gegenüber der Referenz −0.099 (95 %: −0.152 bis −0.044), an 68.4 % der Tage besser. Gegenüber B2 −0.046 (−0.069 bis −0.023). Beide Intervalle liegen ganz unter 0. Die Abdeckung bleibt mit 76.1 % unter 80 %, im August 72.9 %. Die kalibrierte Variante in [`calibrated_bands`](../calibrated_bands/README.md) ist mit 3.190 noch besser. Eine Permutation Importance gab es in diesem Lauf nicht, weil `window_mean` damals kein einzelnes Modell war. Seit #65 rechnet `select` sie über `WindowMeanModel`; für das finale Modell siehe [`docs/explainability.md`](../../../../docs/explainability.md).
 
 ![Pinball-Loss pro Stunde](../../../../docs/figures/gbm_quantile/select_pinball_by_hour.png)
 

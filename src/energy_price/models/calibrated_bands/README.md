@@ -71,32 +71,7 @@ flowchart LR
 
 ### Explainability (#65)
 
-> `make explain` vom 13.12.2026 auf Commit `9142706` (sauberer Stand, Daten `d4727f315c1d`), 22 Minuten mit 12 Kernen. Ergebnisse in `reports/explain/` (nicht versioniert), `explain_run_info.json` mit Commit und Daten. Das finale Modell bleibt nach #64 unverändert, die Day-Ahead-Preise aus #37 brachten keinen Gewinn.
-
-**Was erklärt wird:** das gelieferte Modell `calibrated_gbm_quantile`. Je Validierungstag das `window_mean` der Basis plus die Korrektur dieses Tages, identisch mit `CalibratedQuantileModel.predict` (Pinball ohne Mischen 3.190, wie in `compare`). Nur Validierungstage 01.04. bis 31.08.2026, 152 Tage, 14'592 Viertelstunden. Keine Zeile ab 01.09. wird gelesen.
-
-**Wie:** `make explain` (`src/energy_price/evaluation/explain.py`). Die Rohspalten einer Gruppe werden gemeinsam über alle Validierungstage gemischt, jede Zeile bleibt bei ihrem Tagesmodell, 5 Wiederholungen. Gemessen wird der Anstieg des Pinball-Loss je Quantil. Über alle Tage statt innerhalb eines Tages gemischt, weil Wochenende und Feiertage innerhalb eines Tages konstant sind (Entscheid Luca, 13.12.2026).
-
-| Gruppe | Spalten | P10 | P50 | P90 | Mittel |
-|---|---|---|---|---|---|
-| Strahlung (ECMWF) | `radiation`, `radiation_change` | **+0.768** (+28.7 %) | **+0.358** (+7.3 %) | **+0.166** (+8.3 %) | **+0.431** (+13.5 %) |
-| Position in der Stunde | `position` | +0.117 (+4.4 %) | +0.336 (+6.9 %) | +0.030 (+1.5 %) | +0.161 (+5.0 %) |
-| Tagtyp | `weekend`, `holiday_pv_share` | +0.228 (+8.5 %) | +0.035 (+0.7 %) | +0.044 (+2.2 %) | +0.102 (+3.2 %) |
-| Uhrzeit | `hour` | +0.036 (+1.4 %) | +0.142 (+2.9 %) | +0.041 (+2.0 %) | +0.073 (+2.3 %) |
-
-Werte in ct/kWh, in Klammern relativ zum Pinball ohne Mischen (P10 2.680, P50 4.887, P90 2.004, Mittel 3.190). Streuung über die Wiederholungen höchstens 0.018, die Reihenfolge ist stabil.
-
-![Permutation Importance je Quantil](../../../../docs/figures/calibrated_bands/explain_importance.png)
-
-![Partial Dependence der Strahlung](../../../../docs/figures/calibrated_bands/explain_radiation_pdp.png)
-
-- **Strahlung trägt am meisten, vor allem das untere Band.** In der Partial Dependence (nur Tagesviertelstunden, `radiation_change` unverändert) fällt P10 von +2 ct/kWh bei wenig Sonne auf rund −17 ct/kWh ab etwa 550 W/m². P50 bleibt bis etwa 500 W/m² bei 13 ct/kWh und sinkt dann auf 7, P90 sinkt ab etwa 600 W/m² von 25 auf 17. **Passt zu H3:** Die Strahlung hängt deutlich mit dem Preis zusammen (Mittagsloch, negative Preise bei viel Sonne)
-- **Position in der Stunde ist für P50 fast so wichtig wie die Strahlung** (+6.9 % gegen +7.3 %), für die Bänder kaum. **Passt zu H8:** Das Kippen der Bilanz innerhalb der Stunde verschiebt den mittleren Preis
-- **Tagtyp wirkt fast nur auf P10** (+8.5 %). Vermutung: Am Wochenende und an Feiertagen ist die Last tiefer, negative Preise bei Sonne werden wahrscheinlicher
-- **Uhrzeit allein trägt wenig.** Vermutung: Das Tagesprofil steckt zum grossen Teil schon in der Strahlung und in der Position
-- **Day-Ahead-Preise sind nicht im Modell.** Ihren Beitrag zeigt der Vergleich in [`gbm_day_ahead`](../gbm_day_ahead/README.md) (#64): gleiche Hyperparameter und Tage, B2 plus Preise von D−1 ergibt +0.035 Pinball (95 %: −0.029 bis +0.101), also keinen Gewinn. Das Weglassen eines ganzen Blocks misst das direkter als das Mischen
-
-**Vorbehalte:** gemessen wird, worauf sich das Modell stützt, nicht was den Preis verursacht. Korrelierte Gruppen teilen sich die Wirkung, die Werte addieren sich nicht. `hour` und `position` stecken auch in `trend_*` und in `radiation_change × position`, ihre Gruppen enthalten diese Wechselwirkungen. Beim Mischen der Strahlung bekommen auch Nachtviertelstunden Sonnenwerte, der Anstieg enthält also auch Zeilen ausserhalb der Daten.
+Worauf sich dieses Modell stützt (Permutation Importance je Quantil, Partial Dependence der Strahlung) und der Vergleich mit H3 und H8 stehen in [`docs/explainability.md`](../../../../docs/explainability.md). Kurz: Die Strahlung trägt am meisten, vor allem P10, die Position in der Stunde ist für P50 fast so wichtig.
 
 ## 5. Belege
 
