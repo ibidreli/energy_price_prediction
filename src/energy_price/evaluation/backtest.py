@@ -56,8 +56,9 @@ QUANTILE_COLUMNS = list(COLUMNS.values())
 def development_inputs(inputs: Inputs, design: Design = DESIGN) -> Inputs:
     """Raw inputs without anything from the test period on.
 
-    Prices and system balance are cut at the local start of the first test day (``timestamp_local``),
-    weather forecasts by their ``delivery_day``. ``build_table`` on the result cannot see the test period.
+    Prices, system balance and the issue #37 table are cut at the local start of the first test day
+    (``timestamp_local``), weather forecasts by their ``delivery_day``. ``build_table`` on the result
+    cannot see the test period.
     """
     start = design.test_start
     local_start = start.tz_localize(TZ)
@@ -66,7 +67,9 @@ def development_inputs(inputs: Inputs, design: Design = DESIGN) -> Inputs:
         return frame[frame["timestamp_local"] < local_start].reset_index(drop=True)
 
     weather = inputs.weather[inputs.weather["delivery_day"] < start].reset_index(drop=True)
-    return dataclasses.replace(inputs, prices=before(inputs.prices), balance=before(inputs.balance), weather=weather)
+    entsoe = None if inputs.entsoe is None else before(inputs.entsoe)
+    return dataclasses.replace(inputs, prices=before(inputs.prices), balance=before(inputs.balance), weather=weather,
+                               entsoe=entsoe)
 
 
 def folds(days: list[pd.Timestamp], refit_every: int = DESIGN.refit_every) -> list[list[pd.Timestamp]]:
