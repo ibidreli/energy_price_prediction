@@ -10,7 +10,8 @@ ISSUE = 64
 # candidates in their selection and differ only in the block ``day_ahead_prices``.
 GRID = [{**settings, "feature_set": "B2_DA"} for settings in GBM_GRID]
 
-# Placeholder until `select` has run: the configuration chosen for gbm_quantile.
+# Chosen by the rule of #51, lowest mean daily pinball over all validation days 2026-04-01 to 2026-08-31
+# (152 days), commit 5081082. Best candidate: 3.2368, gbm_quantile without the prices: 3.2017.
 CHOSEN = {
     "gbm_day_ahead": {
         "feature_set": "B2_DA", "window": "window_mean", "learning_rate": 0.05, "max_iter": 150,
