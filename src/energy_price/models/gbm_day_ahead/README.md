@@ -22,7 +22,7 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 ## 4. Ergebnisse
 
-> Validierung 01.04. bis 31.08.2026, 152 Tage (der 24.06. fehlt, weil die Strahlungsprognose fehlt), tägliches Neutraining. `select` auf Commit `5081082` (`reports/gbm_day_ahead/select_scores.csv`). Die Werte von `gbm_quantile` stammen aus dessen gewählter Konfiguration auf denselben Tagen. Mittlerer täglicher Pinball-Loss in ct/kWh, tiefer ist besser. `make compare` wurde dafür nicht neu gerechnet.
+> Validierung 01.04. bis 31.08.2026, 152 Tage (der 24.06. fehlt, weil die Strahlungsprognose fehlt), tägliches Neutraining. `select` auf Commit `5081082` (`reports/gbm_day_ahead/select_scores.csv`). Die Werte von `gbm_quantile` stammen aus dessen gewählter Konfiguration auf denselben Tagen. Mittlerer täglicher Pinball-Loss in ct/kWh, tiefer ist besser. `compare` lief auf Commit `3c6f1cb` nur mit `gbm_quantile`, `gbm_day_ahead`, B2 und der Referenz (`reports/compare_issue64/`) und ergab dieselben Werte; der Vergleich aller Modelle ist nicht neu gerechnet.
 
 | Modell | 2026-04 | 2026-05 | 2026-06 | 2026-07 | 2026-08 | alle | MAE P50 | Abdeckung |
 |---|---|---|---|---|---|---|---|---|
@@ -33,6 +33,7 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 **Die Day-Ahead-Preise verbessern das Boosting nicht**
 - Gegenüber `gbm_quantile` +0.035 (95 %: −0.029 bis +0.101), an 41 % der Tage besser. Das Intervall enthält die Null, ein klarer Nachteil ist also auch nicht belegt
+- Gegenüber der Referenz −0.064 (−0.153 bis +0.022), gegenüber B2 −0.011 (−0.075 bis +0.057). Beide Intervalle enthalten die Null. Bei `gbm_quantile` liegen beide ganz darunter: −0.099 (−0.153 bis −0.044) und −0.046 (−0.069 bis −0.023)
 - Bei gleichen Hyperparametern ist `B2_DA` in jedem Fenster schlechter als B2: `expanding` +0.022, `rolling_56d` +0.070 (+0.007 bis +0.145), `rolling_90d` +0.025, `window_mean` +0.035
 - Der Rückstand liegt beim P50 (Pinball 4.967 gegenüber 4.887) und beim P10 (2.712 gegenüber 2.679). Beim P90 ist das Modell minimal besser (2.031 gegenüber 2.040)
 
