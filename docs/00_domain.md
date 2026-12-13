@@ -92,5 +92,5 @@ Seit 2026 gilt pro Viertelstunde ein Preis für alle Bilanzgruppen (Einpreissyst
 | Sonne und PV-Produktion | viel Sonne drückt den Preis bei long, bis zu negativen Preisen | ja, als Prognose | ja |
 | Kalender (Uhrzeit, Wochentag, Feiertage) | Tagesprofil von Verbrauch und PV | ja | ja |
 | Fahrplanwechsel zur vollen Stunde | die Systembilanz kippt innerhalb der Stunde | ja | ja, als Position in der Stunde |
-| Day-Ahead-Preise und Last | allgemeine Marktlage und erwarteter Verbrauch | teilweise (Energy-Charts) | nein |
+| Day-Ahead-Preise und Last | allgemeine Marktlage und erwarteter Verbrauch | teilweise (Energy-Charts) | geprüft und verworfen |
 | Preise und Systembilanz der Vortage | kaum Information über den Liefertag | ja, bis D−2 | geprüft und verworfen |

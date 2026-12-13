@@ -5,7 +5,7 @@ Shared by the two sources of the issue #37 data: ``fetch_energy_charts`` (public
 with ``snapshots/`` (scheduled live runs) and ``backfill/`` (one-time history).
 
 Neither source says when a value was published, so the time of our own download is the evidence for
-the availability at D-1 11:00 (docs/02_data_and_eda.md, section 7). A response is stored when its values differ
+the availability at D-1 11:00 (docs/archive/data_eda_detail.md, section 7). A response is stored when its values differ
 from the last snapshot of the same series and period. The comparison uses a checksum of the parsed
 values (``data_sha256``): responses carry their creation time, so the bytes change with every request.
 

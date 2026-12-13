@@ -336,4 +336,4 @@ Alle Merkmale von `B3` und `B4` sind um D−1 11:00 bekannt (`known_at_issue()`,
 
 **Feature-Set:** Prognosen bestehender Modelle
 
-Lesbarer Einstieg: [`notebooks/03_bandit_architektur.ipynb`](../../notebooks/03_bandit_architektur.ipynb). Die Testperiode (September und Oktober) wurde nie verwendet.
+Lesbarer Einstieg: [`notebooks/02_bandit_architektur.ipynb`](../../notebooks/02_bandit_architektur.ipynb). Die Testperiode (September und Oktober) wurde nie verwendet.

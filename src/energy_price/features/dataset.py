@@ -7,11 +7,11 @@ Every feature is known when the forecast for delivery day D is issued (D-1, 11:0
 - Weather: PV-weighted global radiation of the six sites and its change from the previous to the
   next hour, and PV-weighted total cloud cover. Only from the run of D-2 18 UTC
   (``weather_forecasts.parquet`` holds no other run), available about nine hours before the issue
-  time (docs/02_data_and_eda.md, section 1).
+  time (docs/archive/data_eda_detail.md, section 1).
 - Swissgrid history (``history_features``): price level, system balance and direction until the
   end of D-2. Every value is computed per delivery day through ``known_at_issue``, never with a
   fixed lag. Past prices are final here but were provisional at the issue time, so a backtest with
-  them is slightly optimistic (docs/02_data_and_eda.md, section 1).
+  them is slightly optimistic (docs/archive/data_eda_detail.md, section 1).
 - Load, generation and day-ahead prices (``entsoe_features``, issue #37, from Energy-Charts): the
   day-ahead load forecast for D and its change over the hour, the week-ahead load forecast for D
   (ENTSO-E API only), the mean actual load of D-2, the solar and wind forecast for D and the
@@ -19,14 +19,14 @@ Every feature is known when the forecast for delivery day D is issued (D-1, 11:0
   spreads of the daily means to DE-LU, FR, IT-North and AT. Every value comes from
   ``known_at_issue_entsoe``: in the live period only what our job had fetched by D-1 11:00, before
   that only the series whose availability the live check confirmed. The price of D itself is never
-  used (docs/02_data_and_eda.md, section 7).
+  used (docs/archive/data_eda_detail.md, section 7).
 
 The target ``aep_ct_kwh`` is the price of the quarter hour itself and never a feature of that
 quarter hour. The same holds for the direction label ``short`` (1 if the control area was short,
 TSI < 0): it is a second training target for models that forecast the direction first, never an
 input. Rows follow Swiss local time: the switch to summer time has 92, the switch to winter time
 100 quarter hours. A feature "at the same clock time" meets both days, because the short day has no
-02:xx and the long day has 02:xx twice (docs/02_data_and_eda.md, section 1, "Zeitumstellung").
+02:xx and the long day has 02:xx twice (docs/archive/data_eda_detail.md, section 1, "Zeitumstellung").
 """
 
 from __future__ import annotations

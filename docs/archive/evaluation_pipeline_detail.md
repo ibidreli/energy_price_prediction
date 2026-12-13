@@ -251,7 +251,7 @@ Optionen: `JOBS=<n>` (parallel), `TRACK=1` (W&B, siehe [`experiment_tracking.md`
 ## 5. Regeln gegen Leakage
 
 - **Grenze D−2:** Trainingszeilen und Merkmale entstehen nur über `known_at_issue` (Preise und Bilanz bis Ende D−2), [Details](data_eda_detail.md#1-die-regel-gegen-data-leakage).
-- **Test abgeschnitten:** In `select` und `compare` schneidet `development_inputs` die Rohdaten am 01.09. ab, bevor `build_table` Merkmale bildet. Auch rollierende Merkmale sehen so keinen Testwert.
+- **Test abgeschnitten:** In `select` und `compare` schneidet `development_inputs` die Rohdaten (Preise, Bilanz, Wetter und die Daten aus #37) am 01.09. ab, bevor `build_table` Merkmale bildet. Auch rollierende Merkmale sehen so keinen Testwert.
 - **Anpassungen nur im Fit:** Skalierung, Merkmalsauswahl und Kalibrierung lernen nur aus den Trainingszeilen des jeweiligen Ursprungs. Bei `calibrated_bands` gelten Fenster und Refit-Frequenz der Basis in `fit` und in `predict`.
 - **Identische Viertelstunden:** `common_rows` bewertet alle Modelle, Referenz und B2 auf denselben Viertelstunden. Ein Tag zählt nur, wenn jedes Modell alle 92, 96 oder 100 Viertelstunden liefert.
 - **Testsperre:** `test_days()` wirft ohne Freigabe `TestLockedError`. `final-test` verlangt einen sauberen git-Stand, schreibt `docs/test_protocol.json` vor der Auswertung und verweigert, wenn die Datei schon existiert.

@@ -7,7 +7,7 @@ CDS1 Balance Energy Price Prediction Challenge
 
 **Vorgehen:**
 
-- **Daten:** Swissgrid-Preise und Systembilanz bis D−2, ECMWF-Wetterprognosen des Laufs D−2 18 UTC, Feiertage nach Kanton und Stauseen. Für jede Quelle ist belegt, was um D−1 11:00 bekannt ist, und Tests verhindern Data Leakage ([`02_data_and_eda.md`](docs/02_data_and_eda.md)). Last- und Day-Ahead-Preise (#37) werden seit Dezember 2026 täglich erhoben und werden im besten Modell geprüft (#64)
+- **Daten:** Swissgrid-Preise und Systembilanz bis D−2, ECMWF-Wetterprognosen des Laufs D−2 18 UTC, Feiertage nach Kanton und Stauseen. Für jede Quelle ist belegt, was um D−1 11:00 bekannt ist, und Tests verhindern Data Leakage ([`02_data_and_eda.md`](docs/02_data_and_eda.md)). Last- und Day-Ahead-Preise (#37) werden seit Dezember 2026 täglich erhoben. Im Gradient Boosting geprüft, verbessern sie die Prognose nicht ([`04_models.md`](docs/04_models.md#gradient-boosting-mit-day-ahead-preisen), #64)
 - **Bewertung:** Hauptmetrik ist der mittlere Pinball-Loss über P10, P50 und P90, dazu MAE von P50, Abdeckung und Bandbreite ([`03_evaluation_and_pipeline.md`](docs/03_evaluation_and_pipeline.md)). Massstab ist eine Referenz aus den Preisen derselben Viertelstunde der letzten 56 Tage
 - **Pipeline:** tägliches Walk-forward mit Training bis D−2, Auswahl auf der Validierung April bis August, Test September und Oktober im Code gesperrt und genau einmal ausgewertet ([`03_evaluation_and_pipeline.md`](docs/03_evaluation_and_pipeline.md#3-tägliches-walk-forward))
 
@@ -58,7 +58,7 @@ make venv        # create .venv with the exact versions from requirements.lock
 make data        # build all tables in data/processed/ from the raw files
 make fetch       # download new Swissgrid, weather and reservoir data (network)
 make test        # run the unit tests
-make notebook    # run the EDA notebook and store its outputs (other: NB=notebooks/03_bandit_architektur.ipynb)
+make notebook    # run the EDA notebook and store its outputs (other: NB=notebooks/02_bandit_architektur.ipynb)
 make profile     # automated HTML profile per table in reports/ (own .venv-profile)
 make tracking-check  # check the W&B login, after the setup in docs/archive/experiment_tracking.md
 make help        # list all targets

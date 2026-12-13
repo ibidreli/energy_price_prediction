@@ -177,7 +177,7 @@ Die Analyse steht mit Code und allen Grafiken im Notebook [`notebooks/01_explora
 
 ## 6. Von der Analyse zu den Feature-Sets
 
-Jedes Feature-Set baut auf dem vorherigen auf. Die letzte Spalte zeigt, welcher Schritt der Analyse das Set begründet.
+B1 bis B6 bauen aufeinander auf, `B2_DA` und `B2_ENTSOE` setzen direkt auf B2 auf. Die letzte Spalte zeigt, welcher Schritt der Analyse das Set begründet.
 
 | Set | Inhalt | Datensätze | Begründung |
 |---|---|---|---|
@@ -187,9 +187,12 @@ Jedes Feature-Set baut auf dem vorherigen auf. Die letzte Spalte zeigt, welcher 
 | B4 | B3 plus Systembilanz bis D−2 und Bewölkung | D1 bis D4 | Prüfung, ob die Richtung der Vortage und die Bewölkung helfen (5.4, 5.6) |
 | B5 | B4 plus Day-Ahead-Preise von D−1 | D1 bis D4, D6 | jüngste bekannte Information zum Preisniveau am Markt |
 | B6 | B5 plus Lastprognose | D1 bis D4, D6, D7 | Anteil des Verbrauchs am Muster in der Stunde (5.3) |
+| B2_DA | B2 plus Day-Ahead-Preise von D−1 | D3, D4, D6 | Prüfung, ob das Preisniveau am Markt allein hilft, ohne die Daten bis D−2 |
+| B2_ENTSOE | B2 plus Day-Ahead-Preise, Last, Solar und Wind | D3, D4, D6, D7 | Obergrenze für den Fall, dass alle Prognosen um 11:00 bekannt wären |
 
 - B2 ist das Standard-Set der Modelle, siehe [`05_decision_log.md`](05_decision_log.md)
 - B3 und B4 wurden im Quantil-LASSO geprüft und brachten keinen Mehrwert. Das passt zur Analyse, nach der die Vortage wenig über den Liefertag sagen
+- `B2_DA` und `B2_ENTSOE` wurden im Gradient Boosting geprüft und brachten keinen Mehrwert, siehe [`04_models.md`](04_models.md#gradient-boosting-mit-day-ahead-preisen)
 - Definiert sind die Sets in `src/energy_price/features/design.py`
 - Die Ergebnisse der Modelle stehen in [`04_models.md`](04_models.md)
 
