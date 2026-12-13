@@ -53,14 +53,21 @@ def backtest_importance(
 
 
 def importance_summary(importance: pd.DataFrame) -> pd.DataFrame:
-    """Row-weighted mean importance; spread across folds/repeats is descriptive, not a CI."""
+    """Row-weighted mean importance; spread across folds/repeats is descriptive, not a CI.
+
+    ``importance_mean``/``_std`` refer to the mean pinball over the quantiles; per-quantile columns
+    (``importance_q10_mean`` ...) are added when the input has them.
+    """
+    measures = [c for c in ("importance", "importance_q10", "importance_q50", "importance_q90") if c in importance]
     records = []
     for group, rows in importance.groupby("group", sort=False):
         weights = rows["n_quarter_hours"].to_numpy()
-        mean = np.average(rows["importance"], weights=weights)
-        std = np.sqrt(np.average((rows["importance"] - mean) ** 2, weights=weights))
-        records.append({"group": group, "importance_mean": mean, "importance_std": std,
-                        "n_measurements": len(rows)})
+        record = {"group": group}
+        for measure in measures:
+            mean = np.average(rows[measure], weights=weights)
+            std = np.sqrt(np.average((rows[measure] - mean) ** 2, weights=weights))
+            record |= {f"{measure}_mean": mean, f"{measure}_std": std}
+        records.append(record | {"n_measurements": len(rows)})
     return pd.DataFrame(records).sort_values("importance_mean", ascending=False, ignore_index=True)
 
 
