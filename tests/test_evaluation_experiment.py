@@ -390,3 +390,28 @@ def test_select_records_and_reports_dropped_days(tmp_path, toy, monkeypatch, cap
     info = json.loads((tmp_path / "select_run_info.json").read_text())
     assert info["selection"]["dropped_days"] == selection["dropped_days"]
     assert "2026-04-30" in capsys.readouterr().out
+
+
+class BiasedByWindowModel(MeanModel):
+    """Long windows forecast 3 too high, short ones 3 too low: their mean is the best candidate."""
+
+    def fit(self, table):
+        self.bias_ = 3.0 if table["delivery_day"].nunique() > 80 else -3.0
+        return super().fit(table)
+
+    def predict(self, table):
+        return super().predict(table) + self.bias_
+
+
+def test_select_explains_a_window_mean_with_one_fitted_model_per_fold(tmp_path, toy, monkeypatch):
+    monkeypatch.setattr(experiment, "development_table",
+                        lambda design=DESIGN: synthetic_table(first="2026-01-01", days=130))
+    toy.modules["toy"] = toy_module(MODEL=BiasedByWindowModel, GRID=[{}], WINDOWS=("expanding", "rolling_56d"),
+                                    IMPORTANCE_GROUPS={"radiation": ["radiation"]}, IMPORTANCE_REPEATS=1)
+
+    experiment.select("toy", jobs=1, out_dir=tmp_path, days=SMOKE_DAYS)
+
+    assert json.loads((tmp_path / "select_selection.json").read_text())["settings"]["window"] == "window_mean"
+    importance = pd.read_csv(tmp_path / "select_feature_importance.csv")
+    assert list(importance["group"]) == ["radiation"]
+    assert importance["importance_q50_mean"].notna().all()

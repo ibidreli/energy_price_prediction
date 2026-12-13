@@ -32,7 +32,7 @@ Der Einfluss der Sonnenstrahlung auf den Preis hängt von Uhrzeit und Position i
 
 - **Kandidaten:** 4 Konfigurationen × 3 Fenster (`expanding`, `rolling_56d`, `rolling_90d`) + 4 `window_mean` = **16 Kandidaten**, jeder mit 153 täglichen Ursprüngen. Gewählt wird der kleinste mittlere tägliche Pinball-Loss über alle Validierungstage
 - **Neutraining:** täglich (`REFIT_EVERY` nicht gesetzt). Dauert `select` länger als 8 h, entscheidet Luca über `REFIT_EVERY`
-- **Importance:** `IMPORTANCE_GROUPS` (Kalender, Feiertage, Strahlung, je 5 Permutationen) für den gewählten Kandidaten, nur in den Folds nach dem jeweiligen Training. Für ein `window_mean` entfällt sie, weil es kein einzelnes Modell gibt
+- **Importance:** `IMPORTANCE_GROUPS` (Kalender, Feiertage, Strahlung, je 5 Permutationen) für den gewählten Kandidaten, nur in den Folds nach dem jeweiligen Training. Ein `window_mean` wird dafür seit #65 als `WindowMeanModel` gefittet (ein Modell je Fenster in einem Fit, Prognosen gemittelt)
 - **Gewählt:** in #51 `window_mean`, Lernrate 0.05, 7 Blätter, mindestens 50 Werte pro Blatt ([Ergebnisse](#4-ergebnisse-neue-pipeline))
 
 ## 4. Ergebnisse (neue Pipeline)
@@ -50,7 +50,7 @@ Der Einfluss der Sonnenstrahlung auf den Preis hängt von Uhrzeit und Position i
 | 2026-08 | 3.248 | 10.310 | 3.314 | 10.396 |
 | **alle Tage** | **3.202** | **9.773** | 3.301 | 9.943 |
 
-**Vergleich (`compare`):** gegenüber der Referenz −0.099 (95 %: −0.152 bis −0.044), an 68.4 % der Tage besser. Gegenüber B2 −0.046 (−0.069 bis −0.023). Beide Intervalle liegen ganz unter 0. Die Abdeckung bleibt mit 76.1 % unter 80 %, im August 72.9 %. Die kalibrierte Variante in [`calibrated_bands`](../calibrated_bands/README.md) ist mit 3.190 noch besser. Eine Permutation Importance gibt es nicht, weil `window_mean` kein einzelnes Modell ist.
+**Vergleich (`compare`):** gegenüber der Referenz −0.099 (95 %: −0.152 bis −0.044), an 68.4 % der Tage besser. Gegenüber B2 −0.046 (−0.069 bis −0.023). Beide Intervalle liegen ganz unter 0. Die Abdeckung bleibt mit 76.1 % unter 80 %, im August 72.9 %. Die kalibrierte Variante in [`calibrated_bands`](../calibrated_bands/README.md) ist mit 3.190 noch besser. Eine Permutation Importance gab es in diesem Lauf nicht, weil `window_mean` damals kein einzelnes Modell war. Seit #65 rechnet `select` sie über `WindowMeanModel`; für das finale Modell siehe [Explainability](../calibrated_bands/README.md#explainability-65).
 
 ![Pinball-Loss pro Stunde](../../../../docs/figures/gbm_quantile/select_pinball_by_hour.png)
 
