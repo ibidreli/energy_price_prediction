@@ -1,6 +1,6 @@
 """Bandit and online aggregation over existing models: tested and rejected (#21), not a model candidate.
 
-Issue #21, documented in docs/exploration/bandit/README.md. The strategies choose or weight the forecasts of existing models per delivery day. All of them
+Issue #21, documented in docs/04_models.md. The strategies choose or weight the forecasts of existing models per delivery day. All of them
 work on arrays with the axes day, quarter hour of the day, arm (model) and quantile:
 
 - ``forecasts`` has the shape (days, slots, arms, 3) and holds P10, P50 and P90,

@@ -7,11 +7,11 @@ Every feature is known when the forecast for delivery day D is issued (D-1, 11:0
 - Weather: PV-weighted global radiation of the six sites and its change from the previous to the
   next hour, and PV-weighted total cloud cover. Only from the run of D-2 18 UTC
   (``weather_forecasts.parquet`` holds no other run), available about nine hours before the issue
-  time (docs/data.md, section 1).
+  time (docs/02_data_and_eda.md, section 1).
 - Swissgrid history (``history_features``): price level, system balance and direction until the
   end of D-2. Every value is computed per delivery day through ``known_at_issue``, never with a
   fixed lag. Past prices are final here but were provisional at the issue time, so a backtest with
-  them is slightly optimistic (docs/data.md, section 1).
+  them is slightly optimistic (docs/02_data_and_eda.md, section 1).
 - Load, generation and day-ahead prices (``entsoe_features``, issue #37, from Energy-Charts): the
   day-ahead load forecast for D and its change over the hour, the week-ahead load forecast for D
   (ENTSO-E API only), the mean actual load of D-2, the solar and wind forecast for D and the
@@ -19,14 +19,14 @@ Every feature is known when the forecast for delivery day D is issued (D-1, 11:0
   spreads of the daily means to DE-LU, FR, IT-North and AT. Every value comes from
   ``known_at_issue_entsoe``: in the live period only what our job had fetched by D-1 11:00, before
   that only the series whose availability the live check confirmed. The price of D itself is never
-  used (docs/data.md, section 7).
+  used (docs/02_data_and_eda.md, section 7).
 
 The target ``aep_ct_kwh`` is the price of the quarter hour itself and never a feature of that
 quarter hour. The same holds for the direction label ``short`` (1 if the control area was short,
 TSI < 0): it is a second training target for models that forecast the direction first, never an
 input. Rows follow Swiss local time: the switch to summer time has 92, the switch to winter time
 100 quarter hours. A feature "at the same clock time" meets both days, because the short day has no
-02:xx and the long day has 02:xx twice (docs/data.md, section 1, "Zeitumstellung").
+02:xx and the long day has 02:xx twice (docs/02_data_and_eda.md, section 1, "Zeitumstellung").
 """
 
 from __future__ import annotations
@@ -110,7 +110,7 @@ def direction_label(balance: pd.DataFrame) -> pd.DataFrame:
     """Per quarter hour: 1.0 if the control area was short (TSI < 0), 0.0 if long, NaN without TSI.
 
     Same definition as the EDA (``eda.py``). In 2026 the price was never negative when short (price A)
-    and never above 27.6 ct/kWh when long (price B), see docs/overview.md.
+    and never above 27.6 ct/kWh when long (price B), see docs/00_domain.md.
     """
     tsi = balance["tsi_mw"]
     short = (tsi < 0).astype(float).where(tsi.notna())
@@ -240,7 +240,7 @@ def direction_at_clock(known: pd.DataFrame, day: pd.Timestamp, stamps_local: pd.
     """Direction on the local day ``day`` at the clock time of each stamp: +1 long, -1 short, as in the evaluation.
 
     Swissgrid's data has no gap and no duplicate in UTC. Local time does, because of the clock changes,
-    which affects the lookup for a target two and seven days later (docs/data.md, "Zeitumstellung"):
+    which affects the lookup for a target two and seven days later (docs/02_data_and_eda.md, "Zeitumstellung"):
 
     - Short day (e.g. 2026-03-29): clocks jump from 02:00 to 03:00, so 02:00 to 02:45 never happened
       and no direction exists. These targets get 0, "no information". A NaN would remove the whole
@@ -405,7 +405,7 @@ def build_table(inputs: Inputs, days: list[pd.Timestamp] | None = None) -> pd.Da
     table["holiday_pv_share"] = table["delivery_day"].map(holidays).fillna(0.0)
 
     # Quarter hours h:00 to h:45 (UTC hour h) take the radiation stamped h+1:00, the mean over that hour.
-    # Cloud cover is a momentary value, so it lies at most 60 minutes next to its stamp (docs/eda.md).
+    # Cloud cover is a momentary value, so it lies at most 60 minutes next to its stamp (docs/02_data_and_eda.md).
     table["hour_stamp_utc"] = table["timestamp_utc"].dt.floor("h") + pd.Timedelta(hours=1)
     hour_keys = ["delivery_day", "hour_stamp_utc"]
     weather = radiation_by_hour(inputs.weather, inputs.sites).merge(

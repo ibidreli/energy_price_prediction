@@ -8,7 +8,7 @@ Usage (from the repository root; ``make select MODEL=<name>``, ``make compare`` 
 ``python -m energy_price.evaluation.experiment final-test --unlock-test``   only once, after the freeze (issue #53)
 
 Options: ``--jobs N`` parallel folds, ``--track`` W&B runs (grouped by the issue number in the branch
-name or ``ISSUE`` in model.py, docs/experiment_tracking.md), ``--refit-every K`` (select only) and
+name or ``ISSUE`` in model.py, docs/archive/experiment_tracking.md), ``--refit-every K`` (select only) and
 ``--days START END`` (select only, a smoke test on part of the validation period). Results go to
 ``reports/<name>/select_*`` and ``reports/compare/`` (not versioned), figures to ``docs/figures/<name>/``.
 

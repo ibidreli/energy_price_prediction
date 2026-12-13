@@ -1,11 +1,13 @@
-# Baseline: lineare Quantilregression
+# Baseline im Detail
+
+Frühere ausführliche Doku der Baseline. Die gültige Kurzfassung steht in [`04_models.md`](../04_models.md#baseline).
 
 ## Kurzfassung
 
 - **Was:** Am Vortag um 11:00 sagen wir für jede Viertelstunde des nächsten Tages drei Preise voraus: eine untere Grenze (P10), einen mittleren Wert (P50) und eine obere Grenze (P90).
 - **Modell:** lineare Quantilregression, ein einfaches und erklärbares Modell. Variante B2 ist der Massstab für alle anderen Modelle.
 - **Vergleich:** eine Referenz, die einfach die Preise derselben Uhrzeit der letzten 56 Tage nimmt.
-- **Ablauf:** täglich neu trainiert, ausgewählt und verglichen auf April bis August, Test im September und Oktober ([Trainingspipeline](../training_pipeline.md)).
+- **Ablauf:** täglich neu trainiert, ausgewählt und verglichen auf April bis August, Test im September und Oktober ([Trainingspipeline](evaluation_pipeline_detail.md#trainingspipeline-tägliches-walk-forward)).
 - **Ergebnis:** Auf der Validierung hat B2 einen Pinball Loss von 3.248 und einen MAE von 9.793 ct/kWh, die Referenz 3.301 und 9.943. Der Vorsprung ist nicht gesichert ([Abschnitt 8](#8-ergebnisse-neue-pipeline)).
 
 ## 1. Ausführen
@@ -14,7 +16,7 @@
 make test                                         # Tests, unter anderem gegen Data Leakage
 python -m energy_price.evaluation.experiment baseline_model select --days 2026-04-01 2026-04-03   # Probelauf
 make select MODEL=baseline_model                  # 30 Kandidaten auf allen Validierungstagen, mit Grafiken
-make select MODEL=baseline_model TRACK=1 JOBS=4   # zusätzlich in W&B (docs/experiment_tracking.md)
+make select MODEL=baseline_model TRACK=1 JOBS=4   # zusätzlich in W&B (docs/archive/experiment_tracking.md)
 make compare                                      # nachdem CHOSEN in model.py festgehalten und committet ist
 ```
 
@@ -22,7 +24,7 @@ Ergebnisse landen in `reports/baseline_model/select_*` (nicht im Git), Grafiken 
 
 ## 2. Dateien
 
-Für alle Modelle gilt derselbe Aufbau ([Modellstruktur](README.md)). Der Ordner `src/energy_price/models/baseline_model/` enthält nur `model.py` (`GRID`, `WINDOWS`, `CHOSEN`) und `README.md` (Steckbrief). Die übrigen Bausteine wurden für die Baseline gebaut und gelten für alle Modelle:
+Für alle Modelle gilt derselbe Aufbau ([Modellstruktur](../04_models.md)). Der Ordner `src/energy_price/models/baseline_model/` enthält nur `model.py` (`GRID`, `WINDOWS`, `CHOSEN`). Die übrigen Bausteine wurden für die Baseline gebaut und gelten für alle Modelle:
 
 | Datei | Inhalt | Warum |
 |---|---|---|
@@ -142,7 +144,7 @@ Der Pinball Loss misst, wie gut die drei Grenzen liegen. Er bestraft Bänder, di
 
 ## 6. Backtest ohne Data Leakage
 
-Details und Herleitung stehen in der [Trainingspipeline](../training_pipeline.md). Kurz:
+Details und Herleitung stehen in der [Trainingspipeline](evaluation_pipeline_detail.md#trainingspipeline-tägliches-walk-forward). Kurz:
 
 - **Jeder Liefertag ist ein Ursprung:** Für D = 03.06. wird am 02.06. um 11:00 prognostiziert, trainiert mit Preisen bis Ende 01.06. (D−2).
 - **Täglich neu trainiert**, in jedem der vier Fenster (`expanding`, `rolling_28d`, `rolling_56d`, `rolling_90d`) und ihrem Mittel `window_mean`.
@@ -156,7 +158,7 @@ Details und Herleitung stehen in der [Trainingspipeline](../training_pipeline.md
 
 **Einstellungen:** `GRID` = B1 und B2 × Regularisierung `alpha` 0, 0.01, 0.1 (Bremse gegen zu grosse Koeffizienten). Gewählt in #51: B2 mit `rolling_90d`, B1 mit `window_mean`, beide ohne Regularisierung.
 
-**Restrisiko:** Trainiert wird mit den finalen Preisen. Um 11:00 gab es nur provisorische Werte. Die Ergebnisse sind darum leicht zu gut ([`data.md`](../data.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)).
+**Restrisiko:** Trainiert wird mit den finalen Preisen. Um 11:00 gab es nur provisorische Werte. Die Ergebnisse sind darum leicht zu gut ([`02_data_and_eda.md`](data_eda_detail.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)).
 
 ## 7. Aktuell noch offen
 
@@ -179,7 +181,7 @@ Validierung 01.04. bis 31.08.2026, 152 Tage (der 24.06. fehlt für alle, weil di
 - **Die Sonne hilft:** B1 ist um 0.061 schlechter als B2 (Intervall +0.012 bis +0.112, ganz über 0).
 - **Die Bänder sind weiter zu schmal:** Coverage 76.9 % statt 80 %, im August 74.0 %.
 
-Werte je Monat und die Grafiken stehen im [Steckbrief](../../src/energy_price/models/baseline_model/README.md#4-ergebnisse-neue-pipeline), der Vergleich aller Modelle in der [Trainingspipeline](../training_pipeline.md#7-ergebnisse-auf-den-validierungsblöcken). Die Validierungszahlen sind optimistisch, eine unverzerrte Zahl liefert erst der Test (#53).
+Werte je Monat und die Grafiken stehen im [Steckbrief](../04_models.md#ergebnisse-im-vergleich), der Vergleich aller Modelle in der [Trainingspipeline](evaluation_pipeline_detail.md#7-ergebnisse-auf-den-validierungsblöcken). Die Validierungszahlen sind optimistisch, eine unverzerrte Zahl liefert erst der Test (#53).
 
 ## Historie (alte Pipeline)
 

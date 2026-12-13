@@ -272,7 +272,7 @@ def test_the_availability_report_reads_the_real_fetch_log_format(tmp_path):
 
 
 @pytest.mark.realdata
-@pytest.mark.skipif(not LOGS, reason="no live fetch log yet, see docs/data.md, section 7")
+@pytest.mark.skipif(not LOGS, reason="no live fetch log yet, see docs/02_data_and_eda.md, section 7")
 def test_the_live_job_answered_before_11_on_every_day():
     log = pd.concat([pd.read_csv(path, dtype=str, keep_default_na=False) for path in LOGS])
     unchecked = availability(log).query("not checked")

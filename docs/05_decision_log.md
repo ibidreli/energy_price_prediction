@@ -1,51 +1,16 @@
 # **Decision Log**
 
-## **1. Ausgangslage**
+## **1. Grundlagen**
 
-### **Auftrag**
+Dieses Log hält die Entscheide fest, die dem Team überlassen waren. Was das Modul verlangt, steht in [`01_assignment.md`](01_assignment.md).
 
-Das Modul verlangt eine Prognose der Schweizer Ausgleichsenergiepreise mit einem Konfidenzmass pro Vorhersage. Mit dem Coach wurde der Rahmen dafür festgelegt.
-
-- **Zielgrösse:** Ausgleichsenergiepreis pro Viertelstunde, im Einpreissystem derselbe Preis für beide Richtungen
-- **Zeitpunkt:** am Vortag um 11:00
-- **Horizont:** alle 96 Viertelstunden des Liefertags
-- **Datenbasis:** nur ab 01.01.2026 (Einpreissystem)
-
-Datenquellen, Merkmale, Methode, Metrik und Validierung waren dem Team überlassen. Diese Entscheide stehen in diesem Log.
-
-### **Begriffe**
-
-- **D:** Liefertag
-- **D−1:** Vortag, an dem um 11:00 die Prognose entsteht
-- **D−2:** Tag davor, letzter Tag mit bekannten Swissgrid-Daten
-- **Konfidenzmass:** Band von P10 bis P90, in dem der Preis mit 80 % Wahrscheinlichkeit liegt
-- **short und long:** der Regelzone fehlt Strom (short) oder sie hat Überschuss (long)
-- **Status:** gültig, angepasst (ersetzt einen früheren Entscheid) oder verworfen
-
-### **Datensätze**
-
-| ID | Datensatz | Quelle |
-|---|---|---|
-| D1 | Ausgleichsenergiepreis (Zielgrösse) | Swissgrid |
-| D2 | Regelzonenbilanz | Swissgrid |
-| D3 | Wetterprognosen an sechs Standorten | ECMWF |
-| D4 | Feiertage und PV-Leistung je Kanton | Kantone, BFE |
-| D5 | Stauseen | BFE |
-| D6 | Day-Ahead-Preise | Energy-Charts (anstelle von ENTSO-E) |
-| D7 | Last- und Erzeugungsprognosen | Energy-Charts (anstelle von ENTSO-E) |
-
-### **Feature-Sets**
-
-| Set | Inhalt | Datensätze |
-|---|---|---|
-| B1 | Kalender | D4 |
-| B2 | B1 plus Sonnenprognose | D3, D4 |
-| B3 | B2 plus Preisniveau bis D−2 | D1, D3, D4 |
-| B4 | B3 plus Systembilanz bis D−2 und Bewölkung | D1 bis D4 |
-| B5 | B4 plus Day-Ahead-Preise | D1 bis D4, D6 |
-| B6 | B5 plus Last | D1 bis D4, D6, D7 |
+- **Begriffe** wie D, D−1, D−2, short und long stehen in [`00_domain.md`](00_domain.md#2-begriffe)
+- **Datensätze** D1 bis D7 und **Feature-Sets** B1 bis B6 stehen in [`02_data_and_eda.md`](02_data_and_eda.md#1-datensätze)
+- **Status** eines Entscheids ist gültig, angepasst (ersetzt einen früheren Entscheid) oder verworfen
 
 ## **2. Daten und Merkmale**
+
+Details in [`02_data_and_eda.md`](02_data_and_eda.md).
 
 | ID | Entscheid | Status | Daten | Begründung |
 |---|---|---|---|---|
@@ -55,6 +20,8 @@ Datenquellen, Merkmale, Methode, Metrik und Validierung waren dem Team überlass
 | 4 | Stauseedaten in keinem Modell | verworfen | D5 | Der Füllstand wird nur einmal pro Woche gemeldet. Er ist damit für alle Viertelstunden einer Woche derselbe Wert und kann nicht erklären, warum der Preis von Viertelstunde zu Viertelstunde schwankt. Deshalb haben wir entschieden, die Datenquelle zu verwerfen und in keinem Modell hinzuzufügen |
 
 ## **3. Metrik und Referenz**
+
+Details in [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md).
 
 | ID | Entscheid | Status | Daten | Begründung |
 |---|---|---|---|---|
@@ -66,6 +33,8 @@ Datenquellen, Merkmale, Methode, Metrik und Validierung waren dem Team überlass
 
 ## **4. Validierung und Pipeline**
 
+Details in [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md).
+
 | ID | Entscheid | Status | Daten | Begründung |
 |---|---|---|---|---|
 | 10 | Tägliches Walk-forward | angepasst | alle | Das Modell soll nie Daten sehen, die am Prognosezeitpunkt noch nicht bekannt waren. Zuerst trainierten wir nur wöchentlich neu. Deshalb haben wir entschieden, jeden Liefertag D einzeln nachzustellen.<br>1) Training mit allen Daten bis Ende D−2<br>2) Prognose für die 96 Viertelstunden von D<br>3) Einen Tag weiterrücken und wiederholen |
@@ -75,6 +44,8 @@ Datenquellen, Merkmale, Methode, Metrik und Validierung waren dem Team überlass
 | 14 | Experiment-Tracking mit W&B nicht weiterverfolgt | verworfen | keine | Geplant war, alle Läufe zentral in W&B zu erfassen. Der Aufwand war für ein Projekt dieser Grösse unverhältnismässig, und nur ein Teammitglied (Luca) kannte das Werkzeug |
 
 ## **5. Modelle**
+
+Details in [`04_models.md`](04_models.md).
 
 | ID | Modell (Code) | Entscheid | Feature-Set | Status | Begründung |
 |---|---|---|---|---|---|

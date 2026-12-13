@@ -1,4 +1,4 @@
-# Scheduled download of the issue #37 data (docs/data.md, section 7): load and generation forecasts,
+# Scheduled download of the issue #37 data (docs/02_data_and_eda.md, section 7): load and generation forecasts,
 # actual load and day-ahead prices.
 #
 # Source 1, always: Energy-Charts, public API, no key. Source 2, only when the repository secret

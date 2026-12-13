@@ -20,9 +20,9 @@ each source on its own:
   backfill never fills the gap, because it was downloaded later.
 - Before: backfill values of the series that ``HISTORY_RULES[source]`` allows, of each value the
   earliest download. This transfers the result of the live check to the history. It is an
-  assumption, like the D-2 limit for Swissgrid (docs/data.md, sections 1 and 7).
+  assumption, like the D-2 limit for Swissgrid (docs/02_data_and_eda.md, sections 1 and 7).
 
-``availability`` evaluates the fetch logs against the criterion of docs/data.md, section 7.
+``availability`` evaluates the fetch logs against the criterion of docs/02_data_and_eda.md, section 7.
 
 Usage: ``python -m energy_price.data.entsoe --log data/entsoe/*/snapshots/fetch_log.csv --out data/entsoe/availability.csv``
 """
@@ -57,7 +57,7 @@ LATEST_DAY = {
     "price_day_ahead": -1,
 }
 # May the backfill be used before the live period? Decided per source from the live check
-# (docs/data.md, section 7). Until then only the day-ahead prices, whose auction for D-1 closes on D-2.
+# (docs/02_data_and_eda.md, section 7). Until then only the day-ahead prices, whose auction for D-1 closes on D-2.
 PENDING = {"load_day_ahead": False, "load_week_ahead": False, "solar_day_ahead": False, "wind_day_ahead": False,
            "load_actual": False, "price_day_ahead": True}
 HISTORY_RULES = {"energy_charts": dict(PENDING), "entsoe_api": dict(PENDING)}
@@ -233,7 +233,7 @@ def availability(log: pd.DataFrame) -> pd.DataFrame:
 
 
 def availability_summary(report: pd.DataFrame, min_days: int = 7) -> pd.DataFrame:
-    """Per source, series and zone: checked days, of these complete before 11:00, and the criterion of docs/data.md."""
+    """Per source, series and zone: checked days, of these complete before 11:00, and the criterion of docs/02_data_and_eda.md."""
     keys = ["provider", "series", "zone"]
     grouped = report.groupby(keys)
     summary = pd.DataFrame({
@@ -256,7 +256,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     logs = [pd.read_csv(path, dtype=str, keep_default_na=False) for path in args.log if path.exists()]
     if not logs:
-        print("no fetch log yet: the scheduled job has not run (docs/data.md, section 7)")
+        print("no fetch log yet: the scheduled job has not run (docs/02_data_and_eda.md, section 7)")
         return
     report = availability(pd.concat(logs, ignore_index=True))
     if report.empty:
