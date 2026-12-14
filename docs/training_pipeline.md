@@ -1,6 +1,6 @@
 # Trainingspipeline: tägliches Walk-forward
 
-> Konzept zu #36, Stand 17.11.2026. Umgesetzt in #48 (Kern) und #49 (Modelle), Zahlen aus #51 in [Abschnitt 6](#6-neutraining-und-rechenzeit) und [7](#7-ergebnisse-auf-den-validierungsblöcken). Metriken und Referenz stehen in [`evaluation.md`](evaluation.md), die Datengrenze D−2 in [`data.md`](data.md#1-die-regel-gegen-datenlecks).
+> Konzept zu #36, Stand 17.11.2026. Umgesetzt in #48 (Kern) und #49 (Modelle), Zahlen aus #51 in [Abschnitt 6](#6-neutraining-und-rechenzeit) und [7](#7-ergebnisse-auf-den-validierungsblöcken). Testergebnis (#53, 14.12.2026) in [`test_evaluation.md`](test_evaluation.md). Metriken und Referenz stehen in [`evaluation.md`](evaluation.md), die Datengrenze D−2 in [`data.md`](data.md#1-die-regel-gegen-datenlecks).
 
 ## 1. Überblick
 
@@ -172,12 +172,25 @@ Kandidaten inklusive `window_mean`, das kein eigenes Training braucht. Fits = Ze
 
 **Vorbehalt:** Die Validierungszahlen sind optimistisch, weil jedes `CHOSEN` das beste von vielen Settings auf denselben Tagen ist ([Einschränkungen](#8-einschränkungen)). Der Test in #53 wählt nicht mehr aus: Er schätzt die Güte des vorher festgelegten Primärmodells `calibrated_gbm_quantile` ([Testlauf](#der-eine-testlauf-53-vor-dem-lauf-festgelegt)).
 
+### Ergebnis auf der Testperiode (#53)
+
+> Ein Lauf am 13.12.2026 auf dem Freeze `90dd77a`, 61 Tage, 5'860 Viertelstunden, alle 12 Prognosen vollständig. Alle Zahlen, die Aufschlüsselungen und die Reflexion stehen in **[`test_evaluation.md`](test_evaluation.md)**, die Rohergebnisse in [`results/test_2026-09_10/`](results/test_2026-09_10/README.md).
+
+| Modell | Pinball Test | Differenz zur Referenz [95 %] | Differenz zu B2 [95 %] | Abdeckung |
+|---|---|---|---|---|
+| **`calibrated_gbm_quantile` (Primärmodell)** | **2.913** | **−0.123 (−0.178 bis −0.045)** | −0.010 (−0.024 bis +0.031) | 77.6 % |
+| B2 | 2.923 | −0.113 (−0.191 bis −0.039) | Massstab | 75.3 % |
+| Referenz | 3.036 | Massstab | +0.113 (+0.039 bis +0.191) | 69.1 % |
+
+- **Das finale Modell schlägt die Referenz gesichert** (Skill 4.1 %, Validierung 3.4 %), ist aber **nicht besser als B2**.
+- **Rang 4 von 10 verschiedenen Prognosen:** `quantile_lasso_d2` (2.814) und das verworfene `gbm_day_ahead` (2.842) waren besser. Wie vorab festgelegt, wird nicht gewechselt ([Begründung](test_evaluation.md#74-zwei-kontextmodelle-sind-besser-wir-wechseln-trotzdem-nicht)).
+
 ## 8. Einschränkungen
 
 - **Test zwei statt mindestens zwölf Monate:** Lago et al. empfehlen mindestens ein Jahr (Abschn. 5.1). Das Einpreissystem gilt erst seit 01.01.2026, der Test zeigt also nur den Herbst.
 - **Finale statt provisorische Preise:** Um 11 Uhr wären nur provisorische Preise bekannt gewesen. Der Rückblick ist dadurch leicht zu optimistisch, die Grösse ist nicht gemessen ([Restrisiko](data.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)).
 - **EDA hat in den Test geschaut:** TSI und Wetter von September und Oktober (H2, H3; TSI 26.10. bis 31.10. für die Umstellung auf Viertelstunden), keine Preise. Darum „Testperiode mit Vorbehalt“.
-- **Validierungszahl ist optimistisch:** Das gewählte Setting ist das beste von vielen auf denselben Tagen. Eine unverzerrte Zahl liefert erst der Test.
+- **Validierungszahl ist optimistisch:** Das gewählte Setting ist das beste von vielen auf denselben Tagen. Eine unverzerrte Zahl liefert erst der Test. Er bestätigt den Effekt: Der Vorsprung des Primärmodells auf B2 schrumpfte von −0.058 auf −0.010 ([Testevaluierung](test_evaluation.md#5-validierung-gegen-test)).
 
 ## 9. Herleitung
 

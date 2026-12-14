@@ -1,6 +1,6 @@
 # Quantil-LASSO mit Daten bis D−2
 
-**Status:** Auswahl abgeschlossen (#51), Test offen (#53) · **Verantwortlich:** Luca Manna · **Issue:** #27 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
+**Status:** Auswahl abgeschlossen (#51), Test abgeschlossen (#53): `quantile_lasso` (B2) 3.406, schlechtestes Modell im Test; `quantile_lasso_d2` (B3) 2.814, bestes Modell im Test, gegenüber der Referenz −0.222 (95 %: −0.352 bis −0.109). Es lief als Kontext, das finale Modell wird deshalb nicht gewechselt ([Testevaluierung](../../../../docs/test_evaluation.md#74-zwei-kontextmodelle-sind-besser-wir-wechseln-trotzdem-nicht)) · **Verantwortlich:** Luca Manna · **Issue:** #27 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
 
 ## Hypothese
 

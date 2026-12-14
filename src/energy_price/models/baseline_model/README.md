@@ -1,6 +1,6 @@
 # Baseline: lineare Quantilregression
 
-**Status:** Massstab für alle Modelle, Auswahl abgeschlossen (#51), Test offen (#53) · **Verantwortlich:** Rodrigo Urech · **Issue:** #6 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md) · **Ausführliche Doku:** [`docs/models/baseline_model.md`](../../../../docs/models/baseline_model.md)
+**Status:** Massstab für alle Modelle, Auswahl abgeschlossen (#51), Test abgeschlossen (#53): B2 2.923, gegenüber der Referenz −0.113 (95 %: −0.191 bis −0.039), gleich gut wie das finale Modell; B1 3.106, schlechter als die Referenz ([Testevaluierung](../../../../docs/test_evaluation.md)) · **Verantwortlich:** Rodrigo Urech · **Issue:** #6 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md) · **Ausführliche Doku:** [`docs/models/baseline_model.md`](../../../../docs/models/baseline_model.md)
 
 ## 1. Hypothese
 
