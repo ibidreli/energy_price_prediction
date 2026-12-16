@@ -69,6 +69,10 @@ flowchart LR
 
 ![Coverage nach Monat](../../../../docs/figures/calibrated_bands/select_coverage_by_month.png)
 
+### Explainability (#65)
+
+Worauf sich dieses Modell stützt (Permutation Importance je Quantil, Partial Dependence der Strahlung) und der Vergleich mit H3 und H8 stehen in [`docs/explainability.md`](../../../../docs/explainability.md). Kurz: Die Strahlung trägt am meisten, vor allem P10, die Position in der Stunde ist für P50 fast so wichtig.
+
 ## 5. Belege
 
 - **Code:** `src/energy_price/models/calibrated_bands/model.py`, `src/energy_price/models/shared/calibration.py`
