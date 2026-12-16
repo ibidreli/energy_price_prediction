@@ -7,7 +7,10 @@ import pandas as pd
 
 from energy_price.evaluation.scores import score
 from energy_price.features.dataset import TARGET
-from energy_price.models.shared.base import QuantileModel
+from energy_price.models.shared.base import COLUMNS, QuantileModel
+
+# Mean pinball over the three quantiles (no suffix) and the pinball of each quantile.
+LOSS_SUFFIXES = ("", *(f"_{column}" for column in COLUMNS.values()))
 
 
 def grouped_permutation_importance(
@@ -23,6 +26,9 @@ def grouped_permutation_importance(
     Derived interactions are recomputed by ``predict``. All groups use the same complete
     validation rows and permutations. Results measure model reliance, not causality;
     correlated sources and interactions mean importances need not add up.
+
+    ``importance`` is the increase of the mean pinball over P10, P50 and P90; ``importance_q10``,
+    ``importance_q50`` and ``importance_q90`` are the increases of each quantile's own pinball.
     """
     if n_repeats < 1:
         raise ValueError("n_repeats must be positive")
@@ -33,15 +39,8 @@ def grouped_permutation_importance(
     if not groups or any(not columns for columns in groups.values()):
         raise ValueError("importance groups must contain at least one column each")
 
-    prediction = model.predict(table)
-    complete = prediction.notna().all(axis=1) & table[TARGET].notna()
-    if "delivery_day" in table:
-        # Match the backtest: an incomplete weather day is excluded for every model.
-        complete &= complete.groupby(table["delivery_day"]).transform("all")
-    validation = table.loc[complete].copy()
-    if validation.empty:
-        raise ValueError("no complete validation rows for permutation importance")
-    baseline = score(pd.concat([validation, prediction.loc[complete]], axis=1))["pinball"]
+    validation, prediction = complete_rows(model, table)
+    baseline = _losses(validation, prediction)
     rng = np.random.default_rng(random_state)
     permutations = [rng.permutation(len(validation)) for _ in range(n_repeats)]
     records = []
@@ -52,9 +51,28 @@ def grouped_permutation_importance(
         for repeat, permutation in enumerate(permutations):
             shuffled = validation.copy()
             shuffled[columns] = validation.iloc[permutation][columns].to_numpy()
-            forecast = model.predict(shuffled)
-            loss = score(pd.concat([validation, forecast], axis=1))["pinball"]
-            records.append({"group": group, "repeat": repeat, "baseline_pinball": baseline,
-                            "permuted_pinball": loss, "importance": loss - baseline,
-                            "n_quarter_hours": len(validation)})
+            loss = _losses(validation, model.predict(shuffled))
+            record = {"group": group, "repeat": repeat}
+            for suffix in LOSS_SUFFIXES:
+                record |= {f"baseline_pinball{suffix}": baseline[suffix], f"permuted_pinball{suffix}": loss[suffix],
+                           f"importance{suffix}": loss[suffix] - baseline[suffix]}
+            records.append(record | {"n_quarter_hours": len(validation)})
     return pd.DataFrame(records)
+
+
+def complete_rows(model: QuantileModel, table: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rows with a price and a complete forecast, and that forecast; whole days only, as in the backtest."""
+    prediction = model.predict(table)
+    complete = prediction.notna().all(axis=1) & table[TARGET].notna()
+    if "delivery_day" in table:
+        # Match the backtest: an incomplete weather day is excluded for every model.
+        complete &= complete.groupby(table["delivery_day"]).transform("all")
+    validation = table.loc[complete].copy()
+    if validation.empty:
+        raise ValueError("no complete validation rows for permutation importance")
+    return validation, prediction.loc[complete]
+
+
+def _losses(validation: pd.DataFrame, forecast: pd.DataFrame) -> dict[str, float]:
+    scores = score(pd.concat([validation, forecast], axis=1))
+    return {suffix: scores[f"pinball{suffix}"] for suffix in LOSS_SUFFIXES}

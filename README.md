@@ -13,6 +13,7 @@ How models are trained, selected and compared: **[`docs/training_pipeline.md`](d
 | [`docs/training_pipeline.md`](docs/training_pipeline.md) | **Training pipeline:** daily walk-forward, windows, selection on the validation months, comparison, locked test period, commands |
 | [`docs/test_evaluation.md`](docs/test_evaluation.md) | **Test result:** the one test run on September and October 2026 (#53), metrics of all twelve forecasts, the final model and a reflection; raw results in [`docs/results/test_2026-09_10/`](docs/results/test_2026-09_10/README.md) |
 | [`docs/evaluation.md`](docs/evaluation.md) | Forecast output (P10, P50, P90), metrics (mean pinball loss, MAE, coverage, width), reference and backtest, with reasons derived from the data (notebook chapter 1.4); code in `src/energy_price/metrics.py` |
+| [`docs/explainability.md`](docs/explainability.md) | Explainability of the final model: permutation importance per quantile and radiation partial dependence on the validation days, compared with H3 and H8 (#65) |
 | [`docs/metric.md`](docs/metric.md) | Replaced by `docs/evaluation.md`, kept as a pointer |
 | [`docs/project_management.md`](docs/project_management.md) | Kanban workflow, WIP limits, Definition of Ready/Done, labels, rituals |
 | [`docs/models/README.md`](docs/models/README.md) | Model structure: one folder per model, shared backtest, how to start a new model from the template |

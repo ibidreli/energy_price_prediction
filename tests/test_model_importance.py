@@ -81,3 +81,22 @@ def test_importance_excludes_a_whole_day_with_incomplete_forecasts():
     table.loc[0, "radiation"] = np.nan
     result = grouped_permutation_importance(RadiationModel(), table, {"radiation": ["radiation"]}, n_repeats=1)
     assert result["n_quarter_hours"].iloc[0] == 96
+
+
+def test_importance_is_reported_per_quantile():
+    class BandModel(RadiationModel):
+        """P50 fixed, only the band follows the radiation."""
+
+        def predict(self, table):
+            spread = 1 + table["radiation"] / 100
+            return pd.DataFrame({"q10": -spread, "q50": 0.0, "q90": spread}, index=table.index)
+
+    table = synthetic_table(days=2)
+    result = grouped_permutation_importance(BandModel(), table, {"radiation": ["radiation"]}, n_repeats=2)
+
+    assert (result["importance_q50"] == 0).all()
+    assert (result["importance_q90"] != 0).all()
+    np.testing.assert_allclose(result["importance"],
+                               result[["importance_q10", "importance_q50", "importance_q90"]].mean(axis=1))
+    summary = importance_summary(result)
+    assert {"importance_q10_mean", "importance_q50_std", "importance_q90_mean"} <= set(summary.columns)

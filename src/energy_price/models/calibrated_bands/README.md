@@ -69,6 +69,12 @@ flowchart LR
 
 ![Coverage nach Monat](../../../../docs/figures/calibrated_bands/select_coverage_by_month.png)
 
+
+
+### Explainability (#65)
+
+Worauf sich dieses Modell stützt (Permutation Importance je Quantil, Partial Dependence der Strahlung) und der Vergleich mit H3 und H8 stehen in [`docs/explainability.md`](../../../../docs/explainability.md). Kurz: Die Strahlung trägt am meisten, vor allem P10, die Position in der Stunde ist für P50 fast so wichtig.
+
 ### Test (#53)
 
 > Einmaliger Testlauf 01.09. bis 31.10.2026, 61 Tage, Freeze `90dd77a`. `calibrated_gbm_quantile` war vor dem Lauf als Primärmodell festgelegt. Alle Zahlen und die Reflexion in der [Testevaluierung](../../../../docs/test_evaluation.md).
@@ -83,6 +89,7 @@ flowchart LR
 - **Die Kalibrierung trägt das Ergebnis:** Ohne sie schlägt das Boosting die Referenz im Test nicht, mit ihr gesichert (Differenz kalibriert minus roh −0.137, 95 %: −0.218 bis −0.048, explorativ)
 - **Hypothese zur Hälfte bestätigt:** Der Pinball ist besser als die Basis statt höchstens 1 % schlechter, die Abdeckung verfehlt mit 77.6 % das Ziel von 78 bis 82 % knapp
 - **Im Oktober zu tief:** Das Preisniveau stieg, 21 % der Preise lagen über P90. Die Korrektur aus 56 Fehlertagen holt das nur teilweise auf (Abdeckung 71.4 % statt 55.9 % ohne Kalibrierung)
+
 
 ## 5. Belege
 

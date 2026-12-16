@@ -25,7 +25,8 @@ A model folder only needs a ``model.py`` with:
 
 Optional: ``WINDOWS`` (default ``DESIGN.windows``), ``REFIT_EVERY`` (default ``DESIGN.refit_every``),
 ``ISSUE`` for W&B grouping, ``RUN_INFO`` for notes, ``COEFFICIENTS_SHOWN`` for a coefficient figure,
-``IMPORTANCE_GROUPS`` for permutation importance of the selected candidate, and
+``IMPORTANCE_GROUPS`` for permutation importance of the selected candidate (a ``window_mean`` candidate
+via ``models.shared.window_mean.WindowMeanModel``), and
 ``select_candidates(scores, settings_by_name)`` returning named CHOSEN settings for experiments that
 select separately for multiple base models; they are stored under ``chosen`` in the selection record.
 """
@@ -80,6 +81,7 @@ from energy_price.evaluation.figures import backtest_figures, coefficients_figur
 from energy_price.evaluation.scores import daily_pinball, score
 from energy_price.features.dataset import DIRECTION, TARGET, build_table, load_inputs, quarter_hours
 from energy_price.features.design import design_matrix
+from energy_price.models.shared.window_mean import WindowMeanModel
 from energy_price.paths import FIGURES_DIR, REPORTS_DIR, ROOT
 
 BASELINE_MODEL, BASELINE_VARIANT = "baseline_model", "B2"
@@ -329,12 +331,16 @@ def select(name: str, jobs: int = -1, out_dir: Path | None = None, do_track: boo
 
     importance = None
     groups = getattr(module, "IMPORTANCE_GROUPS", None)
-    if groups and candidates[best]["window"] == WINDOW_MEAN:
-        print("select: no permutation importance for a window mean, it has no single fitted model", flush=True)
-    elif groups:
+    if groups:
         print("select: grouped permutation importance of the selected candidate on validation folds", flush=True)
-        window, params = split(candidates[best])
-        details = backtest_importance(table, days, partial(module.MODEL, **params), groups, window,
+        if candidates[best]["window"] == WINDOW_MEAN:
+            # One fit per fold of all window models, averaged like the window mean (issue #65).
+            params = {k: v for k, v in candidates[best].items() if k != "window"}
+            window, make_model = None, partial(WindowMeanModel, partial(module.MODEL, **params), windows)
+        else:
+            window, params = split(candidates[best])
+            make_model = partial(module.MODEL, **params)
+        details = backtest_importance(table, days, make_model, groups, window,
                                       getattr(module, "IMPORTANCE_REPEATS", 5), jobs=jobs, refit_every=refit)
         details.to_csv(out_dir / "select_feature_importance_repeats.csv", index=False)
         importance = importance_summary(details)
