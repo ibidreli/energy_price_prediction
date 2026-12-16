@@ -12,6 +12,7 @@ How models are trained, selected and compared: **[`docs/training_pipeline.md`](d
 | [`docs/eda.md`](docs/eda.md) | Exploratory analysis in two rounds (H1 to H12), feature candidates, questions for the owner; notebook [`notebooks/01_exploratory_data_analysis.ipynb`](notebooks/01_exploratory_data_analysis.ipynb) |
 | [`docs/training_pipeline.md`](docs/training_pipeline.md) | **Training pipeline:** daily walk-forward, windows, selection on the validation months, comparison, locked test period, commands |
 | [`docs/test_evaluation.md`](docs/test_evaluation.md) | **Test result:** the one test run on September and October 2026 (#53), metrics of all twelve forecasts, the final model and a reflection; raw results in [`docs/results/test_2026-09_10/`](docs/results/test_2026-09_10/README.md) |
+| [`docs/06_reflection.md`](docs/06_reflection.md) | **Reflection:** what we would do differently (domain, structure, realistic goal, common thread, W&B), negative results, limits and lessons after the test run (#69) |
 | [`docs/evaluation.md`](docs/evaluation.md) | Forecast output (P10, P50, P90), metrics (mean pinball loss, MAE, coverage, width), reference and backtest, with reasons derived from the data (notebook chapter 1.4); code in `src/energy_price/metrics.py` |
 | [`docs/explainability.md`](docs/explainability.md) | Explainability of the final model: permutation importance per quantile and radiation partial dependence on the validation days, compared with H3 and H8 (#65) |
 | [`docs/metric.md`](docs/metric.md) | Replaced by `docs/evaluation.md`, kept as a pointer |
