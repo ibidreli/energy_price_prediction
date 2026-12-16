@@ -1,6 +1,6 @@
 # Reflexion
 
-> Stand: 2026-12-05. Zahlen der neuen Pipeline aus PR #58 (#51), Validierung 01.04. bis 31.08.2026, 152 Tage, identische Viertelstunden. Wird nach dem Test (#53) und der Auswertung von ENTSO-E (#37) ergänzt und beim Umbau von `docs/` (#42) zu `06_reflection.md`.
+> Stand: 2026-12-05. Zahlen der neuen Pipeline aus PR #58 (#51), Validierung 01.04. bis 31.08.2026, 152 Tage, identische Viertelstunden. Wird nach dem Test (#53) und der Auswertung von ENTSO-E (#37) ergänzt und beim Umbau von `docs/` (#42) zu `06_reflection.md`. Die Reflexion des Testlaufs steht eigenständig in [`test_evaluation.md`](test_evaluation.md) (14.12.2026).
 
 ## 1. Negative Ergebnisse
 
@@ -26,6 +26,7 @@ Details in [`quantile_lasso`](../src/energy_price/models/quantile_lasso/README.m
 
 - Das Quantil-LASSO mit Preisniveau bis D−2 (`B3`) ist mit 3.264 und MAE 9.879 schlechter als dasselbe Modell nur mit Kalender und Sonne (3.256, MAE 9.779)
 - Die Vergangenheit des Preises trägt am Vortag kaum Information. Das spricht auch gegen ein Sequenzmodell
+- **Nach dem Test (#53) gilt das nur für die Validierung:** Im September und Oktober, als das Preisniveau stark stieg, war genau dieses Modell (`quantile_lasso_d2`) mit 2.814 das beste. Die Erklärung ist eine Vermutung nach dem Test ([Testevaluierung](test_evaluation.md#73-im-oktober-stieg-das-preisniveau))
 
 ### Der Bandit wird nicht weiterverfolgt
 
@@ -52,7 +53,7 @@ Details in #25.
 
 - Jedes `CHOSEN` ist das beste von bis zu 48 Kandidaten auf denselben Tagen
 - Die alte Pipeline zeigt, wie gross dieser Effekt ist. Das Regime-Modell lag im Tuning 3.7 % vor der Referenz und im Test 0.8 % dahinter, das Gradient Boosting fiel von 4.05 % auf 1.20 %
-- Eine unverzerrte Zahl liefert erst der einmalige Test auf September und Oktober (#53)
+- Eine unverzerrte Zahl liefert erst der einmalige Test auf September und Oktober (#53). Er bestätigt den Effekt: Das kalibrierte Gradient Boosting hält seinen Skill zur Referenz (4.1 %), sein Vorsprung auf B2 schrumpft aber auf 0.3 % und ist nicht mehr gesichert ([Testevaluierung](test_evaluation.md))
 
 ### Die Unterschiede sind klein
 
@@ -113,7 +114,7 @@ Details in #25.
 ## 4. Ausblick
 
 - ENTSO-E (#37) vor dem Freeze auswerten, weil danach kein Modell mehr geändert wird
-- Den Test auf September und Oktober genau einmal laufen lassen (#53)
+- ~~Den Test auf September und Oktober genau einmal laufen lassen (#53)~~ erledigt am 13.12.2026, [Testevaluierung](test_evaluation.md)
 - Den Wert der Richtung für das Regime-Modell in der neuen Pipeline nachrechnen
 - Prüfen, ob die Muster nach der Umstellung auf Viertelstunden stabil bleiben
 - Für eine kurzfristige Prognose die Richtung mit Intraday-Daten schätzen. Dort liegt das grösste Potenzial (39 %)

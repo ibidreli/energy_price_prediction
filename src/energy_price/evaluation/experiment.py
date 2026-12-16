@@ -5,6 +5,7 @@ Usage (from the repository root; ``make select MODEL=<name>``, ``make compare`` 
 
 ``python -m energy_price.evaluation.experiment <name> select``   every GRID setting x window on all validation days
 ``python -m energy_price.evaluation.experiment compare``         CHOSEN of every model, reference and B2 on the same days
+``python -m energy_price.evaluation.experiment final-test --preflight``     every check of the test run, nothing scored
 ``python -m energy_price.evaluation.experiment final-test --unlock-test``   only once, after the freeze (issue #53)
 
 Options: ``--jobs N`` parallel folds, ``--track`` W&B runs (grouped by the issue number in the branch
@@ -34,8 +35,12 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import subprocess
+import sys
+import tempfile
+import traceback
 from functools import partial
 from importlib import import_module
 from pathlib import Path
@@ -74,7 +79,8 @@ from energy_price.evaluation.design import (
 from energy_price.evaluation.diagnostics import backtest_importance, breakdown_scores, importance_summary
 from energy_price.evaluation.figures import backtest_figures, coefficients_figure
 from energy_price.evaluation.scores import daily_pinball, score
-from energy_price.features.dataset import TARGET, build_table, load_inputs, quarter_hours
+from energy_price.features.dataset import DIRECTION, TARGET, build_table, load_inputs, quarter_hours
+from energy_price.features.design import design_matrix
 from energy_price.models.shared.window_mean import WindowMeanModel
 from energy_price.paths import FIGURES_DIR, REPORTS_DIR, ROOT
 
@@ -84,6 +90,19 @@ COMPARE_DIR = REPORTS_DIR / "compare"
 TEST_PROTOCOL = ROOT / "docs" / "test_protocol.json"
 # A candidate without a complete forecast on more than this share of the days is broken: select stops.
 MAX_MISSING_SHARE = 0.05
+# Fixed before the test run (issue #53, decided 2026-12-13): the delivered model whose test score counts.
+# Every other variant is scored on the same rows as context only and can never replace it afterwards.
+PRIMARY_MODEL = "calibrated_bands/calibrated_gbm_quantile"
+CONTEXT_NOTES = {"gbm_day_ahead/gbm_day_ahead": "rejected in issue #64, scored for information only"}
+# Inputs of the test table, fingerprinted in the test protocol: (directory, file pattern). The raw files are
+# also pinned by the commit; the processed tables are gitignored and rebuilt by `make data`.
+RAW_SOURCES = {
+    "processed": ("data/processed", "*.parquet"),
+    "prices": ("data/ausgleichpreis", "*.xml"),
+    "weather": ("data/weather/ecmwf_ifs", "run_*.json"),
+    "control_area_balance": ("data/control_area_balance/snapshots", "control-area-balance-*.csv"),
+    "entsoe": ("data/entsoe", "*Z.*"),
+}
 
 
 def load(name: str) -> ModuleType:
@@ -406,25 +425,63 @@ def chosen_forecasts(names: list[str], table: pd.DataFrame, days: list[pd.Timest
 def _compare_step(step: str, table: pd.DataFrame, days: list[pd.Timestamp], names: list[str], jobs: int,
                   out_dir: Path, do_track: bool, design: Design, extra: dict | None = None) -> pd.DataFrame:
     forecasts, runtime, settings = chosen_forecasts(names, table, days, jobs)
+    dropped = [{"day": str(day.date()), "models": models} for day, models in missing_days(forecasts, days).items()]
+    for record in dropped:
+        print(f"{step}: WARNING {record['day']} drops out for all models, incomplete: "
+              f"{', '.join(record['models'])}", flush=True)
     comparison = compare(forecasts)
     scores, daily = evaluate(forecasts)
     period = (str(days[0].date()), str(days[-1].date()))
     info = run_info({"step": step, "period": list(period), "design": design.as_config(), "models": settings,
                      "reference_window_days": REFERENCE_WINDOW_DAYS, "runtime": runtime_summary(runtime),
-                     **(extra or {})})
+                     "dropped_days": dropped, **(extra or {})})
     write_outputs(out_dir, step, forecasts, comparison, daily, info, runtime=runtime)
     scores.to_csv(out_dir / f"{step}_model_scores.csv")
+    failed = extra_outputs(forecasts, [m for m in settings if m != BASELINE], out_dir, step)
     if do_track:
-        urls = {REFERENCE: track_reference(step, scores, len(days), period, daily=daily[REFERENCE])}
-        for model, config in settings.items():
-            module = load(config["model"])
-            refit = config.get("refit_every", refit_every_of(module))
-            urls[model] = track(step, model, {**config, **getattr(module, "RUN_INFO", {})}, scores.loc[model],
-                                len(folds(days, refit)), period, issue=getattr(module, "ISSUE", None),
-                                daily=daily[model], reference_daily=daily[REFERENCE],
-                                files=tracking_files(out_dir, step), refit_every=refit, design=design)
-        (out_dir / f"{step}_wandb_urls.json").write_text(json.dumps(urls, indent=2), encoding="utf-8")
+        try:
+            _track_compare(step, days, period, scores, daily, settings, out_dir, design)
+        except Exception:  # the scores are written; reported loudly and re-raised below
+            traceback.print_exc()
+            failed.append("W&B tracking")
+    if failed:
+        raise RuntimeError(f"{step}: scores are written, but {', '.join(failed)} failed (traceback above); "
+                           f"recompute them from {out_dir / f'{step}_forecasts.parquet'}, the model run stays valid")
     return comparison
+
+
+def _track_compare(step: str, days: list[pd.Timestamp], period: tuple[str, str], scores: pd.DataFrame,
+                   daily: pd.DataFrame, settings: dict[str, dict], out_dir: Path, design: Design) -> None:
+    """One W&B run per model of a compare or test step, and the run URLs in ``<step>_wandb_urls.json``."""
+    urls = {REFERENCE: track_reference(step, scores, len(days), period, daily=daily[REFERENCE])}
+    for model, config in settings.items():
+        module = load(config["model"])
+        refit = config.get("refit_every", refit_every_of(module))
+        urls[model] = track(step, model, {**config, **getattr(module, "RUN_INFO", {})}, scores.loc[model],
+                            len(folds(days, refit)), period, issue=getattr(module, "ISSUE", None),
+                            daily=daily[model], reference_daily=daily[REFERENCE],
+                            files=tracking_files(out_dir, step), refit_every=refit, design=design)
+    (out_dir / f"{step}_wandb_urls.json").write_text(json.dumps(urls, indent=2), encoding="utf-8")
+
+
+def extra_outputs(forecasts: pd.DataFrame, candidates: list[str], out_dir: Path, step: str) -> list[str]:
+    """Scores per month block and by hour, month, day type and direction, fixed before the test run (#53).
+
+    Both are pure functions of the forecasts that are already written. A failure must not discard the
+    model run (on the test period it cannot be repeated): it is printed with its traceback and returned,
+    and ``_compare_step`` raises after the remaining outputs and W&B are done.
+    """
+    jobs = {f"{step}_block_scores.csv": lambda: block_scores(forecasts, candidates),
+            f"{step}_breakdowns.csv": lambda: diagnostic_scores(forecasts)}
+    failed = []
+    for file, job in jobs.items():
+        try:
+            job().to_csv(out_dir / file, index=False)
+        except Exception:  # reported loudly and re-raised as RuntimeError by _compare_step
+            traceback.print_exc()
+            print(f"{step}: ERROR {file} not written", file=sys.stderr, flush=True)
+            failed.append(file)
+    return failed
 
 
 def run_compare(jobs: int = -1, out_dir: Path = COMPARE_DIR, do_track: bool = False,
@@ -458,51 +515,187 @@ def check_chosen(name: str, module: ModuleType, design: Design = DESIGN) -> None
         raise ValueError(f"CHOSEN of {name} has no {BASELINE_VARIANT}, the comparison model")
 
 
-def check_test_days(table: pd.DataFrame, days: list[pd.Timestamp]) -> None:
-    """Every test day has all its quarter hours (92, 96 or 100) and a price in each; else name the days."""
-    bad = []
+def feature_sets_of(settings: dict, seen: frozenset[str] = frozenset()) -> set[str]:
+    """Feature sets a CHOSEN setting reads: its own ``feature_set`` or that of its ``base`` ("model:variant")."""
+    sets = {settings["feature_set"]} if "feature_set" in settings else set()
+    base = settings.get("base")
+    if base:
+        if base in seen:
+            raise ValueError(f"CHOSEN base {base} refers to itself")
+        module_name, variant = base.split(":")
+        sets |= feature_sets_of(load(module_name).CHOSEN[variant], seen | {base})
+    return sets
+
+
+def feature_sets_by_variant(names: list[str]) -> dict[str, list[str]]:
+    """Feature set -> labels ``<model>/<variant>`` of the variants scored by final-test that read it."""
+    out: dict[str, list[str]] = {}
+    for name in dict.fromkeys([BASELINE_MODEL, *names]):
+        for variant, settings in load(name).CHOSEN.items():
+            for feature_set in sorted(feature_sets_of(settings)):
+                out.setdefault(feature_set, []).append(f"{name}/{variant}")
+    return out
+
+
+
+def check_test_inputs(table: pd.DataFrame, days: list[pd.Timestamp],
+                      feature_sets: dict[str, list[str]] | None = None) -> None:
+    """Every test day is complete, else the days and what they lack are named (issue #53).
+
+    Complete means: all quarter hours (92, 96 or 100), a price and a direction label (``short``, used by
+    the breakdown and by regime_mixture's training rows) in each, and no missing value in the columns of
+    any feature set read by a scored variant. A missing input would otherwise only drop rows later in
+    ``common_rows`` and leave the one test run on fewer days.
+    """
+    absent = {f"{feature_set} needs a column that build_table did not produce: {error}"
+              for feature_set in (feature_sets or {}) for error in _absent_columns(table, feature_set)}
+    if absent:
+        raise ValueError("; ".join(sorted(absent)))
+    missing: dict[str, list[str]] = {}
     for day in days:
         rows = table[table["delivery_day"] == day]
-        if len(rows) != len(quarter_hours([day])) or rows[TARGET].isna().any():
-            bad.append(str(day.date()))
-    if bad:
-        raise ValueError(f"test days without all quarter hours or prices: {', '.join(bad)}")
+        problems = []
+        if len(rows) != len(quarter_hours([day])):
+            problems.append("quarter hours")
+        if rows[TARGET].isna().any():
+            problems.append("price")
+        if DIRECTION not in rows or rows[DIRECTION].isna().any():
+            problems.append("direction label")
+        for feature_set, variants in (feature_sets or {}).items():
+            columns = design_matrix(rows, feature_set).isna().any()
+            if columns.any():
+                problems.append(f"{feature_set} {', '.join(columns[columns].index)} (for {', '.join(variants)})")
+        if problems:
+            missing[str(day.date())] = problems
+    if missing:
+        listed = "\n".join(f"  {day}: {'; '.join(problems)}" for day, problems in sorted(missing.items()))
+        raise ValueError(f"test days with missing quarter hours, prices, direction labels or features:\n{listed}")
 
 
-def final_test(unlock_test: bool = False, jobs: int = -1, out_dir: Path = COMPARE_DIR,
-               protocol: Path = TEST_PROTOCOL, names: list[str] | None = None, design: Design = DESIGN,
-               do_track: bool = False) -> pd.DataFrame:
-    """The one evaluation on the test period (issue #53), after the freeze. Scaffold, not run in #36.
+def _absent_columns(table: pd.DataFrame, feature_set: str) -> list[str]:
+    """Error text if ``design_matrix`` cannot build ``feature_set`` from the columns of ``table``, else empty."""
+    try:
+        design_matrix(table.head(1), feature_set)
+    except KeyError as error:
+        return [str(error)]
+    return []
 
-    Requires ``unlock_test``, a clean git tree and no ``docs/test_protocol.json``. Before the protocol is
-    written, every CHOSEN setting and refit frequency is checked and every test day must be in the table
-    with all its quarter hours and prices, so a broken setup cannot use up the one run. The protocol
-    (commit, CHOSEN of all models, design, time) is written BEFORE anything is scored, so a second run
-    is refused.
+
+def git_commit() -> str:
+    """Hash of ``HEAD``."""
+    return subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8", check=True).stdout.strip()
+
+
+def data_fingerprint(root: Path = ROOT) -> dict[str, dict]:
+    """Number of raw files and one SHA-256 over their sorted per-file checksums, per source in ``RAW_SOURCES``.
+
+    Paths are relative to ``root``, so the same data gives the same fingerprint on every machine.
     """
-    if not unlock_test:
-        raise TestLockedError("the test period is locked; run final-test --unlock-test exactly once after the freeze")
+    out = {}
+    for source, (directory, pattern) in RAW_SOURCES.items():
+        lines = [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(root).as_posix()}"
+                 for path in sorted((root / directory).rglob(pattern))]
+        if not lines:
+            raise FileNotFoundError(f"no raw files {pattern} below {root / directory} for the {source} fingerprint")
+        out[source] = {"directory": directory, "pattern": pattern, "n_files": len(lines),
+                       "sha256": hashlib.sha256("\n".join(lines).encode()).hexdigest()}
+    return out
+
+
+def labels_of(names: list[str]) -> list[str]:
+    """Labels ``<model>/<variant>`` that final-test scores, B2 of the baseline excluded (it is ``baseline_B2``)."""
+    return [f"{name}/{variant}" for name in names for variant in load(name).CHOSEN
+            if not (name == BASELINE_MODEL and variant == BASELINE_VARIANT)]
+
+
+def prepare_test(names: list[str] | None, protocol: Path, design: Design,
+                 primary: str | None = None) -> tuple[list[pd.Timestamp], list[str], pd.DataFrame, dict]:
+    """Every check of final-test that must pass before the protocol is written; scores nothing.
+
+    Clean git tree, no protocol yet, runnable CHOSEN of every model, the primary model among the scored
+    variants, and complete inputs on every test day (``check_test_inputs``). Returns the test days, the
+    model names, the table and a summary for the preflight.
+    """
     if git_status():
         raise RuntimeError("final-test requires a clean git tree: commit the frozen CHOSEN settings first")
     if protocol.exists():
         raise RuntimeError(f"{protocol} exists: the test period has already been evaluated, it is run only once")
-    days = test_days(design, unlock=True)
+    days = test_days(design, unlock=True)  # only to check the inputs here; scoring needs --unlock-test
     names = names or model_names()
     for name in dict.fromkeys([BASELINE_MODEL, *names]):
         check_chosen(name, load(name), design)
+    primary = primary or PRIMARY_MODEL
+    labels = labels_of(names)
+    if primary not in labels:
+        raise ValueError(f"the primary model {primary} is not among the scored variants {labels}")
+    feature_sets = feature_sets_by_variant(names)
     table = build_table(load_inputs())
-    check_test_days(table, days)
-    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True,
-                            encoding="utf-8", check=True).stdout.strip()
-    record = {"created_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "git_commit": commit,
-              "design": design.as_config(), "period": [str(days[0].date()), str(days[-1].date())],
-              "chosen": {name: load(name).CHOSEN for name in [BASELINE_MODEL, *names]},
-              "refit_every": {name: refit_every_of(load(name)) for name in [BASELINE_MODEL, *names]}}
+    check_test_inputs(table, days, feature_sets)
+    summary = {"period": [str(days[0].date()), str(days[-1].date())], "n_days": len(days),
+               "n_quarter_hours": int(table["delivery_day"].isin(days).sum()), "primary_model": primary,
+               "variants": [BASELINE, *labels], "feature_sets": feature_sets, "data": data_fingerprint()}
+    return days, names, table, summary
+
+
+def preflight(names: list[str] | None = None, protocol: Path = TEST_PROTOCOL, design: Design = DESIGN,
+              primary: str | None = None) -> dict:
+    """All checks of final-test without writing the protocol and without any forecast or score.
+
+    Repeatable: run it until it passes, then start the one ``final-test --unlock-test``. It also runs the
+    outputs that follow the scores (month blocks, breakdowns, figures) on the last validation week with the
+    reference forecast, so a bug there shows now and not after the protocol is written.
+    """
+    _, _, _, summary = prepare_test(names, protocol, design, primary)
+    smoke_outputs(design)
+    return {**summary, "git_commit": git_commit(), "protocol": str(protocol), "ready": True}
+
+
+def smoke_outputs(design: Design = DESIGN, n_days: int = 7) -> None:
+    """Outputs after the scores on the last ``n_days`` validation days, in a temporary folder; no test day."""
+    days = validation_days(design)[-n_days:]
+    reference = run_reference(development_table(design), days)
+    forecasts = pd.concat([reference, reference.assign(model=BASELINE), reference.assign(model=PRIMARY_MODEL)],
+                          ignore_index=True)
+    with tempfile.TemporaryDirectory() as folder:
+        out_dir = Path(folder)
+        scores, daily = evaluate(forecasts)
+        write_outputs(out_dir, "smoke", forecasts, compare(forecasts), daily, {"step": "smoke"})
+        failed = extra_outputs(forecasts, [PRIMARY_MODEL], out_dir, "smoke")
+        if failed:
+            raise RuntimeError(f"preflight: {', '.join(failed)} failed on validation days, fix before the test run")
+        backtest_figures(out_dir, "smoke", out_dir / "figures", [REFERENCE, PRIMARY_MODEL, BASELINE])
+
+
+def final_test(unlock_test: bool = False, jobs: int = -1, out_dir: Path = COMPARE_DIR,
+               protocol: Path = TEST_PROTOCOL, names: list[str] | None = None, design: Design = DESIGN,
+               do_track: bool = False, primary: str | None = None) -> pd.DataFrame:
+    """The one evaluation on the test period (issue #53), after the freeze.
+
+    Requires ``unlock_test`` and passes every check of ``prepare_test`` (clean git tree, no protocol,
+    runnable CHOSEN, primary model present, complete inputs on every test day), so a broken setup cannot
+    use up the one run. The protocol (commit, primary model, CHOSEN of all models, design, raw data
+    fingerprint, time) is written BEFORE anything is scored, so a second run is refused.
+    """
+    if not unlock_test:
+        raise TestLockedError("the test period is locked; run final-test --unlock-test exactly once after the freeze")
+    days, names, table, summary = prepare_test(names, protocol, design, primary)
+    all_names = list(dict.fromkeys([BASELINE_MODEL, *names]))
+    record = {"created_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+              "git_commit": git_commit(), "primary_model": summary["primary_model"],
+              "context_only": {label: CONTEXT_NOTES.get(label, "context") for label in summary["variants"]
+                               if label != summary["primary_model"]},
+              "design": design.as_config(), "period": summary["period"], "n_quarter_hours": summary["n_quarter_hours"],
+              "chosen": {name: load(name).CHOSEN for name in all_names},
+              "refit_every": {name: refit_every_of(load(name)) for name in all_names},
+              "feature_sets": summary["feature_sets"], "data": summary["data"],
+              "requirements_lock_sha256": hashlib.sha256((ROOT / "requirements.lock").read_bytes()).hexdigest()}
     protocol.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(record, indent=2)  # serialise first, so a failure cannot leave a partial protocol
     with protocol.open("x", encoding="utf-8") as handle:  # fails if a parallel run wrote it first
-        json.dump(record, handle, indent=2)
+        handle.write(text)
     return _compare_step("test", table, days, names, jobs, out_dir, do_track, design,
-                         {"protocol": str(protocol), "unlock_test": True})
+                         {"protocol": str(protocol), "unlock_test": True, "primary_model": summary["primary_model"]})
 
 
 def figures(name: str, out_dir: Path, fig_dir: Path, step: str = "select") -> list[Path]:
@@ -533,6 +726,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--days", nargs=2, metavar=("START", "END"), default=None,
                         help="select: only these validation days, for smoke tests")
     parser.add_argument("--unlock-test", action="store_true", help="final-test: release the test period once")
+    parser.add_argument("--preflight", action="store_true",
+                        help="final-test: run every check, write no protocol and score nothing")
     parser.add_argument("--out", type=Path, default=None, help="default reports/<model>/ or reports/compare/")
     args = parser.parse_args(argv)
     pd.set_option("display.width", 200, "display.max_columns", None, "display.max_rows", 200)
@@ -541,16 +736,25 @@ def main(argv: list[str] | None = None) -> None:
         if args.step or args.days or args.refit_every is not None:
             parser.error(f"{args.target} takes no step, --days or --refit-every")
         out = args.out or COMPARE_DIR
+        if args.preflight and (args.target != "final-test" or args.unlock_test or args.track):
+            parser.error("--preflight belongs to final-test, without --unlock-test and --track")
         if args.target == "compare":
             result = run_compare(args.jobs, out, args.track)
+        elif args.preflight:
+            print(json.dumps(preflight(), indent=2))
+            print("preflight passed: no protocol written, nothing scored")
+            return
         else:
             result = final_test(args.unlock_test, args.jobs, out, do_track=args.track)
         print(result.round(4).to_string(index=False))
+        if args.target == "final-test":  # figures only after every score is written and printed
+            for path in backtest_figures(out, "test", FIGURES_DIR / "test", [REFERENCE, PRIMARY_MODEL, BASELINE]):
+                print(f"figure {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}")
     else:
         if args.step != "select":
             parser.error("a model needs the step select, e.g. baseline_model select")
-        if args.unlock_test:
-            parser.error("--unlock-test belongs to final-test")
+        if args.unlock_test or args.preflight:
+            parser.error("--unlock-test and --preflight belong to final-test")
         out = args.out or REPORTS_DIR / args.target
         scores = select(args.target, args.jobs, out, args.track, args.refit_every,
                         tuple(args.days) if args.days else None)

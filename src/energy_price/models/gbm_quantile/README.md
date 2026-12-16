@@ -1,6 +1,6 @@
 # Gradient Boosting mit Quantil-Loss
 
-**Status:** Auswahl abgeschlossen (#51), Test offen (#53) · **Verantwortlich:** Elias Pulver · **Issue:** #17 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
+**Status:** Auswahl abgeschlossen (#51), Test abgeschlossen (#53): Pinball 3.050, ohne Kalibrierung nicht besser als die Referenz (+0.014, 95 %: −0.031 bis +0.069), Abdeckung 65.1 %; als Basis des finalen Modells [kalibriert](../calibrated_bands/README.md) 2.913 ([Testevaluierung](../../../../docs/test_evaluation.md)) · **Verantwortlich:** Elias Pulver · **Issue:** #17 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
 
 ## 1. Hypothese
 

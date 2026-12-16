@@ -1,0 +1,135 @@
+{
+  "created_utc": "2026-12-13T23:15:30+00:00",
+  "git_commit": "90dd77ab325bf16fc41c6f28cf706c5b54210475",
+  "git_dirty": true,
+  "data_version": "023356be3bbb",
+  "python": "3.14.7",
+  "packages": {
+    "pandas": "3.0.6",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "step": "test",
+  "period": [
+    "2026-09-01",
+    "2026-10-31"
+  ],
+  "design": {
+    "first_train_day": "2026-01-01",
+    "validation": [
+      "2026-04-01",
+      "2026-08-31"
+    ],
+    "test": [
+      "2026-09-01",
+      "2026-10-31"
+    ],
+    "refit_every": 1,
+    "windows": [
+      "expanding",
+      "rolling_56d",
+      "rolling_90d"
+    ]
+  },
+  "models": {
+    "baseline_B2": {
+      "model": "baseline_model",
+      "feature_set": "B2",
+      "window": "rolling_90d",
+      "alpha": 0.0
+    },
+    "baseline_model/B1": {
+      "model": "baseline_model",
+      "feature_set": "B1",
+      "window": "window_mean",
+      "alpha": 0.0,
+      "refit_every": 1
+    },
+    "calibrated_bands/calibrated_B2": {
+      "model": "calibrated_bands",
+      "base": "baseline_model:B2",
+      "calibration_days": 56,
+      "grouping": "global",
+      "window": "expanding",
+      "refit_every": 1
+    },
+    "calibrated_bands/raw_B2": {
+      "model": "calibrated_bands",
+      "base": "baseline_model:B2",
+      "calibrated": false,
+      "window": "expanding",
+      "refit_every": 1
+    },
+    "calibrated_bands/calibrated_gbm_quantile": {
+      "model": "calibrated_bands",
+      "base": "gbm_quantile:gbm_quantile",
+      "calibration_days": 56,
+      "grouping": "global",
+      "window": "expanding",
+      "refit_every": 1
+    },
+    "calibrated_bands/raw_gbm_quantile": {
+      "model": "calibrated_bands",
+      "base": "gbm_quantile:gbm_quantile",
+      "calibrated": false,
+      "window": "expanding",
+      "refit_every": 1
+    },
+    "gbm_day_ahead/gbm_day_ahead": {
+      "model": "gbm_day_ahead",
+      "feature_set": "B2_DA",
+      "window": "window_mean",
+      "learning_rate": 0.05,
+      "max_iter": 150,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 50,
+      "l2_regularization": 1.0,
+      "random_state": 0,
+      "refit_every": 1
+    },
+    "gbm_quantile/gbm_quantile": {
+      "model": "gbm_quantile",
+      "feature_set": "B2",
+      "window": "window_mean",
+      "learning_rate": 0.05,
+      "max_iter": 150,
+      "max_leaf_nodes": 7,
+      "min_samples_leaf": 50,
+      "l2_regularization": 1.0,
+      "random_state": 0,
+      "refit_every": 1
+    },
+    "quantile_lasso/quantile_lasso": {
+      "model": "quantile_lasso",
+      "feature_set": "B2",
+      "window": "expanding",
+      "alpha": 0.001,
+      "refit_every": 1
+    },
+    "quantile_lasso/quantile_lasso_d2": {
+      "model": "quantile_lasso",
+      "feature_set": "B3",
+      "window": "rolling_90d",
+      "alpha": 0.01,
+      "refit_every": 1
+    },
+    "regime_mixture/regime_mixture": {
+      "model": "regime_mixture",
+      "feature_set": "B2",
+      "window": "window_mean",
+      "refit_every": 1
+    }
+  },
+  "reference_window_days": 56,
+  "runtime": {
+    "n_fits": 1220,
+    "seconds_total": 49682.9992519528,
+    "seconds_per_fit_mean": 40.72376987864984,
+    "seconds_per_fit_max": 575.6451360830106
+  },
+  "dropped_days": [],
+  "protocol": "/Users/lucamanna/orca/workspaces/energy_price_prediction/53/docs/test_protocol.json",
+  "unlock_test": true,
+  "primary_model": "calibrated_bands/calibrated_gbm_quantile"
+}

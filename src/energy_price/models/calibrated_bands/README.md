@@ -1,6 +1,6 @@
 # Kalibrierte Bänder
 
-**Status:** Auswahl abgeschlossen (#51), Test offen (#53) · **Verantwortlich:** Luca Manna · **Issue:** #19 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
+**Status:** finales Modell des Projekts (`calibrated_gbm_quantile`), Test abgeschlossen (#53), siehe [Test](#test-53) · **Verantwortlich:** Luca Manna · **Issue:** #19 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
 
 ## 1. Hypothese
 
@@ -69,9 +69,27 @@ flowchart LR
 
 ![Coverage nach Monat](../../../../docs/figures/calibrated_bands/select_coverage_by_month.png)
 
+
+
 ### Explainability (#65)
 
 Worauf sich dieses Modell stützt (Permutation Importance je Quantil, Partial Dependence der Strahlung) und der Vergleich mit H3 und H8 stehen in [`docs/explainability.md`](../../../../docs/explainability.md). Kurz: Die Strahlung trägt am meisten, vor allem P10, die Position in der Stunde ist für P50 fast so wichtig.
+
+### Test (#53)
+
+> Einmaliger Testlauf 01.09. bis 31.10.2026, 61 Tage, Freeze `90dd77a`. `calibrated_gbm_quantile` war vor dem Lauf als Primärmodell festgelegt. Alle Zahlen und die Reflexion in der [Testevaluierung](../../../../docs/test_evaluation.md).
+
+| Variante | Pinball | MAE P50 | Abdeckung | Sep / Okt Abdeckung | Differenz zur Referenz [95 %] | Differenz zu B2 [95 %] |
+|---|---|---|---|---|---|---|
+| **`calibrated_gbm_quantile` (finales Modell)** | **2.913** | 9.769 | 77.6 % | 84.0 % / 71.4 % | **−0.123 (−0.178 bis −0.045)** | −0.010 (−0.024 bis +0.031) |
+| `raw_gbm_quantile` | 3.050 | 9.769 | 65.1 % | 74.7 % / 55.9 % | +0.014 (−0.031 bis +0.069) | +0.128 (+0.041 bis +0.230) |
+| `calibrated_B2` | 2.884 | 9.413 | 78.4 % | 85.5 % / 71.6 % | −0.152 (−0.256 bis −0.038) | −0.039 (−0.074 bis +0.008) |
+| `raw_B2` | 2.923 | 9.413 | 75.3 % | 82.1 % / 68.7 % | −0.113 (−0.191 bis −0.039) | 0 |
+
+- **Die Kalibrierung trägt das Ergebnis:** Ohne sie schlägt das Boosting die Referenz im Test nicht, mit ihr gesichert (Differenz kalibriert minus roh −0.137, 95 %: −0.218 bis −0.048, explorativ)
+- **Hypothese zur Hälfte bestätigt:** Der Pinball ist besser als die Basis statt höchstens 1 % schlechter, die Abdeckung verfehlt mit 77.6 % das Ziel von 78 bis 82 % knapp
+- **Im Oktober zu tief:** Das Preisniveau stieg, 21 % der Preise lagen über P90. Die Korrektur aus 56 Fehlertagen holt das nur teilweise auf (Abdeckung 71.4 % statt 55.9 % ohne Kalibrierung)
+
 
 ## 5. Belege
 

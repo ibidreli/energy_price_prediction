@@ -165,5 +165,9 @@ def test_real_data_is_complete():
     assert df["timestamp_local"].iloc[0] == pd.Timestamp("2023-01-01 00:00", tz=TZ)
     # January to August 2026: 243 days, minus 4 quarter hours for the switch to summer time.
     assert len(single[single["timestamp_local"] < pd.Timestamp("2026-09-01", tz=TZ)]) == 243 * 96 - 4
+    # Test period September and October 2026 (issue #53): 61 days, plus 4 for the switch back on 2026-10-25.
+    test = single[single["timestamp_local"].between(pd.Timestamp("2026-09-01", tz=TZ),
+                                                    pd.Timestamp("2026-10-31 23:45", tz=TZ))]
+    assert len(test) == 61 * 96 + 4
     # BG-AEP is published from July 2025 onwards without holes.
     assert df.loc[df["aep_ct_kwh"].notna(), "timestamp_local"].iloc[0] == pd.Timestamp("2025-07-01 00:00", tz=TZ)

@@ -1,6 +1,6 @@
 # Regime-Modell short/long
 
-**Status:** Auswahl abgeschlossen (#51), Test offen (#53) · **Verantwortlich:** Rodrigo Urech · **Issue:** #16 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
+**Status:** Auswahl abgeschlossen (#51), Test abgeschlossen (#53): Pinball 2.979, besser als die Referenz (−0.057, 95 %: −0.087 bis −0.018), schlechter als B2 (+0.057, +0.002 bis +0.117) ([Testevaluierung](../../../../docs/test_evaluation.md)) · **Verantwortlich:** Rodrigo Urech · **Issue:** #16 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
 
 ## 1. Hypothese
 
