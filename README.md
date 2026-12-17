@@ -53,6 +53,7 @@ The same docs are published as a [wiki](https://github.com/ibidreli/energy_price
 | [`docs/03_evaluation_and_pipeline.md`](docs/03_evaluation_and_pipeline.md) | Forecast output (P10, P50, P90), metrics and reference; training pipeline with daily walk-forward, windows, selection and the locked test period |
 | [`docs/04_models.md`](docs/04_models.md) | Model structure, how to add a model, and one section per model with hypothesis, results and decision |
 | [`docs/05_decision_log.md`](docs/05_decision_log.md) | Decision log: the project decisions with status, data and reasons |
+| [`docs/06_reflection.md`](docs/06_reflection.md) | **Reflection:** what we would do differently (domain, structure, realistic goal, common thread, W&B), negative results, limits and lessons after the test run (#69) |
 | [`docs/explainability.md`](docs/explainability.md) | Explainability of the final model: permutation importance per quantile and radiation partial dependence on the validation days, compared with H3 and H8 (#65) |
 | [`docs/test_evaluation.md`](docs/test_evaluation.md) | Test result: the one test run on September and October 2026 (#53), metrics of all twelve forecasts, the final model and a reflection; raw results in [`docs/results/test_2026-09_10/`](docs/results/test_2026-09_10/README.md) |
 | [`docs/archive/`](docs/archive/) | Earlier, more detailed docs: model details, results of the old pipeline, Kanban workflow and W&B tracking |
