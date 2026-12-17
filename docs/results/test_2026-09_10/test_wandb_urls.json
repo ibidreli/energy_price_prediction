@@ -1,0 +1,14 @@
+{
+  "reference": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/xmrt3kny",
+  "baseline_B2": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wc1wd3ss",
+  "baseline_model/B1": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/2or32sna",
+  "calibrated_bands/calibrated_B2": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/8o6eqjxn",
+  "calibrated_bands/raw_B2": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/mk8wi2ss",
+  "calibrated_bands/calibrated_gbm_quantile": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/ifi1tm0r",
+  "calibrated_bands/raw_gbm_quantile": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/a6ob7h98",
+  "gbm_day_ahead/gbm_day_ahead": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/z57a1dii",
+  "gbm_quantile/gbm_quantile": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wt0pprht",
+  "quantile_lasso/quantile_lasso": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/vemkam0i",
+  "quantile_lasso/quantile_lasso_d2": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/jl7fcdgk",
+  "regime_mixture/regime_mixture": "https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wk5kkdtw"
+}

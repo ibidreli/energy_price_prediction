@@ -1,0 +1,1636 @@
+[2026-12-13 16:24:19 CET] waiting until 2026-12-13 23:00 (pid 53972), repo /Users/lucamanna/orca/workspaces/energy_price_prediction/53, freeze 90dd77ab325bf16fc41c6f28cf706c5b54210475
+[2026-12-13 23:00:37 CET] preflight
+.venv/bin/python -m energy_price.evaluation.experiment final-test --preflight
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+{
+  "period": [
+    "2026-09-01",
+    "2026-10-31"
+  ],
+  "n_days": 61,
+  "n_quarter_hours": 5860,
+  "primary_model": "calibrated_bands/calibrated_gbm_quantile",
+  "variants": [
+    "baseline_B2",
+    "baseline_model/B1",
+    "calibrated_bands/calibrated_B2",
+    "calibrated_bands/raw_B2",
+    "calibrated_bands/calibrated_gbm_quantile",
+    "calibrated_bands/raw_gbm_quantile",
+    "gbm_day_ahead/gbm_day_ahead",
+    "gbm_quantile/gbm_quantile",
+    "quantile_lasso/quantile_lasso",
+    "quantile_lasso/quantile_lasso_d2",
+    "regime_mixture/regime_mixture"
+  ],
+  "feature_sets": {
+    "B1": [
+      "baseline_model/B1"
+    ],
+    "B2": [
+      "baseline_model/B2",
+      "calibrated_bands/calibrated_B2",
+      "calibrated_bands/raw_B2",
+      "calibrated_bands/calibrated_gbm_quantile",
+      "calibrated_bands/raw_gbm_quantile",
+      "gbm_quantile/gbm_quantile",
+      "quantile_lasso/quantile_lasso",
+      "regime_mixture/regime_mixture"
+    ],
+    "B2_DA": [
+      "gbm_day_ahead/gbm_day_ahead"
+    ],
+    "B3": [
+      "quantile_lasso/quantile_lasso_d2"
+    ]
+  },
+  "data": {
+    "processed": {
+      "directory": "data/processed",
+      "pattern": "*.parquet",
+      "n_files": 5,
+      "sha256": "07cf1658ca8fc8883885a3c9b732592d30fed3d3775d92217e279d859c2d63cf"
+    },
+    "prices": {
+      "directory": "data/ausgleichpreis",
+      "pattern": "*.xml",
+      "n_files": 46,
+      "sha256": "aafe217739af6f5f82125fbc75b270a3ce8c8088942551d0e8d301dd12f3294e"
+    },
+    "weather": {
+      "directory": "data/weather/ecmwf_ifs",
+      "pattern": "run_*.json",
+      "n_files": 304,
+      "sha256": "c6d35628898f678bc0707930c91f594d09f8a1445ed970ee80a1173a098f3353"
+    },
+    "control_area_balance": {
+      "directory": "data/control_area_balance/snapshots",
+      "pattern": "control-area-balance-*.csv",
+      "n_files": 3,
+      "sha256": "fd5f661f2838eb5d66f420e3526e35a42a1a2494970aa2fab1a244fd1dcc8b54"
+    },
+    "entsoe": {
+      "directory": "data/entsoe",
+      "pattern": "*Z.*",
+      "n_files": 130,
+      "sha256": "fc2c53081088a42482be22f72af882c69bf2cd36db4c57f93ab1b6b0364a4766"
+    }
+  },
+  "git_commit": "90dd77ab325bf16fc41c6f28cf706c5b54210475",
+  "protocol": "/Users/lucamanna/orca/workspaces/energy_price_prediction/53/docs/test_protocol.json",
+  "ready": true
+}
+preflight passed: no protocol written, nothing scored
+[2026-12-13 23:00:48 CET] START final-test UNLOCK_TEST=1 TRACK=1
+.venv/bin/python -m energy_price.evaluation.experiment final-test --jobs -1 --track --unlock-test
+compare: baseline_model/B1
+compare: calibrated_bands/calibrated_B2
+compare: calibrated_bands/raw_B2
+compare: calibrated_bands/calibrated_gbm_quantile
+compare: calibrated_bands/raw_gbm_quantile
+compare: gbm_day_ahead/gbm_day_ahead
+compare: gbm_quantile/gbm_quantile
+compare: quantile_lasso/quantile_lasso
+compare: quantile_lasso/quantile_lasso_d2
+compare: regime_mixture/regime_mixture
+wandb: [wandb.login()] Loaded credentials for https://api.wandb.ai from /Users/lucamanna/.netrc.
+wandb: Currently logged in as: mannaluca02 (fhnw-cds1) to https://api.wandb.ai. Use `wandb login --relogin` to force relogin
+wandb: setting up run xmrt3kny
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001532-xmrt3kny
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run reference
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/xmrt3kny
+wandb: updating run metadata; uploading data
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading wandb-metadata.json; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb: test/daily_pinball ▃▄▂▁▁▂▃▃▃▄▄▃▃▃▃▂▅▃▆▄▃▃▅▁▅▂▄▂▂▃▃▃█▄▄▅▇▅▆▂
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.69113
+wandb:            test/mae_q50 9.70434
+wandb: test/mean_daily_pinball 3.03607
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 3.03865
+wandb:        test/pinball_q10 2.22287
+wandb:        test/pinball_q50 4.85217
+wandb:        test/pinball_q90 2.04092
+wandb: test/skill_vs_reference 0
+wandb:                      +1 ...
+wandb: 
+wandb: 🚀 View run reference at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/xmrt3kny
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 0 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001532-xmrt3kny/logs
+wandb: setting up run wc1wd3ss
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001536-wc1wd3ss
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run baseline_B2
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wc1wd3ss
+wandb: updating run metadata; uploading artifact baseline_model-test-wc1wd3ss
+wandb: uploading artifact baseline_model-test-wc1wd3ss
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▃▁▁▁▂▂▂▃▂▂▂▂▂▂▁▂▂▄▂▂▂▄▂▂▃▂▂▂▁▂▂▂▂▄▂▂▃█▄
+wandb: test/daily_pinball_vs_reference ▇▆▆▆▇▆█▅▇▇▃▆▆▆▅▅▂▇▇▆▆█▇▆▅▇▅▆▅▆▄▆▁▄▅▄▆▅▄▆
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.7529
+wandb:            test/mae_q50 9.41312
+wandb: test/mean_daily_pinball 2.92286
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.92562
+wandb:        test/pinball_q10 2.16718
+wandb:        test/pinball_q50 4.70656
+wandb:        test/pinball_q90 1.90312
+wandb:  test/share_days_better 0.65574
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run baseline_B2 at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wc1wd3ss
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001536-wc1wd3ss/logs
+wandb: setting up run 2or32sna
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001543-2or32sna
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run baseline_model/B1
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/2or32sna
+wandb: updating run metadata; uploading artifact baseline_model-test-2or32sna
+wandb: uploading artifact baseline_model-test-2or32sna
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▂▁▁▃▁▂▂▃▂▂▂▂▂▃▂▃▃▂▃▂▁▃▃▂▃▂▂▂▂▄▅▅▃▃▄█▃▄▃
+wandb: test/daily_pinball_vs_reference ▃▄▃▂▃▃▄▄▂▃▃▃▃▃▃▄▁▃▃▃▃▁▄▃▃▃▂▅▅▃▃▃█▃▃▃▃▇▃▃
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.67133
+wandb:            test/mae_q50 9.88484
+wandb: test/mean_daily_pinball 3.10632
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 3.10899
+wandb:        test/pinball_q10 2.25867
+wandb:        test/pinball_q50 4.94242
+wandb:        test/pinball_q90 2.12588
+wandb:  test/share_days_better 0.36066
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run baseline_model/B1 at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/2or32sna
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001543-2or32sna/logs
+wandb: setting up run 8o6eqjxn
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001549-8o6eqjxn
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run calibrated_bands/calibrated_B2
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/8o6eqjxn
+wandb: updating run metadata; uploading artifact calibrated_bands-test-8o6eqjxn
+wandb: uploading artifact calibrated_bands-test-8o6eqjxn
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading history steps 0-60, summary
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▁▁▁▃▂▂▂▂▂▂▂▁▂▂▂▂▄▂▂▂▂▃▂▂▁▃▂▂▂▃▃▄▂▂▃█▃▃▂
+wandb: test/daily_pinball_vs_reference ▇▆▆▆█▆▆▆▅▆▆▆▆▆▅▆▅▅▆▆▆▇▆▅▆▆▅▅▆▅█▅▁▃▅▅▄▅▄▃
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.78413
+wandb:            test/mae_q50 9.41312
+wandb: test/mean_daily_pinball 2.88411
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.88689
+wandb:        test/pinball_q10 2.11704
+wandb:        test/pinball_q50 4.70656
+wandb:        test/pinball_q90 1.83706
+wandb:  test/share_days_better 0.62295
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run calibrated_bands/calibrated_B2 at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/8o6eqjxn
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001549-8o6eqjxn/logs
+wandb: setting up run mk8wi2ss
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001555-mk8wi2ss
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run calibrated_bands/raw_B2
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/mk8wi2ss
+wandb: updating run metadata; uploading artifact calibrated_bands-test-mk8wi2ss
+wandb: uploading artifact calibrated_bands-test-mk8wi2ss
+wandb: uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt
+wandb: uploading history steps 0-60, summary
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▁▁▁▃▂▂▂▃▂▂▂▁▂▂▂▂▂▄▂▂▂▂▃▂▂▁▃▂▂▂▃▂▄▂█▄▃▃▂
+wandb: test/daily_pinball_vs_reference ▆▆▆█▅▇▆▆▆▆▆▅▆▇▆▆▆█▆▇▆▅▇▅▇▆▅▆▆▄▁▄▄▅▅▄▆▅▄▆
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.7529
+wandb:            test/mae_q50 9.41312
+wandb: test/mean_daily_pinball 2.92286
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.92562
+wandb:        test/pinball_q10 2.16718
+wandb:        test/pinball_q50 4.70656
+wandb:        test/pinball_q90 1.90312
+wandb:  test/share_days_better 0.65574
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run calibrated_bands/raw_B2 at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/mk8wi2ss
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001555-mk8wi2ss/logs
+wandb: setting up run ifi1tm0r
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001602-ifi1tm0r
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run calibrated_bands/calibrated_gbm_quantile
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/ifi1tm0r
+wandb: updating run metadata; uploading artifact calibrated_bands-test-ifi1tm0r
+wandb: uploading artifact calibrated_bands-test-ifi1tm0r
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▃▄▁▁▅▃▁▃▄▅▃▃▄▄▄▄▃▆▄▃▇▃▃▂▄▂▆▃▄▃▄▄██▃▅▄▆█▂
+wandb: test/daily_pinball_vs_reference ▅▄▅▅▄▅▅▅▄▆▂▅▅▅▅▆▅▂▄▃▄█▄▅▃▄▄▄▄▄▆▁▃▃▄▄▅▃▃▃
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.77594
+wandb:            test/mae_q50 9.76885
+wandb: test/mean_daily_pinball 2.91296
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.91571
+wandb:        test/pinball_q10 2.08528
+wandb:        test/pinball_q50 4.88442
+wandb:        test/pinball_q90 1.77743
+wandb:  test/share_days_better 0.77049
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run calibrated_bands/calibrated_gbm_quantile at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/ifi1tm0r
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001602-ifi1tm0r/logs
+wandb: setting up run a6ob7h98
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001608-a6ob7h98
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run calibrated_bands/raw_gbm_quantile
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/a6ob7h98
+wandb: updating run metadata; uploading artifact calibrated_bands-test-a6ob7h98
+wandb: uploading artifact calibrated_bands-test-a6ob7h98
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml; uploading wandb-metadata.json
+wandb: uploading wandb-summary.json; uploading config.yaml; uploading wandb-metadata.json
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▃▁▁▃▂▁▂▂▃▃▂▁▂▂▂▂▂▃▂▂▂▂▄▂▄▂▂▂▃▃▂▃▃▅▃▂▃█▂
+wandb: test/daily_pinball_vs_reference ▃▄▄▃▂▃▅▆▆▄▃▃▃▂▄▆▄▃▂▂█▂▃▆▃▄▄▃▅▅▅▁▂▃▅▆▂▄▂▂
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.65137
+wandb:            test/mae_q50 9.76885
+wandb: test/mean_daily_pinball 3.0504
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 3.05322
+wandb:        test/pinball_q10 2.14989
+wandb:        test/pinball_q50 4.88442
+wandb:        test/pinball_q90 2.12535
+wandb:  test/share_days_better 0.52459
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run calibrated_bands/raw_gbm_quantile at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/a6ob7h98
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001608-a6ob7h98/logs
+wandb: setting up run z57a1dii
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001614-z57a1dii
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run gbm_day_ahead/gbm_day_ahead
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/z57a1dii
+wandb: updating run metadata; uploading artifact gbm_day_ahead-test-z57a1dii
+wandb: uploading artifact gbm_day_ahead-test-z57a1dii
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▃▂▁▁▂▂▁▂▂▂▃▂▂▂▂▃▂▃▂▃▂▄▃▁▂▂▃▂▂▂▂▁▁▄▂▂█▄▂
+wandb: test/daily_pinball_vs_reference ▆▆▅▆▅▆▅▄▇▅▆▇▇▇▄▅▆▅▅▆█▆▆▄▅▅▅▅▃▅▃▆▂▄▁▃▇▃▄▆
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.73976
+wandb:            test/mae_q50 9.24965
+wandb: test/mean_daily_pinball 2.84192
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.84479
+wandb:        test/pinball_q10 2.1053
+wandb:        test/pinball_q50 4.62482
+wandb:        test/pinball_q90 1.80424
+wandb:  test/share_days_better 0.70492
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run gbm_day_ahead/gbm_day_ahead at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/z57a1dii
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001614-z57a1dii/logs
+wandb: setting up run wt0pprht
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001620-wt0pprht
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run gbm_quantile/gbm_quantile
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wt0pprht
+wandb: updating run metadata; uploading artifact gbm_quantile-test-wt0pprht
+wandb: uploading artifact gbm_quantile-test-wt0pprht
+wandb: uploading config.yaml; uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json
+wandb: uploading history steps 0-60, summary
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▃▄▁▁▄▃▁▂▃▅▃▁▃▃▃▂▄▄▅▄▂▃▃▁▇▂▄▃▃▆▄▃▅█▄▄▆▇▆▅
+wandb: test/daily_pinball_vs_reference ▄▅▄▅▃▄▄▅▆▅▄▃▄▄▃▅▆▅▁▄█▃▄▄▃▅▄▅▅▃▆▂▃▄▅▆▃▆▄▃
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.65137
+wandb:            test/mae_q50 9.76885
+wandb: test/mean_daily_pinball 3.0504
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 3.05322
+wandb:        test/pinball_q10 2.14989
+wandb:        test/pinball_q50 4.88442
+wandb:        test/pinball_q90 2.12535
+wandb:  test/share_days_better 0.52459
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run gbm_quantile/gbm_quantile at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wt0pprht
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001620-wt0pprht/logs
+wandb: setting up run vemkam0i
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001626-vemkam0i
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run quantile_lasso/quantile_lasso
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/vemkam0i
+wandb: updating run metadata; uploading artifact quantile_lasso-test-vemkam0i
+wandb: uploading artifact quantile_lasso-test-vemkam0i
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▃▄▂▁▂▁▂▃▄▃▃▃▃▃▂▄▅▄▃▃▂▃▁▆▄▄▅▄▄▄▅█▅▅▆▆▆▆█▄
+wandb: test/daily_pinball_vs_reference ▃▄▂▂▃▂▂▂▃▄▄▄▃▃▃▃▄▅▁▄▂▄▄▂▆▂▂▅▄▅██▄▄▅▆█▅▄▄
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.557
+wandb:            test/mae_q50 10.75218
+wandb: test/mean_daily_pinball 3.40641
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 3.40916
+wandb:        test/pinball_q10 2.22307
+wandb:        test/pinball_q50 5.37609
+wandb:        test/pinball_q90 2.62832
+wandb:  test/share_days_better 0.14754
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run quantile_lasso/quantile_lasso at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/vemkam0i
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001626-vemkam0i/logs
+wandb: setting up run jl7fcdgk
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001632-jl7fcdgk
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run quantile_lasso/quantile_lasso_d2
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/jl7fcdgk
+wandb: updating run metadata; uploading artifact quantile_lasso-test-jl7fcdgk
+wandb: uploading artifact quantile_lasso-test-jl7fcdgk
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▂▁▂▃▁▅▂▄▂▄▃▃▂▄▃█▃▄▂▃▃▁▅▃▂▂▂▂▃▃█▂▂▂▄█▃▆█▃
+wandb: test/daily_pinball_vs_reference ▅▅▇▇▇▆▅▆▇▆▅▄▅▆▆▅▆▂▅█▅▅█▆▆▅▃▄▆▆▅▃▃▂▂▃▁▃▅▄
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.76638
+wandb:            test/mae_q50 9.02533
+wandb: test/mean_daily_pinball 2.81417
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.81676
+wandb:        test/pinball_q10 2.14725
+wandb:        test/pinball_q50 4.51267
+wandb:        test/pinball_q90 1.79037
+wandb:  test/share_days_better 0.85246
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run quantile_lasso/quantile_lasso_d2 at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/jl7fcdgk
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001632-jl7fcdgk/logs
+wandb: setting up run wk5kkdtw
+wandb: Tracking run with wandb version 0.30.0
+wandb: Run data is saved locally in /Users/lucamanna/orca/workspaces/energy_price_prediction/53/wandb/run-20261214_001638-wk5kkdtw
+wandb: Run `wandb offline` to turn off syncing.
+wandb: Syncing run regime_mixture/regime_mixture
+wandb: ⭐️ View project at https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: 🚀 View run at https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wk5kkdtw
+wandb: updating run metadata; uploading artifact regime_mixture-test-wk5kkdtw
+wandb: uploading artifact regime_mixture-test-wk5kkdtw
+wandb: uploading wandb-metadata.json; uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: uploading requirements.txt; uploading wandb-summary.json; uploading config.yaml
+wandb: 
+wandb: Run history:
+wandb:              test/daily_pinball ▃▄▂▁▄▂▃▅▃▄▃▂▃▃▂▄▄▇▄▃▃▆▃▄▁▄▃▄▆▃▄▄█▄▃▇▅▆█▃
+wandb: test/daily_pinball_vs_reference ▇▆▇▆▅▇▆▇▆▆▆▇▅▆▆▇▅▆▅▅█▆▅▆▄▅▅▇▇▅▇▁▄▄▇██▅▇▇
+wandb: 
+wandb: Run summary:
+wandb:        test/coverage_80 0.72389
+wandb:            test/mae_q50 9.63563
+wandb: test/mean_daily_pinball 2.97948
+wandb:             test/n_days 61
+wandb:    test/n_quarter_hours 5860
+wandb:            test/pinball 2.98225
+wandb:        test/pinball_q10 2.16936
+wandb:        test/pinball_q50 4.81781
+wandb:        test/pinball_q90 1.95957
+wandb:  test/share_days_better 0.57377
+wandb:                      +2 ...
+wandb: 
+wandb: 🚀 View run regime_mixture/regime_mixture at: https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wk5kkdtw
+wandb: ⭐️ View project at: https://wandb.ai/fhnw-cds1/energy-price-prediction
+wandb: Synced 4 W&B file(s), 0 media file(s), 75 artifact file(s) and 0 other file(s)
+wandb: Find logs at: ./wandb/run-20261214_001638-wk5kkdtw/logs
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+findfont: Font family 'Segoe UI' not found.
+                                   model compared_with period_start period_end  n_days  pinball  mean_daily_pinball  compared_mean_daily_pinball   skill  mean_difference     low    high  share_days_better  mae_q50  coverage_80  width_80
+                             baseline_B2     reference   2026-09-01 2026-10-31      61   2.9256              2.9229                       3.0361  0.0373          -0.1132 -0.1911 -0.0385             0.6557   9.4131       0.7529   27.4570
+                       baseline_model/B1     reference   2026-09-01 2026-10-31      61   3.1090              3.1063                       3.0361 -0.0231           0.0702  0.0200  0.1262             0.3607   9.8848       0.6713   26.8324
+                       baseline_model/B1   baseline_B2   2026-09-01 2026-10-31      61   3.1090              3.1063                       2.9229 -0.0628           0.1835  0.0688  0.3059             0.2623   9.8848       0.6713   26.8324
+          calibrated_bands/calibrated_B2     reference   2026-09-01 2026-10-31      61   2.8869              2.8841                       3.0361  0.0501          -0.1520 -0.2562 -0.0384             0.6230   9.4131       0.7841   27.3707
+          calibrated_bands/calibrated_B2   baseline_B2   2026-09-01 2026-10-31      61   2.8869              2.8841                       2.9229  0.0133          -0.0387 -0.0736  0.0082             0.6230   9.4131       0.7841   27.3707
+calibrated_bands/calibrated_gbm_quantile     reference   2026-09-01 2026-10-31      61   2.9157              2.9130                       3.0361  0.0406          -0.1231 -0.1780 -0.0454             0.7705   9.7688       0.7759   25.9081
+calibrated_bands/calibrated_gbm_quantile   baseline_B2   2026-09-01 2026-10-31      61   2.9157              2.9130                       2.9229  0.0034          -0.0099 -0.0243  0.0305             0.4918   9.7688       0.7759   25.9081
+                 calibrated_bands/raw_B2     reference   2026-09-01 2026-10-31      61   2.9256              2.9229                       3.0361  0.0373          -0.1132 -0.1911 -0.0385             0.6557   9.4131       0.7529   27.4570
+                 calibrated_bands/raw_B2   baseline_B2   2026-09-01 2026-10-31      61   2.9256              2.9229                       2.9229  0.0000           0.0000  0.0000  0.0000             0.0000   9.4131       0.7529   27.4570
+       calibrated_bands/raw_gbm_quantile     reference   2026-09-01 2026-10-31      61   3.0532              3.0504                       3.0361 -0.0047           0.0143 -0.0309  0.0692             0.5246   9.7688       0.6514   24.7298
+       calibrated_bands/raw_gbm_quantile   baseline_B2   2026-09-01 2026-10-31      61   3.0532              3.0504                       2.9229 -0.0436           0.1275  0.0413  0.2302             0.2951   9.7688       0.6514   24.7298
+             gbm_day_ahead/gbm_day_ahead     reference   2026-09-01 2026-10-31      61   2.8448              2.8419                       3.0361  0.0639          -0.1941 -0.3627 -0.0386             0.7049   9.2496       0.7398   24.5315
+             gbm_day_ahead/gbm_day_ahead   baseline_B2   2026-09-01 2026-10-31      61   2.8448              2.8419                       2.9229  0.0277          -0.0809 -0.1991  0.0300             0.6066   9.2496       0.7398   24.5315
+               gbm_quantile/gbm_quantile     reference   2026-09-01 2026-10-31      61   3.0532              3.0504                       3.0361 -0.0047           0.0143 -0.0309  0.0692             0.5246   9.7688       0.6514   24.7298
+               gbm_quantile/gbm_quantile   baseline_B2   2026-09-01 2026-10-31      61   3.0532              3.0504                       2.9229 -0.0436           0.1275  0.0413  0.2302             0.2951   9.7688       0.6514   24.7298
+           quantile_lasso/quantile_lasso     reference   2026-09-01 2026-10-31      61   3.4092              3.4064                       3.0361 -0.1220           0.3703  0.2072  0.5408             0.1475  10.7522       0.5570   23.9848
+           quantile_lasso/quantile_lasso   baseline_B2   2026-09-01 2026-10-31      61   3.4092              3.4064                       2.9229 -0.1654           0.4836  0.2585  0.7144             0.1475  10.7522       0.5570   23.9848
+        quantile_lasso/quantile_lasso_d2     reference   2026-09-01 2026-10-31      61   2.8168              2.8142                       3.0361  0.0731          -0.2219 -0.3515 -0.1095             0.8525   9.0253       0.7664   26.0054
+        quantile_lasso/quantile_lasso_d2   baseline_B2   2026-09-01 2026-10-31      61   2.8168              2.8142                       2.9229  0.0372          -0.1087 -0.1874 -0.0457             0.6885   9.0253       0.7664   26.0054
+                               reference   baseline_B2   2026-09-01 2026-10-31      61   3.0387              3.0361                       2.9229 -0.0387           0.1132  0.0385  0.1911             0.3443   9.7043       0.6911   26.4736
+           regime_mixture/regime_mixture     reference   2026-09-01 2026-10-31      61   2.9822              2.9795                       3.0361  0.0186          -0.0566 -0.0871 -0.0181             0.5738   9.6356       0.7239   26.5065
+           regime_mixture/regime_mixture   baseline_B2   2026-09-01 2026-10-31      61   2.9822              2.9795                       2.9229 -0.0194           0.0566  0.0021  0.1171             0.3279   9.6356       0.7239   26.5065
+figure docs/figures/test/test_pinball_by_hour.png
+figure docs/figures/test/test_coverage_by_month.png
+written to /Users/lucamanna/orca/workspaces/energy_price_prediction/53/reports/compare
+[2026-12-14 00:16:45 CET] final-test finished with exit status 0

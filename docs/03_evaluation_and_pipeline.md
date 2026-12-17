@@ -89,7 +89,7 @@ $$\text{Breite} = \frac{1}{N} \sum_{t=1}^{N} \big( q_{0.9,t} - q_{0.1,t} \big)$$
 |---|---|---|
 | Training | Januar bis März 2026 | nur Training |
 | Validierung | April bis August 2026 | Einstellungen wählen und Modelle vergleichen |
-| Test | September und Oktober 2026 | gesperrt, wird genau einmal am Schluss ausgewertet (#53) |
+| Test | September und Oktober 2026 | gesperrt, am 13.12.2026 genau einmal ausgewertet (#53) |
 
 ## 3. Tägliches Walk-forward
 
@@ -129,6 +129,7 @@ Wie viel Vergangenheit ein Modell zum Training nutzt, ist eine Einstellung. Zur 
 make select MODEL=<name>         # alle Einstellungen eines Modells auf den Validierungstagen
 make compare                     # alle gewählten Modelle auf denselben Viertelstunden
 make final-test UNLOCK_TEST=1    # der einmalige Test auf September und Oktober
+make explain                     # Explainability des finalen Modells auf den Validierungstagen
 ```
 
 ## 5. Regeln für einen fairen Vergleich
@@ -143,11 +144,12 @@ Das Vorgehen folgt den Empfehlungen von [Lago et al. (2021)](https://arxiv.org/a
 
 ## 6. Ergebnisse
 
-Die Ergebnisse aller Modelle stehen in [`04_models.md`](04_models.md#ergebnisse-im-vergleich).
+Die Ergebnisse aller Modelle auf Validierung und Test stehen in [`04_models.md`](04_models.md#ergebnisse-im-vergleich). Die ausführliche Auswertung des Tests steht in der [Testevaluierung](test_evaluation.md).
 
 ## 7. Einschränkungen
 
-- Die Zahlen der Validierung sind leicht optimistisch, weil jede Einstellung auf denselben Tagen gewählt wurde
+- Die Zahlen der Validierung sind leicht optimistisch, weil jede Einstellung auf denselben Tagen gewählt wurde. Der Test bestätigt das, der Vorsprung des finalen Modells auf B2 ist dort verschwunden
+- Der Test umfasst nur 61 Tage in einem Herbst mit steigendem Preisniveau
 - Die Daten decken nur Januar bis Oktober 2026 ab, also keinen Winter
 - Gerechnet wird mit finalen Preisen, am Vortag waren die jüngsten erst provisorisch
 

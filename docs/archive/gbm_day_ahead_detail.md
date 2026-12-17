@@ -2,7 +2,7 @@
 
 Ausführliche Doku des Modells aus #64. Die gültige Kurzfassung steht in [`04_models.md`](../04_models.md#gradient-boosting-mit-day-ahead-preisen).
 
-**Status:** abgeschlossen, Hypothese nicht bestätigt, Vorschlag: nicht übernehmen · **Verantwortlich:** Elias Pulver · **Issue:** #64 · **Stand der Zahlen:** 13.12.2026 · **Ablauf:** [`03_evaluation_and_pipeline.md`](../03_evaluation_and_pipeline.md)
+**Status:** abgeschlossen, Hypothese nicht bestätigt, verworfen (#64); im Test (#53) nur zur Information mitgerechnet, siehe [Entscheid](#5-entscheid) · **Verantwortlich:** Elias Pulver · **Issue:** #64 · **Stand der Zahlen:** 13.12.2026 · **Ablauf:** [`03_evaluation_and_pipeline.md`](../03_evaluation_and_pipeline.md)
 
 ## 1. Hypothese
 
@@ -59,6 +59,8 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 ## 5. Entscheid
 
 **Vorschlag: nicht übernehmen**, weil `gbm_quantile` mit weniger Daten mindestens gleich gut ist. Den Entscheid trifft das Team in #64. Solange der Ordner besteht, rechnen `make compare` und `make final-test` das Modell mit.
+
+**Test (#53), nur zur Information:** Im einmaligen Testlauf lief das Modell als „verworfen in #64“ mit. Pinball 2.842, Rang 2 von 10 Prognosen, gegenüber der Referenz −0.194 (95 %: −0.363 bis −0.039), gegenüber B2 −0.081 (−0.199 bis +0.030). Im Oktober, als das Preisniveau stark stieg, war es mit 3.006 deutlich besser als `gbm_quantile` (3.391). Das ändert den Entscheid nicht, weil er vor dem Test fiel und eine Auswahl auf dem Test dessen Zahl verzerren würde. Die Vermutung, dass Day-Ahead-Preise bei einem Preistrend helfen, steht in der [Testevaluierung](../test_evaluation.md#73-im-oktober-stieg-das-preisniveau) und braucht neue Daten.
 
 ## 6. Belege
 

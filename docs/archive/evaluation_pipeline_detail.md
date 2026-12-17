@@ -139,7 +139,7 @@ score(actual, p10=p10, p50=p50, p90=p90)
 
 # Trainingspipeline: tägliches Walk-forward
 
-> Konzept zu #36, Stand 17.11.2026. Umgesetzt in #48 (Kern) und #49 (Modelle), Zahlen aus #51 in [Abschnitt 6](#6-neutraining-und-rechenzeit) und [7](#7-ergebnisse-auf-den-validierungsblöcken). Metriken und Referenz stehen in [`03_evaluation_and_pipeline.md`](../03_evaluation_and_pipeline.md), die Datengrenze D−2 in [`02_data_and_eda.md`](data_eda_detail.md#1-die-regel-gegen-data-leakage).
+> Konzept zu #36, Stand 17.11.2026. Umgesetzt in #48 (Kern) und #49 (Modelle), Zahlen aus #51 in [Abschnitt 6](#6-neutraining-und-rechenzeit) und [7](#7-ergebnisse-auf-den-validierungsblöcken). Testergebnis (#53, 14.12.2026) in [`test_evaluation.md`](../test_evaluation.md). Metriken und Referenz stehen in [`03_evaluation_and_pipeline.md`](../03_evaluation_and_pipeline.md), die Datengrenze D−2 in [`02_data_and_eda.md`](data_eda_detail.md#1-die-regel-gegen-data-leakage).
 
 ## 1. Überblick
 
@@ -235,7 +235,8 @@ flowchart LR
     S["make select MODEL=name<br/>je Modell"] --> C["CHOSEN in model.py<br/>festhalten und committen"]
     C --> K["make compare<br/>alle Modelle"]
     K --> F["Freeze<br/>sauberer git-Stand"]
-    F --> T["make final-test UNLOCK_TEST=1<br/>einmal, Folge-Issue"]
+    F --> P["make final-test-preflight<br/>beliebig oft, rechnet nichts"]
+    P --> T["make final-test UNLOCK_TEST=1<br/>genau einmal (#53)"]
 ```
 
 | Schritt | schreibt |
@@ -244,9 +245,23 @@ flowchart LR
 | `CHOSEN` festhalten | `src/energy_price/models/<name>/model.py`, inklusive Fenster; per Commit nachvollziehbar |
 | `make compare` | `reports/compare/validation_*` und Tabelle: alle `CHOSEN`, Referenz und B2 auf denselben Viertelstunden, Skill und 95-%-Intervall der täglichen Differenz |
 | Freeze | nichts: ab hier ändert sich kein Modell und kein `CHOSEN` mehr |
-| `make final-test UNLOCK_TEST=1` | zuerst `docs/test_protocol.json` (Commit, alle `CHOSEN`, Design, Zeitpunkt), dann die Scores auf dem Test. In #36 nur Gerüst, der Lauf folgt in #53 |
+| `make final-test-preflight` | nichts: alle Prüfungen des Testlaufs (sauberer git-Stand, kein Protokoll, `CHOSEN`, Primärmodell, vollständige Eingaben je Testtag), ohne Prognose und ohne Score |
+| `make final-test UNLOCK_TEST=1` | zuerst `docs/test_protocol.json` (Commit, Primärmodell, alle `CHOSEN`, Design, Fingerabdruck der Rohdaten, Zeitpunkt), dann `reports/compare/test_*`: Scores, Vergleich, Monatsblöcke, Aufschlüsselung nach Uhrzeit, Monat, Tagtyp und Richtung, Grafiken in `docs/figures/test/` |
 
 Optionen: `JOBS=<n>` (parallel), `TRACK=1` (W&B, siehe [`experiment_tracking.md`](experiment_tracking.md)), `REFIT=<k>`.
+
+### Der eine Testlauf (#53), vor dem Lauf festgelegt
+
+Entschieden von Luca am 13.12.2026, committet vor dem Lauf:
+
+| Regel | Festlegung |
+|---|---|
+| **Primärmodell** | `calibrated_bands/calibrated_gbm_quantile` (`PRIMARY_MODEL` in `experiment.py`). Nur seine Testzahl gilt als Schätzung für das gelieferte Modell. Kein Wechsel nach dem Test, auch wenn ein anderes Modell auf dem Test besser abschneidet |
+| **Kontext** | Alle anderen `CHOSEN`, Referenz und B2 laufen auf denselben Viertelstunden mit. `gbm_day_ahead` ist in #64 verworfen und läuft nur zur Information |
+| **Vollständige Eingaben** | Vor dem Protokoll prüft `check_test_inputs` je Testtag: alle Viertelstunden, Preis, Richtungslabel und jede Spalte der Feature-Sets der bewerteten Varianten (B1, B2, B2_DA, B3). Sonst Abbruch ohne Protokoll |
+| **Auswertung** | Hauptmetrik mittlerer Pinball (Tagesmittel), dazu MAE P50, Abdeckung, Bandbreite, Differenz zu Referenz und B2 mit 95-%-Block-Bootstrap, je Monat sowie nach Uhrzeit, Tagtyp und Richtung. Alles ist vor dem Lauf im Code festgelegt; spätere Analysen heissen „explorativ, nach dem Test“ |
+| **Start** | 13.12.2026, 23:00, automatisch, nur wenn `HEAD` dem Freeze-Commit entspricht, der git-Stand sauber ist und der Preflight besteht |
+| **Absturz** | Bricht der Lauf ab, nachdem `docs/test_protocol.json` geschrieben ist, aber bevor eine `test_*`-Ergebnisdatei existiert oder ein Score angezeigt wurde, ist genau ein Neustart erlaubt: Protokoll in `docs/test_protocol_attempt_1.json` umbenennen, Grund darin vermerken, nur diese Änderung committen (Beleg: `git diff` zwischen den Commits), dann neu starten. Gibt es schon eine Ergebnisdatei, gilt der Lauf, und nichts wird wiederholt |
 
 ## 5. Regeln gegen Leakage
 
@@ -254,7 +269,7 @@ Optionen: `JOBS=<n>` (parallel), `TRACK=1` (W&B, siehe [`experiment_tracking.md`
 - **Test abgeschnitten:** In `select` und `compare` schneidet `development_inputs` die Rohdaten (Preise, Bilanz, Wetter und die Daten aus #37) am 01.09. ab, bevor `build_table` Merkmale bildet. Auch rollierende Merkmale sehen so keinen Testwert.
 - **Anpassungen nur im Fit:** Skalierung, Merkmalsauswahl und Kalibrierung lernen nur aus den Trainingszeilen des jeweiligen Ursprungs. Bei `calibrated_bands` gelten Fenster und Refit-Frequenz der Basis in `fit` und in `predict`.
 - **Identische Viertelstunden:** `common_rows` bewertet alle Modelle, Referenz und B2 auf denselben Viertelstunden. Ein Tag zählt nur, wenn jedes Modell alle 92, 96 oder 100 Viertelstunden liefert.
-- **Testsperre:** `test_days()` wirft ohne Freigabe `TestLockedError`. `final-test` verlangt einen sauberen git-Stand, schreibt `docs/test_protocol.json` vor der Auswertung und verweigert, wenn die Datei schon existiert.
+- **Testsperre:** `test_days()` wirft ohne Freigabe `TestLockedError`. `final-test` verlangt einen sauberen git-Stand, schreibt `docs/test_protocol.json` vor der Auswertung und verweigert, wenn die Datei schon existiert. Der Preflight liest die Testtage nur, um die Vollständigkeit der Eingaben zu prüfen, er prognostiziert und bewertet nichts.
 
 ## 6. Neutraining und Rechenzeit
 
@@ -294,14 +309,27 @@ Kandidaten inklusive `window_mean`, das kein eigenes Training braucht. Fits = Ze
 - **Der MAE ist bei allen Modellen mit Strahlung fast gleich** (9.773 bis 9.879, Referenz 9.943). Der Gewinn liegt im Band: `gbm_quantile` gegenüber B2 hat bei P50 einen Pinball von 4.887 statt 4.897, bei P10 2.678 statt 2.766 und bei P90 2.040 statt 2.081 (`validation_model_scores.csv`).
 - **Die Kalibrierung lässt P50 und damit den MAE unverändert** (9.773 und 9.793 wie die Basis). Sie hebt die Abdeckung von 76.1 % auf 80.3 % (Boosting) und von 76.9 % auf 80.5 % (B2) und senkt den Pinball um 0.011 und 0.010.
 
-**Vorbehalt:** Die Validierungszahlen sind optimistisch, weil jedes `CHOSEN` das beste von vielen Settings auf denselben Tagen ist ([Einschränkungen](#8-einschränkungen)). Welches Modell besser ist, entscheidet der Test in #53.
+**Vorbehalt:** Die Validierungszahlen sind optimistisch, weil jedes `CHOSEN` das beste von vielen Settings auf denselben Tagen ist ([Einschränkungen](#8-einschränkungen)). Der Test in #53 wählt nicht mehr aus: Er schätzt die Güte des vorher festgelegten Primärmodells `calibrated_gbm_quantile` ([Testlauf](#der-eine-testlauf-53-vor-dem-lauf-festgelegt)).
+
+### Ergebnis auf der Testperiode (#53)
+
+> Ein Lauf am 13.12.2026 auf dem Freeze `90dd77a`, 61 Tage, 5'860 Viertelstunden, alle 12 Prognosen vollständig. Alle Zahlen, die Aufschlüsselungen und die Reflexion stehen in **[`test_evaluation.md`](../test_evaluation.md)**, die Rohergebnisse in [`results/test_2026-09_10/`](../results/test_2026-09_10/README.md).
+
+| Modell | Pinball Test | Differenz zur Referenz [95 %] | Differenz zu B2 [95 %] | Abdeckung |
+|---|---|---|---|---|
+| **`calibrated_gbm_quantile` (Primärmodell)** | **2.913** | **−0.123 (−0.178 bis −0.045)** | −0.010 (−0.024 bis +0.031) | 77.6 % |
+| B2 | 2.923 | −0.113 (−0.191 bis −0.039) | Massstab | 75.3 % |
+| Referenz | 3.036 | Massstab | +0.113 (+0.039 bis +0.191) | 69.1 % |
+
+- **Das finale Modell schlägt die Referenz gesichert** (Skill 4.1 %, Validierung 3.4 %), ist aber **nicht besser als B2**.
+- **Rang 4 von 10 verschiedenen Prognosen:** `quantile_lasso_d2` (2.814) und das verworfene `gbm_day_ahead` (2.842) waren besser. Wie vorab festgelegt, wird nicht gewechselt ([Begründung](../test_evaluation.md#74-zwei-kontextmodelle-sind-besser-wir-wechseln-trotzdem-nicht)).
 
 ## 8. Einschränkungen
 
 - **Test zwei statt mindestens zwölf Monate:** Lago et al. empfehlen mindestens ein Jahr (Abschn. 5.1). Das Einpreissystem gilt erst seit 01.01.2026, der Test zeigt also nur den Herbst.
 - **Finale statt provisorische Preise:** Um 11 Uhr wären nur provisorische Preise bekannt gewesen. Der Rückblick ist dadurch leicht zu optimistisch, die Grösse ist nicht gemessen ([Restrisiko](data_eda_detail.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)).
 - **EDA hat in den Test geschaut:** TSI und Wetter von September und Oktober (H2, H3; TSI 26.10. bis 31.10. für die Umstellung auf Viertelstunden), keine Preise. Darum „Testperiode mit Vorbehalt“.
-- **Validierungszahl ist optimistisch:** Das gewählte Setting ist das beste von vielen auf denselben Tagen. Eine unverzerrte Zahl liefert erst der Test.
+- **Validierungszahl ist optimistisch:** Das gewählte Setting ist das beste von vielen auf denselben Tagen. Eine unverzerrte Zahl liefert erst der Test. Er bestätigt den Effekt: Der Vorsprung des Primärmodells auf B2 schrumpfte von −0.058 auf −0.010 ([Testevaluierung](../test_evaluation.md#5-validierung-gegen-test)).
 
 ## 9. Herleitung
 
@@ -311,6 +339,7 @@ Kandidaten inklusive `window_mean`, das kein eigenes Training braucht. Fits = Ze
 | Tägliches Neutraining | „a forecasting model should be retrained on a daily basis as new information is available“ | Lago et al. 5.6 |
 | Grenze 8 h, sonst `REFIT_EVERY` | Lago et al. verlangen, die Rechenzeit auszuweisen, weil sie über die Tauglichkeit eines Modells mitentscheidet. Die 8 h selbst sind ein Projektentscheid (Rechenbudget), keine Zahl aus der Literatur | Lago et al. 5.8 |
 | Auswahl nur auf der Validierung | Hyperparameter „always performed ex-ante using a validation dataset“, sonst droht „overfitting the test dataset“ | Lago et al. 5.7 |
+| Primärmodell vor dem Test festgelegt | Würden wir nach dem Test das beste Modell wählen, wäre der Test wieder eine Auswahl und seine Zahl optimistisch („overfitting the test dataset“). Darum steht das Modell im Protokoll, bevor ein Score existiert; die übrigen Modelle sind nur Kontext | Lago et al. 5.7; eigener Entscheid 13.12.2026 |
 | Test am Schluss, einmal, gesperrt | Der Test „does never overlap with the training or validation datasets“ und „is always selected as the last segment of the full dataset“ | Lago et al. 5.10 |
 | Fünf Monatsblöcke, Kriterium über alle Tage | Mittel über viele Ursprünge statt eines kurzen Blocks; die Ränge je Monat zeigen, ob ein Kandidat nur in einem Block gewinnt | FPP3 5.10 |
 | Fenster als Einstellung | Das Kalibrierungsfenster ist „The amount of past data employed for estimation“; nur jüngere Daten, „to avoid estimating effects that no longer play a role“. Ihr Beispiel mit täglichem Neutraining nutzt für 15.02.2017 die Daten „between 18.02.2015 and 14.02.2017“, also unser Schema mit D−1 statt D−2 | Lago et al. 3.7 |

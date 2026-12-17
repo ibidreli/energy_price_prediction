@@ -10,9 +10,9 @@ Frühere ausführliche Doku der Datenquellen und der explorativen Analyse. Die g
 
 | Quelle | Was sie sagt | Zeitraum | Um 11:00 am Vortag bekannt? |
 |---|---|---|---|
-| **Ausgleichsenergiepreis** (Swissgrid, final) | die Zielgrösse | 01.01. bis 31.08.2026 | nur Vergangenheit, siehe Regel unten |
-| **Regelzonenbilanz** (Swissgrid) | ob in der Schweiz Strom fehlte oder zu viel da war | 01.01. bis 03.10.2026 | bis Ende D−2; im Projekt am 22.10.2026 bestätigt |
-| **Wetterprognosen** (ECMWF, 6 Standorte) | Sonne, Wolken, Temperatur, Wind, Niederschlag für den Liefertag | Liefertage 01.01. bis 05.10.2026 | ja, Lauf von D−2 18 UTC |
+| **Ausgleichsenergiepreis** (Swissgrid, final) | die Zielgrösse | 01.01. bis 31.10.2026 (Sep/Okt nur für den Testlauf #53) | nur Vergangenheit, siehe Regel unten |
+| **Regelzonenbilanz** (Swissgrid) | ob in der Schweiz Strom fehlte oder zu viel da war | 01.01. bis 12.12.2026 (Snapshot 13.12.) | bis Ende D−2; im Projekt am 22.10.2026 bestätigt |
+| **Wetterprognosen** (ECMWF, 6 Standorte) | Sonne, Wolken, Temperatur, Wind, Niederschlag für den Liefertag | Liefertage 01.01. bis 31.10.2026 | ja, Lauf von D−2 18 UTC |
 | **Feiertage** (alle 26 Kantone) | arbeitsfreie Tage | 2026 und 2027 | ja, gesetzlich festgelegt |
 | **Stauseen** (BFE) | verfügbare Speicherenergie | Wochenwerte 04.01. bis 04.10.2026 | nur rechtzeitig beobachtete Snapshots, siehe [Abschnitt 6](#6-stauseen-bfe) |
 | Last, Erzeugung, Day-Ahead-Preise (Energy-Charts, optional ENTSO-E) | erwarteter Verbrauch, Solar und Wind, Marktpreis von D−1 | Abruf ab Merge von #37, Historie ab 01.01.2026 | Preise bis D−1 ja; Prognosen **in Prüfung**, siehe [Abschnitt 7](#7-last-erzeugung-und-day-ahead-preise-energy-charts-und-entso-e) |
@@ -130,13 +130,22 @@ Damit beginnt das Training von `B3` und `B4` am 30.01.2026, das von `B1` und `B2
 
 ### Bekanntes Restrisiko: Swissgrid überschreibt Werte
 
-Für Januar bis August ist der Preis in der Swissgrid-Datei **zu 100 % identisch mit dem finalen Monatspreis**. Swissgrid ersetzt die provisorischen Werte also später durch finale. Um 11:00 hätte man aber nur provisorische Werte gekannt. Das betrifft jedes Merkmal aus vergangenen Preisen, egal ob aus den Monatsdateien (`balance_prices.parquet`) oder aus der Regelzonenbilanz (`price_ct_kwh`). Ob Swissgrid auch die Systembilanz (`tsi_mw`) nachträglich ändert, ist unbekannt. Selbst die Einhaltung der Grenze aus dem vorherigen Abschnitt verhindert diesen Effekt nicht: Ein Rückblick mit diesen Daten ist darum leicht zu optimistisch. Wie gross die Korrekturen sind, ist **noch nicht gemessen**. Darum speichern wir jede Version als Snapshot (siehe [Abschnitt 3](#3-swissgrid-regelzonenbilanz)): Der Snapshot vom 04.10. enthält für September und Oktober noch provisorische Werte. Sobald die finalen Septemberpreise publiziert sind (bis zum 15. Arbeitstag im Oktober), lässt sich der Unterschied direkt vergleichen.
+Für Januar bis August ist der Preis in der Swissgrid-Datei **zu 100 % identisch mit dem finalen Monatspreis**. Swissgrid ersetzt die provisorischen Werte also später durch finale. Um 11:00 hätte man aber nur provisorische Werte gekannt. Das betrifft jedes Merkmal aus vergangenen Preisen, egal ob aus den Monatsdateien (`balance_prices.parquet`) oder aus der Regelzonenbilanz (`price_ct_kwh`). Ob Swissgrid auch die Systembilanz (`tsi_mw`) nachträglich ändert, ist unbekannt. Selbst die Einhaltung der Grenze aus dem vorherigen Abschnitt verhindert diesen Effekt nicht: Ein Rückblick mit diesen Daten ist darum leicht zu optimistisch. Gemessen für September und Oktober (#53, 13.12.2026): Der Snapshot vom 04.10. wich bei 10 von 2880 Septemberpreisen ab (max. 1.5 ct/kWh), der Snapshot vom 15.11. bei 8 von 2980 Oktoberpreisen (max. 0.39 ct/kWh). Für die übrigen Monate ist die Grösse **noch nicht gemessen**. Darum speichern wir jede Version als Snapshot (siehe [Abschnitt 3](#3-swissgrid-regelzonenbilanz)): Der Snapshot vom 04.10. enthält für September und Oktober noch provisorische Werte. Sobald die finalen Septemberpreise publiziert sind (bis zum 15. Arbeitstag im Oktober), lässt sich der Unterschied direkt vergleichen.
 
 ---
 
 ## 2. Ausgleichsenergiepreis
 
-Die Zielgrösse, bereits mit dem Repo geliefert (`data/ausgleichpreis/`, Aufbereitung in `src/energy_price/data/swissgrid.py`, beschrieben im [README](../../README.md#data)). Seit 2026 gilt **ein** Preis pro Viertelstunde (`aep_ct_kwh`), vorher zwei (`long_ct_kwh`, `short_ct_kwh`). Gemäss Owner-Entscheid verwenden wir nur 2026: 23'324 Viertelstunden, final bis 31.08.2026.
+Die Zielgrösse, bereits mit dem Repo geliefert (`data/ausgleichpreis/`, Aufbereitung in `src/energy_price/data/swissgrid.py`, beschrieben im [README](../../README.md#data)). Seit 2026 gilt **ein** Preis pro Viertelstunde (`aep_ct_kwh`), vorher zwei (`long_ct_kwh`, `short_ct_kwh`). Gemäss Owner-Entscheid verwenden wir nur 2026: 29'184 Viertelstunden, final bis 31.10.2026. September und Oktober sind die Testperiode und gehen in keinen Entwicklungslauf ein (`development_inputs`).
+
+**Beleg der Finalität für September und Oktober (#53, geprüft am 13.12.2026):**
+
+| Monat | Datei | `printedAt` | gleich wie Snapshot 13.12.2026? | provisorische Werte im älteren Snapshot |
+|---|---|---|---|---|
+| September | `2026/swissgrid-prices-for-imbalance-energy-260901-261001.*` | 19.10.2026 | ja, alle 2880 Viertelstunden | 10 (Snapshot 04.10.) |
+| Oktober | `2026/swissgrid-prices-for-imbalance-energy-261001-261101.*` | 18.11.2026 | ja, alle 2980 Viertelstunden | 8 (Snapshot 15.11.) |
+
+Swissgrid ersetzt provisorische Preise bis zum 15. Arbeitstag des Folgemonats. Der Snapshot der Regelzonenbilanz vom 13.12.2026 (`control-area-balance-2026_2026-12-13T15-13-02Z.csv`, Quelle siehe [Abschnitt 3](#3-swissgrid-regelzonenbilanz)) liegt weit danach und enthält dieselben Preise wie die Monatsdateien. Die Monatsdateien sind also final. Geprüft wurde der Snapshot, nicht ein neuer Download der Monatsdateien.
 
 Wie der Preis berechnet wird, erklärt [00_domain.md](../00_domain.md).
 
@@ -293,7 +302,7 @@ Die Standortwahl ist reproduzierbar (`make sites`) und lässt sich mit `N_SITES`
 
 ### Was gespeichert ist
 
-- **Rohdaten:** `data/weather/ecmwf_ifs/run_<Lauf>.json`, ein unverändertes API-Ergebnis pro Lauf mit Abfrage-URL und Abrufzeit. 278 Läufe, 18 MB.
+- **Rohdaten:** `data/weather/ecmwf_ifs/run_<Lauf>.json`, ein unverändertes API-Ergebnis pro Lauf mit Abfrage-URL und Abrufzeit. 304 Läufe, 19 MB. Die 26 Läufe 04.10. bis 29.10. (Liefertage 06.10. bis 31.10.) wurden am 07.11. aus demselben Archiv geholt und für #53 vom Branch `exp/25-hourly-model-selection` übernommen.
 - **Aufbereitet:** `data/processed/weather_forecasts.parquet`. Pro Liefertag und Standort 25 Stundenwerte von D 00:00 bis D+1 00:00, am kurzen Tag im März 24.
 
 | Variable | Einheit | Art |

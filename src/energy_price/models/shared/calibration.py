@@ -177,6 +177,14 @@ class CalibratedQuantileModel:
         fit_day = self.train_["delivery_day"].max() + pd.Timedelta(days=2)
         out, _ = _base_forecast(_base(self.base), self.train_, fit_day,
                                 table.drop(columns=[TARGET], errors="ignore"))
+        return self.apply_corrections(out, table)
+
+    def apply_corrections(self, out: pd.DataFrame, table: pd.DataFrame) -> pd.DataFrame:
+        """A base forecast of ``table`` with the fitted tail corrections; P50 is never changed.
+
+        Used by ``predict`` and by the explainability of the final model (``evaluation.explain``), which
+        applies the corrections of a fold to a base forecast of permuted inputs without refitting.
+        """
         out = out.copy()
         if self.calibrated:
             corrections = [self.corrections_.get(g, self.pooled_) for g in self._groups(table)]

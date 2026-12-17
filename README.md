@@ -31,11 +31,19 @@ Prozent: Pinball gegenüber der Referenz, negativ ist besser. In Klammern das 95
 - **Die Richtung ist am Vortag kaum vorhersagbar:** Der Sprung zwischen Preis A (short) und Preis B (long) treibt den Preis am stärksten, ist um D−1 11:00 aber weitgehend offen. Das Regime-Modell short/long bringt deshalb keinen Vorteil
 - **Vergangene Preise helfen nicht:** Preisniveau und Systembilanz bis D−2 verbessern das Quantil-LASSO nicht. Der beste Kandidat mit Preisen (`B3`) erreicht 3.264 (MAE 9.879), der beste mit Preisen und Systembilanz (`B4`) 3.265 (MAE 9.893), ohne beides 3.256 (MAE 9.779). Die Unterschiede sind klein und gegenüber B2 nicht gesichert
 
-**Grenzen:** Die Validierungszahlen sind leicht optimistisch, weil jedes Modell das beste von bis zu 48 Kandidaten ist. Der einmalige Test auf September und Oktober ist noch offen (#53). Die Daten decken nur Frühling bis Herbst ab, und seit 04.11.2026 wird der Schweizer Day-Ahead-Markt in Viertelstunden gehandelt.
+**Test** auf September und Oktober 2026, 61 Tage, genau einmal ausgewertet ([Testevaluierung](docs/test_evaluation.md), [Kurzfassung](docs/04_models.md#test-auf-september-und-oktober)):
+
+- **Das finale Modell hält gegenüber der Referenz:** Das kalibrierte Gradient Boosting erreicht 2.913 und ist 4.1 % besser als die Referenz, gesichert (−0.178 bis −0.045). Die Abdeckung liegt bei 77.6 %, im Oktober wegen steigender Preise nur bei 71.4 %
+- **Gegenüber B2 ist es gleich gut** (−0.010, −0.024 bis +0.031). Der Vorsprung aus der Validierung hat sich nicht bestätigt
+- **Am besten war das Quantil-LASSO mit Preisen bis D−2** (2.814). Das finale Modell war vor dem Test festgelegt und wird nicht gewechselt ([Entscheid 25](docs/05_decision_log.md#5-modelle))
+
+**Grenzen:** Die Validierungszahlen sind leicht optimistisch, weil jedes Modell das beste von bis zu 48 Kandidaten ist. Der Test umfasst nur 61 Tage in einem Herbst mit steigendem Preisniveau. Die Daten decken nur Frühling bis Herbst ab, und seit 04.11.2026 wird der Schweizer Day-Ahead-Markt in Viertelstunden gehandelt.
 
 How models are trained, selected and compared: **[`docs/03_evaluation_and_pipeline.md`](docs/03_evaluation_and_pipeline.md#3-tägliches-walk-forward)**.
 
 ## Documentation
+
+The same docs are published as a [wiki](https://github.com/ibidreli/energy_price_prediction/wiki). `docs/` is the source, the wiki is a copy.
 
 | Path | Content |
 |---|---|
@@ -45,6 +53,8 @@ How models are trained, selected and compared: **[`docs/03_evaluation_and_pipeli
 | [`docs/03_evaluation_and_pipeline.md`](docs/03_evaluation_and_pipeline.md) | Forecast output (P10, P50, P90), metrics and reference; training pipeline with daily walk-forward, windows, selection and the locked test period |
 | [`docs/04_models.md`](docs/04_models.md) | Model structure, how to add a model, and one section per model with hypothesis, results and decision |
 | [`docs/05_decision_log.md`](docs/05_decision_log.md) | Decision log: the project decisions with status, data and reasons |
+| [`docs/explainability.md`](docs/explainability.md) | Explainability of the final model: permutation importance per quantile and radiation partial dependence on the validation days, compared with H3 and H8 (#65) |
+| [`docs/test_evaluation.md`](docs/test_evaluation.md) | Test result: the one test run on September and October 2026 (#53), metrics of all twelve forecasts, the final model and a reflection; raw results in [`docs/results/test_2026-09_10/`](docs/results/test_2026-09_10/README.md) |
 | [`docs/archive/`](docs/archive/) | Earlier, more detailed docs: model details, results of the old pipeline, Kanban workflow and W&B tracking |
 | [`docs/meetings/`](docs/meetings/) | Meeting notes, one file per meeting (`YYYY-MM-DD_<who>.md`) |
 
@@ -77,6 +87,7 @@ The concept, periods and rules are in [`docs/03_evaluation_and_pipeline.md`](doc
 ```bash
 make select MODEL=gbm_quantile    # every GRID setting x window on all validation days, reports/gbm_quantile/select_*
 make compare                      # CHOSEN of every model, reference and B2 on the same quarter hours, reports/compare/
+make final-test-preflight         # every check of the test run, writes and scores nothing (repeatable)
 make final-test UNLOCK_TEST=1     # once, after the freeze (#53); writes docs/test_protocol.json before scoring
 make bandit-exploration STEP=fit-spans|evaluate-spans   # rejected bandit check (#21), validation days only
 ```

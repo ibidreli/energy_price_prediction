@@ -1,0 +1,181 @@
+{
+  "created_utc": "2026-12-13T22:00:54+00:00",
+  "git_commit": "90dd77ab325bf16fc41c6f28cf706c5b54210475",
+  "primary_model": "calibrated_bands/calibrated_gbm_quantile",
+  "context_only": {
+    "baseline_B2": "context",
+    "baseline_model/B1": "context",
+    "calibrated_bands/calibrated_B2": "context",
+    "calibrated_bands/raw_B2": "context",
+    "calibrated_bands/raw_gbm_quantile": "context",
+    "gbm_day_ahead/gbm_day_ahead": "rejected in issue #64, scored for information only",
+    "gbm_quantile/gbm_quantile": "context",
+    "quantile_lasso/quantile_lasso": "context",
+    "quantile_lasso/quantile_lasso_d2": "context",
+    "regime_mixture/regime_mixture": "context"
+  },
+  "design": {
+    "first_train_day": "2026-01-01",
+    "validation": [
+      "2026-04-01",
+      "2026-08-31"
+    ],
+    "test": [
+      "2026-09-01",
+      "2026-10-31"
+    ],
+    "refit_every": 1,
+    "windows": [
+      "expanding",
+      "rolling_56d",
+      "rolling_90d"
+    ]
+  },
+  "period": [
+    "2026-09-01",
+    "2026-10-31"
+  ],
+  "n_quarter_hours": 5860,
+  "chosen": {
+    "baseline_model": {
+      "B1": {
+        "feature_set": "B1",
+        "window": "window_mean",
+        "alpha": 0.0
+      },
+      "B2": {
+        "feature_set": "B2",
+        "window": "rolling_90d",
+        "alpha": 0.0
+      }
+    },
+    "calibrated_bands": {
+      "calibrated_B2": {
+        "base": "baseline_model:B2",
+        "calibration_days": 56,
+        "grouping": "global",
+        "window": "expanding"
+      },
+      "raw_B2": {
+        "base": "baseline_model:B2",
+        "calibrated": false,
+        "window": "expanding"
+      },
+      "calibrated_gbm_quantile": {
+        "base": "gbm_quantile:gbm_quantile",
+        "calibration_days": 56,
+        "grouping": "global",
+        "window": "expanding"
+      },
+      "raw_gbm_quantile": {
+        "base": "gbm_quantile:gbm_quantile",
+        "calibrated": false,
+        "window": "expanding"
+      }
+    },
+    "gbm_day_ahead": {
+      "gbm_day_ahead": {
+        "feature_set": "B2_DA",
+        "window": "window_mean",
+        "learning_rate": 0.05,
+        "max_iter": 150,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0,
+        "random_state": 0
+      }
+    },
+    "gbm_quantile": {
+      "gbm_quantile": {
+        "feature_set": "B2",
+        "window": "window_mean",
+        "learning_rate": 0.05,
+        "max_iter": 150,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 50,
+        "l2_regularization": 1.0,
+        "random_state": 0
+      }
+    },
+    "quantile_lasso": {
+      "quantile_lasso": {
+        "feature_set": "B2",
+        "window": "expanding",
+        "alpha": 0.001
+      },
+      "quantile_lasso_d2": {
+        "feature_set": "B3",
+        "window": "rolling_90d",
+        "alpha": 0.01
+      }
+    },
+    "regime_mixture": {
+      "regime_mixture": {
+        "feature_set": "B2",
+        "window": "window_mean"
+      }
+    }
+  },
+  "refit_every": {
+    "baseline_model": 1,
+    "calibrated_bands": 1,
+    "gbm_day_ahead": 1,
+    "gbm_quantile": 1,
+    "quantile_lasso": 1,
+    "regime_mixture": 1
+  },
+  "feature_sets": {
+    "B1": [
+      "baseline_model/B1"
+    ],
+    "B2": [
+      "baseline_model/B2",
+      "calibrated_bands/calibrated_B2",
+      "calibrated_bands/raw_B2",
+      "calibrated_bands/calibrated_gbm_quantile",
+      "calibrated_bands/raw_gbm_quantile",
+      "gbm_quantile/gbm_quantile",
+      "quantile_lasso/quantile_lasso",
+      "regime_mixture/regime_mixture"
+    ],
+    "B2_DA": [
+      "gbm_day_ahead/gbm_day_ahead"
+    ],
+    "B3": [
+      "quantile_lasso/quantile_lasso_d2"
+    ]
+  },
+  "data": {
+    "processed": {
+      "directory": "data/processed",
+      "pattern": "*.parquet",
+      "n_files": 5,
+      "sha256": "07cf1658ca8fc8883885a3c9b732592d30fed3d3775d92217e279d859c2d63cf"
+    },
+    "prices": {
+      "directory": "data/ausgleichpreis",
+      "pattern": "*.xml",
+      "n_files": 46,
+      "sha256": "aafe217739af6f5f82125fbc75b270a3ce8c8088942551d0e8d301dd12f3294e"
+    },
+    "weather": {
+      "directory": "data/weather/ecmwf_ifs",
+      "pattern": "run_*.json",
+      "n_files": 304,
+      "sha256": "c6d35628898f678bc0707930c91f594d09f8a1445ed970ee80a1173a098f3353"
+    },
+    "control_area_balance": {
+      "directory": "data/control_area_balance/snapshots",
+      "pattern": "control-area-balance-*.csv",
+      "n_files": 3,
+      "sha256": "fd5f661f2838eb5d66f420e3526e35a42a1a2494970aa2fab1a244fd1dcc8b54"
+    },
+    "entsoe": {
+      "directory": "data/entsoe",
+      "pattern": "*Z.*",
+      "n_files": 130,
+      "sha256": "fc2c53081088a42482be22f72af882c69bf2cd36db4c57f93ab1b6b0364a4766"
+    }
+  },
+  "requirements_lock_sha256": "b25f958f2e3068828f0b9cae2508471c18479f1ba1f9eedd4c7fea473f211181"
+}

@@ -44,7 +44,10 @@ ENTSOE_DATA  := $(OUT_DIR)/entsoe.parquet
 # Python version the lock file was created with, read from its first line "# python X.Y".
 LOCK_PY   := $(shell sed -n '1s/^\# python //p' $(LOCK) 2>/dev/null)
 
-.PHONY: help venv check-venv lock data fetch fetch-cab fetch-weather fetch-reservoirs fetch-energy-charts fetch-energy-charts-history fetch-entsoe-api fetch-entsoe-api-history entsoe-availability sites holidays figures figures-reservoirs profile notebook test test-all tracking-check select compare final-test bandit-exploration clean-data FORCE
+
+.PHONY: help venv check-venv lock data fetch fetch-cab fetch-weather fetch-reservoirs fetch-energy-charts fetch-energy-charts-history fetch-entsoe-api fetch-entsoe-api-history entsoe-availability sites holidays figures figures-reservoirs profile notebook test test-all tracking-check select compare final-test-preflight final-test explain bandit-exploration clean-data FORCE
+
+
 
 help: ## Show available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -216,8 +219,15 @@ select: data ## Every GRID setting x window of MODEL on all validation days (Apr
 compare: data ## CHOSEN of every model, reference and B2 on the same validation days, reports/compare/
 	$(PY) -m energy_price.evaluation.experiment compare --jobs $(JOBS) $(if $(TRACK),--track)
 
+final-test-preflight: data ## Every check of final-test (data, CHOSEN, clean tree), writes no protocol and scores nothing (#53)
+	$(PY) -m energy_price.evaluation.experiment final-test --preflight
+
 final-test: data ## The one run on the locked test period (Sep, Oct) after the freeze; needs UNLOCK_TEST=1 (issue #53)
 	$(PY) -m energy_price.evaluation.experiment final-test --jobs $(JOBS) $(if $(TRACK),--track) $(if $(UNLOCK_TEST),--unlock-test)
+
+# EXPLAIN=<model folder>:<CHOSEN variant> overrides the final model (default in evaluation/explain.py).
+explain: data ## Importance per quantile and radiation PDP of the final model on the validation days (#65), reports/explain/
+	$(PY) -m energy_price.evaluation.explain --jobs $(JOBS) $(if $(EXPLAIN),--model $(EXPLAIN))
 
 # The bandit check (#21, tested and rejected) splits the validation period itself: fit-spans on April
 # and May, evaluate-spans on June to August. It never uses test days.
