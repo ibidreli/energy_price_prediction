@@ -4,17 +4,19 @@ Jedes Modell liegt in `src/energy_price/models/<name>/model.py`, mit den geteste
 
 ## Übersicht
 
-| Modell | Code | Idee | Entscheid |
-|---|---|---|---|
-| Referenz | `shared/reference.py` | Preise derselben Viertelstunde der letzten 56 Tage, ohne Modell | Massstab |
-| [Baseline](#baseline) | `baseline_model` | lineare Quantilregression mit Kalender und Sonne | zweiter Massstab |
-| [Gradient Boosting](#gradient-boosting) | `gbm_quantile` | findet Wechselwirkungen von Sonne, Uhrzeit und Saison selbst | Hauptmodell |
-| [Kalibrierte Bänder](#kalibrierte-bänder) | `calibrated_bands` | korrigiert zu schmale Bänder aus vergangenen Fehlern | übernommen, bestes Modell |
-| [Regime-Modell short/long](#regime-modell-shortlong) | `regime_mixture` | schätzt zuerst die Richtung der Regelzone, dann den Preis | verworfen |
-| [Quantil-LASSO](#quantil-lasso) | `quantile_lasso` | prüft, ob Daten der Vortage helfen | verworfen |
-| [Gradient Boosting mit Day-Ahead-Preisen](#gradient-boosting-mit-day-ahead-preisen) | `gbm_day_ahead` | prüft, ob die Day-Ahead-Preise von D−1 helfen | verworfen |
-| [Bandit über die Modelle](#bandit-über-die-modelle) | `exploration/bandit` | wählt laufend das beste Modell | verworfen |
-| [Modellwahl pro Tageszeit](#modellwahl-pro-tageszeit) | `time_router` | ordnet jeder Tageszeit ein Modell zu | verworfen |
+| Ansatz | Art | Code | Idee | Entscheid |
+|---|---|---|---|---|
+| Referenz | Referenz | `shared/reference.py` | Preise derselben Viertelstunde der letzten 56 Tage, ohne Modell | Massstab |
+| [Baseline](#baseline) | Modell | `baseline_model` | lineare Quantilregression mit Kalender und Sonne | zweiter Massstab |
+| [Gradient Boosting](#gradient-boosting) | Modell | `gbm_quantile` | findet Wechselwirkungen von Sonne, Uhrzeit und Saison selbst | Hauptmodell |
+| [Kalibrierte Bänder](#kalibrierte-bänder) | Zusatz | `calibrated_bands` | passt P10 und P90 eines bestehenden Modells an, damit das Band 80 % erreicht | übernommen, mit Gradient Boosting das beste Ergebnis |
+| [Regime-Modell short/long](#regime-modell-shortlong) | Modell | `regime_mixture` | schätzt zuerst die Richtung der Regelzone, dann den Preis | verworfen |
+| [Quantil-LASSO](#quantil-lasso) | Modell | `quantile_lasso` | prüft, ob Daten der Vortage helfen | verworfen |
+| [Gradient Boosting mit Day-Ahead-Preisen](#gradient-boosting-mit-day-ahead-preisen) | Modell | `gbm_day_ahead` | prüft, ob die Day-Ahead-Preise von D−1 helfen | verworfen |
+| [Bandit über die Modelle](#bandit-über-die-modelle) | Architektur | `exploration/bandit` | wählt laufend eines der bestehenden Modelle | verworfen |
+| [Modellwahl pro Tageszeit](#modellwahl-pro-tageszeit) | Architektur | `time_router` | ordnet jeder Tageszeit eines der bestehenden Modelle zu | verworfen |
+
+Ein Zusatz verändert die Prognose eines bestehenden Modells, eine Architektur wählt zwischen bestehenden Modellen. Beides ist kein eigenes Modell.
 
 ## Ergebnisse im Vergleich
 
@@ -33,7 +35,7 @@ Validierung April bis August 2026, 152 Tage, alle Modelle auf denselben Viertels
 | Quantil-LASSO mit Daten der Vortage | 3.264 | 9.879 | 78.2 % | besser, nicht gesichert |
 | Gradient Boosting mit Day-Ahead-Preisen | 3.237 | 9.934 | 75.4 % | besser, nicht gesichert |
 
-- „Gesichert“ heisst, dass der Vorsprung über die einzelnen Tage hinweg verlässlich ist und kein Zufall sein dürfte
+- „Gesichert“ heisst, dass das 95-%-Intervall des mittleren Unterschieds pro Tag gegenüber der Referenz ganz unter 0 liegt (Block-Bootstrap mit Blöcken von 7 Tagen). Ein Zufall ist damit unwahrscheinlich, aber nicht ausgeschlossen
 - Die Zahlen sind leicht optimistisch, weil jede Einstellung auf denselben Tagen gewählt wurde. Der einmalige Test auf September und Oktober steht noch aus (#53)
 - Die Zeile zum Gradient Boosting mit Day-Ahead-Preisen stammt aus dem Auswahllauf dieses Modells auf denselben Tagen. Der Vergleich aller Modelle wurde dafür nicht neu gerechnet
 
@@ -65,6 +67,7 @@ Validierung April bis August 2026, 152 Tage, alle Modelle auf denselben Viertels
 
 **Entscheid:** Das Gradient Boosting wird kalibriert verwendet.
 
+- **Art:** kein eigenes Modell, sondern ein Zusatz zu einem bestehenden Modell
 - **Idee:** Die Bänder aller Modelle waren zu schmal. Eine Bilanzgruppe schätzt mit dem Band ihr Preisrisiko ab und muss sich darauf verlassen können
 - **Vorgehen:** Die Kalibrierung misst, wie weit die Preise der letzten 56 Tage unter P10 und über P90 lagen, und verschiebt beide Grenzen getrennt um diesen Betrag. P50 bleibt unverändert
 - **Angewendet auf:** Baseline B2 und Gradient Boosting
@@ -105,7 +108,7 @@ Validierung April bis August 2026, 152 Tage, alle Modelle auf denselben Viertels
 - **Modell:** dasselbe Gradient Boosting mit denselben Einstellungen wie das Hauptmodell. Der Vergleich zeigt damit nur die Wirkung der neuen Daten
 - **Merkmale:** `B2_DA`, also B2 plus der Schweizer Day-Ahead-Preis von D−1 zur gleichen Uhrzeit, sein Tagesmittel und dessen Abstand zu den Nachbarländern
 - **Ergebnis:** nicht besser als das Gradient Boosting ohne diese Daten (Pinball-Loss 3.237 gegenüber 3.202). Der Unterschied ist nicht gesichert, der Rückstand entsteht im Mai und im Juli
-- **Zusätzliche Prüfung:** Auch mit Last-, Solar- und Windprognose (`B2_ENTSOE`) wird das Modell nicht besser (3.232). Ob diese Prognosen um 11:00 bekannt sind, ist nicht belegt. Der Lauf ist deshalb nur eine Obergrenze und kein Modell
+- **Zusätzliche Prüfung:** Auch mit Last-, Solar- und Windprognose (`B2_ENTSOE`) wird das Modell nicht besser (3.232). Diese Prognosen erscheinen erst um Mitternacht des Liefertags und sind um 11:00 noch nicht bekannt ([Regel gegen Data Leakage](02_data_and_eda.md#2-regel-gegen-data-leakage)). Der Lauf ist deshalb nur eine Obergrenze und kein Modell
 
 ![Pinball-Loss pro Stunde](figures/gbm_day_ahead/select_pinball_by_hour.png)
 
@@ -113,14 +116,17 @@ Validierung April bis August 2026, 152 Tage, alle Modelle auf denselben Viertels
 
 **Entscheid:** Nicht weiterverfolgt.
 
+- **Art:** kein eigenes Modell, sondern eine Architektur, die zwischen den bestehenden Modellen wählt
 - **Idee:** pro Viertelstunde laufend das Modell wählen, das zuletzt am besten war
 - **Ergebnis:** kein Vorteil gegenüber dem Gradient Boosting allein. Die Modelle unterscheiden sich zu wenig
+- **Grenze:** Ein Bandit lernt am besten mit sofortiger Rückmeldung. Bei uns ist der Preis eines Liefertags erst zwei Tage nach der Prognose bekannt und fliesst frühestens in die Prognose für D+2 ein
 - **Hinweis:** geprüft mit der alten Pipeline, siehe [`notebooks/02_bandit_architektur.ipynb`](../notebooks/02_bandit_architektur.ipynb) und [Archiv](archive/models_old_pipeline.md)
 
 ## Modellwahl pro Tageszeit
 
 **Entscheid:** Nicht übernommen.
 
+- **Art:** kein eigenes Modell, sondern eine Architektur, die zwischen den bestehenden Modellen wählt
 - **Idee:** jeder Tageszeit fest das Modell zuordnen, das dort am besten ist
 - **Ergebnis:** Welches Modell wann besser ist, blieb nicht stabil
 - **Hinweis:** geprüft mit der alten Pipeline, der Code liegt nur auf dem Branch `exp/25-hourly-model-selection`

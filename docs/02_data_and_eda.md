@@ -12,7 +12,7 @@ Dieses Dokument führt von den Rohdaten bis zu den Merkmalen der Modelle. Kapite
 | D4 | Feiertage und PV-Leistung je Kanton | Kantone, BFE | an arbeitsfreien Tagen ist der Verbrauch tiefer | ja |
 | D5 | Stauseen, Füllstand pro Woche | BFE | Hinweis auf die verfügbare Speicherenergie | Zeitpunkt der Publikation nicht belegt |
 | D6 | Day-Ahead-Preise der Schweiz und der Nachbarländer | Energy-Charts (anstelle von ENTSO-E) | Preisniveau am Strommarkt | Preise von D−1 ja |
-| D7 | Last- und Erzeugungsprognosen | Energy-Charts (anstelle von ENTSO-E) | erwarteter Verbrauch, Solar und Wind | nicht belegt |
+| D7 | Last- und Erzeugungsprognosen | Energy-Charts (anstelle von ENTSO-E) | erwarteter Verbrauch, Solar und Wind | nein, erst ab Mitternacht des Liefertags |
 
 Verwendet werden nur Daten ab 01.01.2026, weil seit 2026 das Einpreissystem gilt. D1 war vom Modul vorgegeben, D2 bis D7 haben wir selbst gesucht.
 
@@ -52,6 +52,7 @@ Die Grenze für Swissgrid-Daten ist ein fester Zeitpunkt (Ende D−2) und kein f
 
 - Ein fester Abstand wäre falsch. „35 Stunden zurück“ ergibt für D 23:45 den Wert von D−1 12:45, also einen Wert nach der Prognose
 - Beim Wetter zählt nur der Prognoselauf von D−2 18 UTC, kein gemessenes Wetter
+- Für D6 und D7 protokolliert ein geplanter Abruf, wann die Werte vorliegen (`make entsoe-availability`). An allen geprüften Liefertagen (13. bis 16.12.2026) waren die Preise von D−1 vor 11:00 vollständig, die Last-, Solar- und Windprognosen für D erschienen erst um Mitternacht des Liefertags
 - Die Auswahl übernimmt `known_at_issue()` in `src/energy_price/availability.py`, geprüft in `tests/test_availability.py`
 - Bekannte Einschränkung: Wir rechnen mit den finalen Preisen. Am Vortag waren die jüngsten Preise erst provisorisch, der Rückblick ist deshalb leicht zu optimistisch
 
@@ -188,7 +189,7 @@ B1 bis B6 bauen aufeinander auf, `B2_DA` und `B2_ENTSOE` setzen direkt auf B2 au
 | B5 | B4 plus Day-Ahead-Preise von D−1 | D1 bis D4, D6 | jüngste bekannte Information zum Preisniveau am Markt |
 | B6 | B5 plus Lastprognose | D1 bis D4, D6, D7 | Anteil des Verbrauchs am Muster in der Stunde (5.3) |
 | B2_DA | B2 plus Day-Ahead-Preise von D−1 | D3, D4, D6 | Prüfung, ob das Preisniveau am Markt allein hilft, ohne die Daten bis D−2 |
-| B2_ENTSOE | B2 plus Day-Ahead-Preise, Last, Solar und Wind | D3, D4, D6, D7 | Obergrenze für den Fall, dass alle Prognosen um 11:00 bekannt wären |
+| B2_ENTSOE | B2 plus Day-Ahead-Preise, Last, Solar und Wind | D3, D4, D6, D7 | Obergrenze, weil Last, Solar und Wind um 11:00 noch nicht bekannt sind |
 
 - B2 ist das Standard-Set der Modelle, siehe [`05_decision_log.md`](05_decision_log.md)
 - B3 und B4 wurden im Quantil-LASSO geprüft und brachten keinen Mehrwert. Das passt zur Analyse, nach der die Vortage wenig über den Liefertag sagen
