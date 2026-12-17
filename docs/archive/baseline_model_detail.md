@@ -181,7 +181,7 @@ Validierung 01.04. bis 31.08.2026, 152 Tage (der 24.06. fehlt für alle, weil di
 - **Die Sonne hilft:** B1 ist um 0.061 schlechter als B2 (Intervall +0.012 bis +0.112, ganz über 0).
 - **Die Bänder sind weiter zu schmal:** Coverage 76.9 % statt 80 %, im August 74.0 %.
 
-Werte je Monat und die Grafiken stehen im [Steckbrief](../04_models.md#ergebnisse-im-vergleich), der Vergleich aller Modelle in der [Trainingspipeline](evaluation_pipeline_detail.md#7-ergebnisse-auf-den-validierungsblöcken). Die Validierungszahlen sind optimistisch, eine unverzerrte Zahl liefert erst der Test (#53).
+Werte je Monat und die Grafiken stehen im [Abschnitt in `04_models.md`](../04_models.md#ergebnisse-im-vergleich), der Vergleich aller Modelle in der [Trainingspipeline](evaluation_pipeline_detail.md#7-ergebnisse-auf-den-validierungsblöcken). Die Validierungszahlen sind optimistisch, eine unverzerrte Zahl liefert erst der Test (#53).
 
 ## Historie (alte Pipeline)
 

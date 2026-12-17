@@ -1,6 +1,6 @@
 # Experiment Tracking with Weights & Biases
 
-> Archiviert. Das Experiment-Tracking mit W&B wurde nicht weiterverfolgt, siehe [Decision Log](../05_decision_log.md), ID 14.
+> Archiviert. Das Experiment-Tracking mit W&B wurde nicht weiterverfolgt, siehe [Decision Log](../06_decision_log.md), ID 14.
 
 All model experiments are logged to one shared W&B project (`energy-price-prediction`) in the team's entity. W&B now runs under the CoreWeave "Forge" brand; the `wandb` SDK and CLI are unchanged.
 

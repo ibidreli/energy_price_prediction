@@ -1,6 +1,6 @@
 # Modelle
 
-Jedes Modell liegt in `src/energy_price/models/<name>/model.py`, mit den getesteten Einstellungen in `GRID` und den gewählten in `CHOSEN`. Wie ausgewählt und verglichen wird, steht in [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md). Die Begründung der Entscheide steht im [Decision Log](05_decision_log.md#5-modelle).
+Jedes Modell liegt in `src/energy_price/models/<name>/model.py`, mit den getesteten Einstellungen in `GRID` und den gewählten in `CHOSEN`. Wie ausgewählt und verglichen wird, steht in [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md). Die Begründung der Entscheide steht im [Decision Log](06_decision_log.md#5-modelle).
 
 ## Übersicht
 
@@ -44,45 +44,63 @@ Validierung April bis August 2026, 152 Tage, alle Modelle auf denselben Viertels
 
 **Entscheid:** Das finale Modell bleibt das kalibrierte Gradient Boosting.
 
-Das finale Modell war vor dem Test festgelegt. Der Test lief einmal am 13.12.2026 auf 61 Tagen, alle zwölf Prognosen auf denselben Viertelstunden. Die ausführliche Auswertung steht in der [Testevaluierung](test_evaluation.md).
-
-| Periode | Pinball-Loss | MAE von P50 | Abdeckung | Gegenüber der Referenz | Gegenüber B2 |
-|---|---|---|---|---|---|
-| September und Oktober | 2.913 | 9.769 | 77.6 % | 4.1 % besser, gesichert | gleich gut, nicht gesichert |
-| September | 2.654 | 8.996 | 84.0 % | besser, gesichert | gleich gut |
-| Oktober | 3.163 | 10.515 | 71.4 % | besser, gesichert | gleich gut |
-
-- **Gegenüber der Referenz hat das Modell gehalten:** 3.4 % besser auf der Validierung, 4.1 % im Test
-- **Gegenüber B2 nicht:** Der gesicherte Vorsprung aus der Validierung hat sich nicht bestätigt (−0.010, 95 %: −0.024 bis +0.031). Das passt dazu, dass die Validierungszahlen leicht optimistisch sind
-- **Der Gewinn liegt im Band:** Bei P10 und P90 hat das Modell den kleinsten Pinball-Loss aller Prognosen, beim Median ist es schlechter als B2 (MAE 9.77 gegenüber 9.41)
-- **Im Oktober ist das Band zu tief:** Das Preisniveau stieg, 21 % der Preise lagen über P90 statt 10 %. Eine Bilanzgruppe, die short ist, hätte das Risiko hoher Preise unterschätzt
-- **Zwei andere Ansätze waren besser:** das Quantil-LASSO mit Daten der Vortage (2.814, gesichert) und das verworfene Gradient Boosting mit Day-Ahead-Preisen (2.842). Beide kennen das aktuelle Preisniveau. Gewechselt wird trotzdem nicht, weil ein Wechsel nach dem Test den Test wieder zur Auswahl macht ([Decision Log](05_decision_log.md#5-modelle), Entscheid 25)
-- **Die Rangfolge der Validierung hat nicht gehalten:** Dort lagen die Modelle so nahe beieinander, dass die Auswahl fast Zufall war
-
-![Abdeckung je Monat im Test](figures/test/test_coverage_by_month.png)
+Im einmaligen Test auf September und Oktober 2026 ist es 4.1 % besser als die Referenz (gesichert) und gleich gut wie B2. Die vollständige Auswertung steht in [`05_test_evaluation.md`](05_test_evaluation.md).
 
 ## Explainability des finalen Modells
 
-Gemessen wurde, worauf sich das kalibrierte Gradient Boosting auf den 152 Validierungstagen stützt. Die ausführliche Fassung steht in [`explainability.md`](explainability.md).
+Worauf sich das gelieferte Modell [`calibrated_gbm_quantile`](#kalibrierte-bänder) stützt und ob das zur EDA passt (#65). `make explain` vom 13.12.2026 auf Commit `9142706` (sauberer Stand, Daten `d4727f315c1d`), 22 Minuten mit 12 Kernen. Ergebnisse in `reports/explain/` (nicht versioniert), `explain_run_info.json` mit Commit und Daten. Das finale Modell bleibt nach #64 unverändert, die Day-Ahead-Preise aus #37 brachten keinen Gewinn.
 
-- **Vorgehen:** Permutation Importance je Quantil. Die Spalten einer Merkmalsgruppe werden gemeinsam gemischt, und gemessen wird, wie stark der Pinball-Loss steigt. Gemischt wird über alle Validierungstage, weil Wochenende und Feiertage innerhalb eines Tages konstant sind (Entscheid 26). Dazu kommt die Partial Dependence der Strahlung
+### Was erklärt wird
 
-| Merkmalsgruppe | P10 | P50 | P90 | Mittel |
-|---|---|---|---|---|
-| Strahlung | +0.768 | +0.358 | +0.166 | +0.431 |
-| Position in der Stunde | +0.117 | +0.336 | +0.030 | +0.161 |
-| Tagtyp (Wochenende, Feiertage) | +0.228 | +0.035 | +0.044 | +0.102 |
-| Uhrzeit | +0.036 | +0.142 | +0.041 | +0.073 |
+- **Modell:** `calibrated_gbm_quantile`. Je Validierungstag das `window_mean` der Basis [`gbm_quantile`](#gradient-boosting) (Mittel aus `expanding`, `rolling_56d` und `rolling_90d`) plus die Korrektur von P10 und P90 dieses Tages. Identisch mit `CalibratedQuantileModel.predict`, Pinball ohne Mischen 3.190 wie in `compare`
+- **Daten:** nur Validierungstage 01.04. bis 31.08.2026, 152 Tage, 14'592 Viertelstunden. Keine Zeile ab 01.09. wird gelesen, die Testperiode folgt erst mit #53
+- **Nicht Teil:** SHAP, Testperiode, Änderungen am Modell
 
-Anstieg des Pinball-Loss in ct/kWh, wenn die Gruppe gemischt wird. Ohne Mischen liegt er bei 3.190.
+### Vorgehen
 
-- **Die Strahlung trägt am meisten, vor allem bei P10:** Bei viel Sonne sinkt das untere Band bis in negative Preise. Das passt zur Analyse in [5.4](02_data_and_eda.md#54-sonne-und-preis)
-- **Die Position in der Stunde ist für P50 fast so wichtig wie die Strahlung.** Das passt zum Muster innerhalb der Stunde in [5.3](02_data_and_eda.md#53-muster-innerhalb-der-stunde)
-- **Der Tagtyp wirkt fast nur auf P10:** An Wochenenden und Feiertagen ist der Verbrauch tiefer, negative Preise bei Sonne werden wahrscheinlicher
-- **Die Uhrzeit allein trägt wenig,** weil das Tagesprofil schon in Strahlung und Position steckt
-- **Grenze:** Gemessen wird, worauf sich das Modell stützt, nicht was den Preis verursacht. Korrelierte Gruppen teilen sich die Wirkung
+- **Permutation Importance je Quantil:** Die Rohspalten einer Gruppe werden gemeinsam gemischt, 5 Wiederholungen. Gemessen wird der Anstieg des Pinball-Loss von P10, P50 und P90 sowie ihres Mittels
+- **Gemischt über alle Validierungstage:** Jede Zeile bleibt bei ihrem Tagesmodell, die gemischten Werte stammen aber aus allen 152 Tagen. Innerhalb eines Tages wären Wochenende und Feiertage konstant und hätten nie eine Wirkung (Entscheid Luca, 13.12.2026)
+- **Gruppen nach den Merkmalsblöcken von B2:** Die Position in der Stunde ist von der Uhrzeit getrennt, damit H8 prüfbar ist
+- **Partial Dependence der Strahlung:** nur Tagesviertelstunden (`radiation > 0`), Raster vom 5. bis 95. Perzentil, `radiation_change` bleibt unverändert, gemittelt über alle Tagesmodelle
+
+### Ergebnisse
+
+| Gruppe | Spalten | P10 | P50 | P90 | Mittel |
+|---|---|---|---|---|---|
+| Strahlung (ECMWF) | `radiation`, `radiation_change` | **+0.768** (+28.7 %) | **+0.358** (+7.3 %) | **+0.166** (+8.3 %) | **+0.431** (+13.5 %) |
+| Position in der Stunde | `position` | +0.117 (+4.4 %) | +0.336 (+6.9 %) | +0.030 (+1.5 %) | +0.161 (+5.0 %) |
+| Tagtyp | `weekend`, `holiday_pv_share` | +0.228 (+8.5 %) | +0.035 (+0.7 %) | +0.044 (+2.2 %) | +0.102 (+3.2 %) |
+| Uhrzeit | `hour` | +0.036 (+1.4 %) | +0.142 (+2.9 %) | +0.041 (+2.0 %) | +0.073 (+2.3 %) |
+
+Werte in ct/kWh, in Klammern relativ zum Pinball ohne Mischen (P10 2.680, P50 4.887, P90 2.004, Mittel 3.190). Streuung über die Wiederholungen höchstens 0.018, die Reihenfolge ist stabil.
 
 ![Permutation Importance je Quantil](figures/calibrated_bands/explain_importance.png)
+
+![Partial Dependence der Strahlung](figures/calibrated_bands/explain_radiation_pdp.png)
+
+- **Strahlung trägt am meisten, vor allem das untere Band.** In der Partial Dependence fällt P10 von +2 ct/kWh bei wenig Sonne auf rund −17 ct/kWh ab etwa 550 W/m². P50 bleibt bis etwa 500 W/m² bei 13 ct/kWh und sinkt dann auf 7, P90 sinkt ab etwa 600 W/m² von 25 auf 17. **Passt zu H3** ([`02_data_and_eda.md`](02_data_and_eda.md#54-sonne-und-preis)): Die Strahlung hängt deutlich mit dem Preis zusammen (Mittagsloch, negative Preise bei viel Sonne)
+- **Position in der Stunde ist für P50 fast so wichtig wie die Strahlung** (+6.9 % gegen +7.3 %), für die Bänder kaum. **Passt zu H8:** Das Kippen der Bilanz innerhalb der Stunde verschiebt den mittleren Preis
+- **Tagtyp wirkt fast nur auf P10** (+8.5 %). Vermutung: Am Wochenende und an Feiertagen ist die Last tiefer, negative Preise bei Sonne werden wahrscheinlicher
+- **Uhrzeit allein trägt wenig.** Vermutung: Das Tagesprofil steckt zum grossen Teil schon in der Strahlung und in der Position
+- **Day-Ahead-Preise sind nicht im Modell.** Ihren Beitrag zeigt der Vergleich in [`gbm_day_ahead`](#gradient-boosting-mit-day-ahead-preisen) (#64): gleiche Hyperparameter und Tage, B2 plus Preise von D−1 ergibt +0.035 Pinball (95 %: −0.029 bis +0.101), also keinen Gewinn. Das Weglassen eines ganzen Blocks misst das direkter als das Mischen
+
+### Vorbehalte
+
+- Gemessen wird, worauf sich das Modell stützt, nicht was den Preis verursacht
+- Korrelierte Gruppen teilen sich die Wirkung, die Werte addieren sich nicht
+- `hour` und `position` stecken auch in `trend_*` und in `radiation_change × position`, ihre Gruppen enthalten diese Wechselwirkungen
+- Beim Mischen der Strahlung bekommen auch Nachtviertelstunden Sonnenwerte, der Anstieg enthält also auch Zeilen ausserhalb der Daten
+
+### Belege
+
+- **Code:** `src/energy_price/evaluation/explain.py`, `src/energy_price/models/shared/window_mean.py`, `src/energy_price/models/shared/importance.py`
+- **Tests:** `tests/test_explain.py` (keine Zeile ab 01.09., Tagesmodell gleich `CalibratedQuantileModel.predict`), `tests/test_window_mean_model.py` (Prognose exakt das Mittel der Fenstermodelle)
+- **Ergebnisse:** `reports/explain/` (nicht versioniert): `explain_importance.csv`, `explain_importance_repeats.csv`, `explain_radiation_pdp.csv`, `explain_run_info.json`. Grafiken in `docs/figures/calibrated_bands/explain_*.png`
+
+```bash
+python -m energy_price.evaluation.explain --days 2026-04-01 2026-04-07 --out reports/explain_smoke   # Probelauf, überschreibt den finalen Lauf nicht
+make explain JOBS=4   # alle Validierungstage, anderes Modell mit EXPLAIN=<Ordner>:<Variante>
+```
 
 ## Baseline
 

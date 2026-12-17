@@ -11,7 +11,7 @@
 | Begleitmetriken | MAE von P50, Abdeckung des Bands (Ziel 80 %), Breite des Bands |
 | Referenz | Quantile derselben Viertelstunde aus den letzten 56 Tagen bis D−2 |
 
-Die Modelle werden nur nach der Hauptmetrik gewählt. Die Begleitmetriken helfen, das Ergebnis einzuordnen. Die Begründung für Quantile, das Band von 80 % und den Pinball-Loss steht im [Decision Log](05_decision_log.md#3-metrik-und-referenz).
+Die Modelle werden nur nach der Hauptmetrik gewählt. Die Begleitmetriken helfen, das Ergebnis einzuordnen. Die Begründung für Quantile, das Band von 80 % und den Pinball-Loss steht im [Decision Log](06_decision_log.md#3-metrik-und-referenz).
 
 ### 1.1 Hauptmetrik Pinball-Loss
 
@@ -144,7 +144,7 @@ Das Vorgehen folgt den Empfehlungen von [Lago et al. (2021)](https://arxiv.org/a
 
 ## 6. Ergebnisse
 
-Die Ergebnisse aller Modelle auf Validierung und Test stehen in [`04_models.md`](04_models.md#ergebnisse-im-vergleich). Die ausführliche Auswertung des Tests steht in der [Testevaluierung](test_evaluation.md).
+Die Ergebnisse aller Modelle auf Validierung und Test stehen in [`04_models.md`](04_models.md#ergebnisse-im-vergleich). Die ausführliche Auswertung des Tests steht in der [Testevaluierung](05_test_evaluation.md).
 
 ## 7. Einschränkungen
 

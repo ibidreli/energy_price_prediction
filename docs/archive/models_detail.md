@@ -2,7 +2,7 @@
 
 Frühere ausführliche Modelldoku mit Herleitung, Auswahl der Einstellungen und Ergebnissen je Monat. Die gültige Kurzfassung steht in [`04_models.md`](../04_models.md).
 
-Jedes Modell liegt in `src/energy_price/models/<name>/model.py`. Ausgewählt und verglichen wird mit `make select MODEL=<name>` und `make compare`, beschrieben in der [Trainingspipeline](evaluation_pipeline_detail.md#trainingspipeline-tägliches-walk-forward). Welche Modelle übernommen wurden, steht im [Decision Log](../05_decision_log.md#5-modelle).
+Jedes Modell liegt in `src/energy_price/models/<name>/model.py`. Ausgewählt und verglichen wird mit `make select MODEL=<name>` und `make compare`, beschrieben in der [Trainingspipeline](evaluation_pipeline_detail.md#trainingspipeline-tägliches-walk-forward). Welche Modelle übernommen wurden, steht im [Decision Log](../06_decision_log.md#5-modelle).
 
 ## Übersicht
 

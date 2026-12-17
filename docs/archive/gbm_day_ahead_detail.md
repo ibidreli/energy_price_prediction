@@ -60,7 +60,7 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 **Vorschlag: nicht übernehmen**, weil `gbm_quantile` mit weniger Daten mindestens gleich gut ist. Den Entscheid trifft das Team in #64. Solange der Ordner besteht, rechnen `make compare` und `make final-test` das Modell mit.
 
-**Test (#53), nur zur Information:** Im einmaligen Testlauf lief das Modell als „verworfen in #64“ mit. Pinball 2.842, Rang 2 von 10 Prognosen, gegenüber der Referenz −0.194 (95 %: −0.363 bis −0.039), gegenüber B2 −0.081 (−0.199 bis +0.030). Im Oktober, als das Preisniveau stark stieg, war es mit 3.006 deutlich besser als `gbm_quantile` (3.391). Das ändert den Entscheid nicht, weil er vor dem Test fiel und eine Auswahl auf dem Test dessen Zahl verzerren würde. Die Vermutung, dass Day-Ahead-Preise bei einem Preistrend helfen, steht in der [Testevaluierung](../test_evaluation.md#73-im-oktober-stieg-das-preisniveau) und braucht neue Daten.
+**Test (#53), nur zur Information:** Im einmaligen Testlauf lief das Modell als „verworfen in #64“ mit. Pinball 2.842, Rang 2 von 10 Prognosen, gegenüber der Referenz −0.194 (95 %: −0.363 bis −0.039), gegenüber B2 −0.081 (−0.199 bis +0.030). Im Oktober, als das Preisniveau stark stieg, war es mit 3.006 deutlich besser als `gbm_quantile` (3.391). Das ändert den Entscheid nicht, weil er vor dem Test fiel und eine Auswahl auf dem Test dessen Zahl verzerren würde. Die Vermutung, dass Day-Ahead-Preise bei einem Preistrend helfen, steht in der [Testevaluierung](../05_test_evaluation.md#73-im-oktober-stieg-das-preisniveau) und braucht neue Daten.
 
 ## 6. Belege
 

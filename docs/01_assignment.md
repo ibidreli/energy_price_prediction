@@ -21,7 +21,7 @@ Das Modul verlangt ein Modell, das den Schweizer Ausgleichsenergiepreis vorhersa
 | Muster, Saisonalität und Anomalien in den Preisen untersuchen | Tagesprofil, Muster innerhalb der Stunde und ein Bruch im Frühling. Extrempreise sind an die Richtung der Regelzone gebunden | [`02_data_and_eda.md`](02_data_and_eda.md#5-explorative-analyse) |
 | Verhalten der Preise an Feiertagen untersuchen | Tiefer und öfter negativ, wie verstärkte Sonntage. Mit fünf Feiertagen nicht gesichert | [`02_data_and_eda.md`](02_data_and_eda.md#55-feiertage) |
 | Zeitreihen finden, die mit den Preisen korreliert sind | Systembilanz stark, Sonnenprognose deutlich, Preise der Vortage schwach | [`02_data_and_eda.md`](02_data_and_eda.md#5-explorative-analyse) |
-| Resultate reflektieren und einordnen, als Markdown oder Notebook | Reflexion des Projekts mit negativen Ergebnissen, Grenzen und dem, was wir anders machen würden. Der Test ist zusätzlich eigens reflektiert | [`06_reflection.md`](06_reflection.md), [`test_evaluation.md`](test_evaluation.md#7-reflexion) |
+| Resultate reflektieren und einordnen, als Markdown oder Notebook | Reflexion des Projekts mit negativen Ergebnissen, Grenzen und dem, was wir anders machen würden. Der Test ist zusätzlich eigens reflektiert | [`07_reflection.md`](07_reflection.md), [`05_test_evaluation.md`](05_test_evaluation.md#7-reflexion) |
 
 ## 2. Lernziele und Methoden (Bewertungsbogen und Porträt)
 
@@ -30,9 +30,9 @@ Das Modul verlangt ein Modell, das den Schweizer Ausgleichsenergiepreis vorhersa
 | Datenquellen nach ihrer Verfügbarkeit im zeitlichen Ablauf der Vorhersage beurteilen | Für jede Quelle ist festgelegt, was am Vortag um 11:00 bekannt ist. Tests verhindern, dass ein Modell spätere Daten sieht | [`02_data_and_eda.md`](02_data_and_eda.md#2-regel-gegen-data-leakage) |
 | Qualität der Daten prüfen | Prüfung auf Lücken, Duplikate, Zeitumstellung und Extremwerte | [`02_data_and_eda.md`](02_data_and_eda.md#3-aufbereitung-und-datenqualität) |
 | Daten geeignet speichern und verarbeiten, Wahl begründen | Rohdaten bleiben unverändert, jeder Abruf wird als Version gespeichert, `make data` baut die Tabellen | [`02_data_and_eda.md`](02_data_and_eda.md#3-aufbereitung-und-datenqualität) |
-| Methode begründet wählen, passend zu Fragestellung und Datenlage | Jeder Entscheid zu Daten, Metrik, Pipeline und Modell steht mit Begründung im Decision Log | [`05_decision_log.md`](05_decision_log.md) |
+| Methode begründet wählen, passend zu Fragestellung und Datenlage | Jeder Entscheid zu Daten, Metrik, Pipeline und Modell steht mit Begründung im Decision Log | [`06_decision_log.md`](06_decision_log.md) |
 | Vergleich und Beurteilung der Modellansätze festhalten | Alle Modelle auf denselben Viertelstunden, mit derselben Metrik und gegen eine Referenz. Der einmalige Test auf September und Oktober ist ausgewertet | [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md#5-regeln-für-einen-fairen-vergleich), [`04_models.md`](04_models.md#test-auf-september-und-oktober) |
-| Negative Ergebnisse dokumentieren, mit Erklärung | Verworfene Ansätze stehen mit Begründung im Decision Log, zum Beispiel Regime-Modell, Quantil-LASSO und Bandit | [`05_decision_log.md`](05_decision_log.md#5-modelle), [`02_data_and_eda.md`](02_data_and_eda.md#56-was-nicht-geholfen-hat) |
+| Negative Ergebnisse dokumentieren, mit Erklärung | Verworfene Ansätze stehen mit Begründung im Decision Log, zum Beispiel Regime-Modell, Quantil-LASSO und Bandit | [`06_decision_log.md`](06_decision_log.md#5-modelle), [`02_data_and_eda.md`](02_data_and_eda.md#56-was-nicht-geholfen-hat) |
 
 Das Porträt schlägt Methoden vor, die Liste ist nicht abschliessend. Die Tabelle zeigt, was wir aus jedem Vorschlag gemacht haben.
 
@@ -41,7 +41,7 @@ Das Porträt schlägt Methoden vor, die Liste ist nicht abschliessend. Die Tabel
 | Gradient Boosted Trees | umgesetzt als `gbm_quantile`, unser Hauptmodell | [`04_models.md`](04_models.md#gradient-boosting) |
 | Zeitreihenmodelle wie Prophet oder SARIMAX | nicht umgesetzt. Tagesprofil und Feiertage sind über die Referenz und die Kalendermerkmale abgebildet | [`04_models.md`](04_models.md#baseline) |
 | Quantile Regression, Bayesian Regression | umgesetzt als lineare Quantilregression (`baseline_model`, `quantile_lasso`) und als Quantil-Loss im Gradient Boosting | [`04_models.md`](04_models.md#quantil-lasso) |
-| Neuronale Netze wie LSTM | nicht umgesetzt. Die Daten reichen erst seit Januar 2026 zurück, und die Daten der Vortage brachten im `quantile_lasso` keinen Mehrwert | [`05_decision_log.md`](05_decision_log.md#5-modelle) |
+| Neuronale Netze wie LSTM | nicht umgesetzt. Die Daten reichen erst seit Januar 2026 zurück, und die Daten der Vortage brachten im `quantile_lasso` keinen Mehrwert | [`06_decision_log.md`](06_decision_log.md#5-modelle) |
 | Ensemble-Ansätze | Mittel über mehrere Trainingsfenster umgesetzt. Bandit und Modellwahl pro Tageszeit geprüft und verworfen | [`04_models.md`](04_models.md#bandit-über-die-modelle) |
 
 ## 3. Abgaben (Porträt)

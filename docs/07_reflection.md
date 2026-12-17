@@ -1,6 +1,6 @@
 # Reflexion
 
-> Stand 16.12.2026, nach dem einmaligen Test (#53). Die Punkte in Abschnitt 2 haben wir gemeinsam im Team besprochen. Alle Zahlen im Detail stehen in der [Testevaluierung](test_evaluation.md).
+> Stand 16.12.2026, nach dem einmaligen Test (#53). Die Punkte in Abschnitt 2 haben wir gemeinsam im Team besprochen. Alle Zahlen im Detail stehen in der [Testevaluierung](05_test_evaluation.md).
 
 ## Kurzfassung
 
@@ -31,7 +31,7 @@ Keiner von uns hatte vorher mit Ausgleichsenergie zu tun. Begriffe wie Regelzone
 
 ### 2.2 Die Struktur mussten wir uns selbst geben
 
-Der Auftrag liess vieles offen: Datenquellen, Merkmale, Methode, Metrik und Validierung waren uns überlassen. Richtlinien gab es wenige, eine Struktur für das Vorgehen mussten wir selbst aufbauen. Das sieht man am Verlauf. Sechs Grundentscheide zu Daten, Metrik und Pipeline haben wir unterwegs angepasst, darunter die Hauptmetrik, die Referenz und die Testperiode ([Decision Log](05_decision_log.md)). Unsere erste Pipeline war zu optimistisch, Mitte November haben wir sie neu gebaut (#36). Für die Zusammenarbeit hatten wir schon früh klare Regeln mit Kanban und einer Definition of Ready und Done, für die Auswertung fehlte so etwas lange.
+Der Auftrag liess vieles offen: Datenquellen, Merkmale, Methode, Metrik und Validierung waren uns überlassen. Richtlinien gab es wenige, eine Struktur für das Vorgehen mussten wir selbst aufbauen. Das sieht man am Verlauf. Sechs Grundentscheide zu Daten, Metrik und Pipeline haben wir unterwegs angepasst, darunter die Hauptmetrik, die Referenz und die Testperiode ([Decision Log](06_decision_log.md)). Unsere erste Pipeline war zu optimistisch, Mitte November haben wir sie neu gebaut (#36). Für die Zusammenarbeit hatten wir schon früh klare Regeln mit Kanban und einer Definition of Ready und Done, für die Auswertung fehlte so etwas lange.
 
 **Beim nächsten Mal** würden wir zuerst festlegen, wie wir bewerten: Perioden, Metrik, Referenz und gesperrte Testperiode. Erst danach käme das erste Modell.
 
@@ -62,7 +62,7 @@ Einige Ansätze haben ihr Ziel verfehlt. Wir halten sie fest, weil sie zeigen, w
 - **Bandit und Modellwahl pro Tageszeit:** Die Modelle unterscheiden sich zu wenig, um laufend oder je Stunde das beste zu wählen.
 - **Preise der Vortage und Day-Ahead-Preise:** Auf der Validierung brachten beide keinen Gewinn, weder im Quantil-LASSO (B3) noch im Gradient Boosting (#64).
 
-Beim letzten Punkt gibt es eine Wendung, die wir noch nicht erklären können. Im Test lagen genau die Modelle mit Preisen der Vortage und mit Day-Ahead-Preisen vorne, vor allem im Oktober, als das Preisniveau stark anstieg. Wir haben trotzdem nicht gewechselt. Das finale Modell war vor dem Test festgelegt, und eine Auswahl nach dem Test hätte die Zahl geschönt. Ob das Preisniveau wirklich hilft, müsste man auf neuen Daten prüfen ([Testevaluierung, Abschnitt 7.4](test_evaluation.md#74-zwei-kontextmodelle-sind-besser-wir-wechseln-trotzdem-nicht)).
+Beim letzten Punkt gibt es eine Wendung, die wir noch nicht erklären können. Im Test lagen genau die Modelle mit Preisen der Vortage und mit Day-Ahead-Preisen vorne, vor allem im Oktober, als das Preisniveau stark anstieg. Wir haben trotzdem nicht gewechselt. Das finale Modell war vor dem Test festgelegt, und eine Auswahl nach dem Test hätte die Zahl geschönt. Ob das Preisniveau wirklich hilft, müsste man auf neuen Daten prüfen ([Testevaluierung, Abschnitt 7.4](05_test_evaluation.md#74-zwei-kontextmodelle-sind-besser-wir-wechseln-trotzdem-nicht)).
 
 ## 4. Grenzen
 
@@ -84,4 +84,4 @@ Beim letzten Punkt gibt es eine Wendung, die wir noch nicht erklären können. I
 - Das Modell im Winter testen und prüfen, ob die Muster nach der Umstellung auf Viertelstunden bestehen bleiben
 - Die Richtung der Regelzone kurz vor der Lieferung mit Intraday-Daten schätzen. Dort sehen wir das grösste Potenzial, allerdings nicht mehr für eine Prognose am Vortag
 
-Details und Zahlen stehen in der [Testevaluierung](test_evaluation.md), in der [Explainability](explainability.md) und im [Decision Log](05_decision_log.md).
+Details und Zahlen stehen in der [Testevaluierung](05_test_evaluation.md), in der [Explainability](04_models.md#explainability-des-finalen-modells) und im [Decision Log](06_decision_log.md).

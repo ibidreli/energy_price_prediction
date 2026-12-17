@@ -1,6 +1,6 @@
 # Testevaluierung September und Oktober 2026
 
-> Stand 14.12.2026 (#53). Ein einziger Lauf `make final-test UNLOCK_TEST=1 TRACK=1` am 13.12.2026 von 23:00 bis 00:17 auf dem Freeze-Commit `90dd77a`. Protokoll: [`test_protocol.json`](test_protocol.json), unveränderte Rohergebnisse: [`results/test_2026-09_10/`](results/test_2026-09_10/README.md). Alle Werte in ct/kWh, tiefer ist besser. Pinball = Mittel der täglichen Pinball-Loss über P10, P50 und P90 ([`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md)). Intervalle: 95 %, Block-Bootstrap über Tage (7-Tage-Blöcke, 5000 Wiederholungen); eine Differenz unter 0 heisst, das Modell ist besser.
+Stand 14.12.2026 (#53). Ein einziger Lauf `make final-test UNLOCK_TEST=1 TRACK=1` am 13.12.2026 von 23:00 bis 00:17 auf dem Freeze-Commit `90dd77a`. Protokoll: [`test_protocol.json`](test_protocol.json), unveränderte Rohergebnisse: [`results/test_2026-09_10/`](results/test_2026-09_10/README.md). Alle Werte in ct/kWh, tiefer ist besser. Pinball = Mittel der täglichen Pinball-Loss über P10, P50 und P90 ([`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md)). Intervalle: 95 %, Block-Bootstrap über Tage (7-Tage-Blöcke, 5000 Wiederholungen); eine Differenz unter 0 heisst, das Modell ist besser.
 
 ## Kurzfassung
 
@@ -52,7 +52,7 @@ flowchart LR
 
 ## 3. Das finale Modell und wie gut es ist
 
-`calibrated_gbm_quantile` ist ein Gradient Boosting mit Quantil-Loss auf Kalender und Sonnenprognose (B2), gemittelt über drei Trainingsfenster (`window_mean`). Darüber liegt eine Kalibrierung: Sie verschiebt P10 und P90 um die Fehler der letzten 56 Tage bis D−2 und lässt P50 unverändert ([Steckbrief](04_models.md#kalibrierte-bänder)).
+`calibrated_gbm_quantile` ist ein Gradient Boosting mit Quantil-Loss auf Kalender und Sonnenprognose (B2), gemittelt über drei Trainingsfenster (`window_mean`). Darüber liegt eine Kalibrierung: Sie verschiebt P10 und P90 um die Fehler der letzten 56 Tage bis D−2 und lässt P50 unverändert ([Abschnitt in `04_models.md`](04_models.md#kalibrierte-bänder)).
 
 **Kennzahlen**
 
@@ -199,7 +199,7 @@ Explorativ nach dem Test, aus `data/processed/balance_prices.parquet`:
 
 - **Seit Juni steigt der mittlere Preis jeden Monat**, im Oktober lag er rund 12 ct/kWh über dem Mittel der Validierung.
 - **Die Bänder lagen deshalb zu tief:** 21 % der Oktoberpreise lagen über P90 (Soll 10 %), nur 7.6 % unter P10. Das Band wurde im Oktober sogar schmaler (24.7 gegenüber 27.2).
-- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau: `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](06_reflection.md#3-was-nicht-funktioniert-hat)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
+- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau: `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](07_reflection.md#3-was-nicht-funktioniert-hat)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
 - **Modelle mit langem Fenster leiden am meisten:** `quantile_lasso` (B2, `expanding`) fällt im Oktober auf 48 % Abdeckung.
 
 ### 7.4 Zwei Kontextmodelle sind besser, wir wechseln trotzdem nicht
