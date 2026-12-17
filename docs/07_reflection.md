@@ -1,6 +1,6 @@
 # Reflexion
 
-> Stand 16.12.2026, nach dem einmaligen Test (#53). Die Punkte in Abschnitt 2 haben wir gemeinsam im Team besprochen. Alle Zahlen im Detail stehen in der [Testevaluierung](05_test_evaluation.md).
+Die Punkte in Abschnitt 2 haben wir gemeinsam im Team besprochen. Alle Zahlen im Detail stehen in der [Testevaluierung](05_test_evaluation.md).
 
 ## Kurzfassung
 
@@ -12,7 +12,7 @@
 
 Am ersten Projekttag haben wir festgehalten, woran wir ein gutes Ergebnis erkennen. Gemessen daran haben wir unser Ziel zum Teil erreicht:
 
-| Unser Kriterium vom 01.10.2026 | Was wir erreicht haben | |
+| Unser Kriterium vom 01.10.2026 | Was wir erreicht haben | Stand |
 |---|---|---|
 | Reproduzierbare Prognosen | Jeder Schritt läuft mit einem Befehl, der Test ist mit einem Protokoll belegt | erreicht |
 | Im Test sinnvolle Baselines schlagen | Referenz gesichert geschlagen (−0.123 ct/kWh, 95 %: −0.178 bis −0.045), B2 nicht | teilweise |

@@ -78,11 +78,11 @@ Werte in ct/kWh, in Klammern relativ zum Pinball ohne Mischen (P10 2.680, P50 4.
 
 ![Partial Dependence der Strahlung](figures/calibrated_bands/explain_radiation_pdp.png)
 
-- **Strahlung trägt am meisten, vor allem das untere Band.** In der Partial Dependence fällt P10 von +2 ct/kWh bei wenig Sonne auf rund −17 ct/kWh ab etwa 550 W/m². P50 bleibt bis etwa 500 W/m² bei 13 ct/kWh und sinkt dann auf 7, P90 sinkt ab etwa 600 W/m² von 25 auf 17. **Passt zu H3** ([`02_data_and_eda.md`](02_data_and_eda.md#54-sonne-und-preis)): Die Strahlung hängt deutlich mit dem Preis zusammen (Mittagsloch, negative Preise bei viel Sonne)
-- **Position in der Stunde ist für P50 fast so wichtig wie die Strahlung** (+6.9 % gegen +7.3 %), für die Bänder kaum. **Passt zu H8:** Das Kippen der Bilanz innerhalb der Stunde verschiebt den mittleren Preis
-- **Tagtyp wirkt fast nur auf P10** (+8.5 %). Vermutung: Am Wochenende und an Feiertagen ist die Last tiefer, negative Preise bei Sonne werden wahrscheinlicher
-- **Uhrzeit allein trägt wenig.** Vermutung: Das Tagesprofil steckt zum grossen Teil schon in der Strahlung und in der Position
-- **Day-Ahead-Preise sind nicht im Modell.** Ihren Beitrag zeigt der Vergleich in [`gbm_day_ahead`](#gradient-boosting-mit-day-ahead-preisen) (#64): gleiche Hyperparameter und Tage, B2 plus Preise von D−1 ergibt +0.035 Pinball (95 %: −0.029 bis +0.101), also keinen Gewinn. Das Weglassen eines ganzen Blocks misst das direkter als das Mischen
+- **Strahlung trägt am meisten, vor allem das untere Band.** In der Partial Dependence fällt P10 von +2 ct/kWh bei wenig Sonne auf rund −17 ct/kWh ab etwa 550 W/m². P50 bleibt bis etwa 500 W/m² bei 13 ct/kWh und sinkt dann auf 7, P90 sinkt ab etwa 600 W/m² von 25 auf 17. **Passt zu H3** ([`02_data_and_eda.md`](02_data_and_eda.md#54-sonne-und-preis)). Die Strahlung hängt deutlich mit dem Preis zusammen (Mittagsloch, negative Preise bei viel Sonne)
+- **Position in der Stunde ist für P50 fast so wichtig wie die Strahlung** (+6.9 % gegen +7.3 %), für die Bänder kaum. **Passt zu H8.** Das Kippen der Bilanz innerhalb der Stunde verschiebt den mittleren Preis
+- **Tagtyp wirkt fast nur auf P10** (+8.5 %). Vermutlich ist am Wochenende und an Feiertagen die Last tiefer, und negative Preise bei Sonne werden wahrscheinlicher
+- **Uhrzeit allein trägt wenig.** Vermutlich steckt das Tagesprofil zum grossen Teil schon in der Strahlung und in der Position
+- **Day-Ahead-Preise sind nicht im Modell.** Ihren Beitrag zeigt der Vergleich in [`gbm_day_ahead`](#gradient-boosting-mit-day-ahead-preisen) (#64). Mit gleichen Hyperparametern und Tagen ergibt B2 plus Preise von D−1 +0.035 Pinball (95 %: −0.029 bis +0.101), also keinen Gewinn. Das Weglassen eines ganzen Blocks misst das direkter als das Mischen
 
 ### Vorbehalte
 
