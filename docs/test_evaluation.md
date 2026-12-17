@@ -199,7 +199,7 @@ Explorativ nach dem Test, aus `data/processed/balance_prices.parquet`:
 
 - **Seit Juni steigt der mittlere Preis jeden Monat**, im Oktober lag er rund 12 ct/kWh über dem Mittel der Validierung.
 - **Die Bänder lagen deshalb zu tief:** 21 % der Oktoberpreise lagen über P90 (Soll 10 %), nur 7.6 % unter P10. Das Band wurde im Oktober sogar schmaler (24.7 gegenüber 27.2).
-- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau: `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](reflection.md#preise-und-systembilanz-bis-d2-helfen-nicht)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
+- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau: `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](06_reflection.md#3-was-nicht-funktioniert-hat)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
 - **Modelle mit langem Fenster leiden am meisten:** `quantile_lasso` (B2, `expanding`) fällt im Oktober auf 48 % Abdeckung.
 
 ### 7.4 Zwei Kontextmodelle sind besser, wir wechseln trotzdem nicht
