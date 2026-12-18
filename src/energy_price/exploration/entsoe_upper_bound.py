@@ -1,7 +1,7 @@
 """Upper bound of the issue #37 data (issue #64): what would all of it add if it were known at D-1, 11:00?
 
 NOT a model candidate. The load, solar and wind forecasts for D are not confirmed at the issue time
-(docs/data.md, section 7), so this run assumes their availability by allowing every series of the
+(docs/archive/data_eda_detail.md, section 7), so this run assumes their availability by allowing every series of the
 history, for this process only. ``entsoe.HISTORY_RULES`` in the repository stays unchanged. The history
 also holds today's version of each value, not the one of D-1, 11:00.
 

@@ -2,7 +2,7 @@
 
 The model and the feature sets are shared building blocks (``models/shared/linear.py``,
 ``features/design.py``); this file only fixes which variants are compared and which settings were
-chosen. Description and results: README.md in this folder and docs/models/baseline_model.md.
+chosen. Description and results: docs/04_models.md.
 """
 
 from energy_price.models.shared.linear import LinearQuantileModel
@@ -15,7 +15,7 @@ GRID = [
     for fs in ("B1", "B2")
     for a in (0.0, 0.01, 0.1)
 ]
-# Sparse linear model: the only one that also tries 28 days (docs/training_pipeline.md).
+# Sparse linear model: the only one that also tries 28 days (docs/03_evaluation_and_pipeline.md).
 WINDOWS = ("expanding", "rolling_28d", "rolling_56d", "rolling_90d")
 
 # Chosen by the rule fixed before the runs (#51, comment of 2026-11-19): lowest mean daily pinball over all

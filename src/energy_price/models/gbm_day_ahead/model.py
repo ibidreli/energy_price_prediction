@@ -20,7 +20,7 @@ CHOSEN = {
 }
 
 RUN_INFO = {
-    "availability": "day-ahead prices of D-1: auction on D-2, selected by known_at_issue_entsoe (docs/data.md, section 7)",
+    "availability": "day-ahead prices of D-1: auction on D-2, selected by known_at_issue_entsoe (docs/archive/data_eda_detail.md, section 7)",
     "early_stopping": False,
     "random_state": 0,
     "feature_comparison": "B2 features of gbm_quantile plus the day-ahead prices of D-1",

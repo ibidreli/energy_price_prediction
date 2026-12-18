@@ -1,5 +1,7 @@
 # Experiment Tracking with Weights & Biases
 
+> Archiviert. Das Experiment-Tracking mit W&B wurde nicht weiterverfolgt, siehe [Decision Log](../06_decision_log.md), ID 14.
+
 All model experiments are logged to one shared W&B project (`energy-price-prediction`) in the team's entity. W&B now runs under the CoreWeave "Forge" brand; the `wandb` SDK and CLI are unchanged.
 
 The repository contains the setup, never credentials: no API key and no links to the W&B workspace. The team name in `.env.example` is not a secret: access is controlled by team membership in W&B and by the project being **Private**. The GitHub repository is public, so every project in the team must stay Private.
@@ -28,7 +30,7 @@ The repository contains the setup, never credentials: no API key and no links to
 
 ## Logging a run
 
-Pipeline runs log with `TRACK=1`. Steps and their order: [`training_pipeline.md`](training_pipeline.md#4-ablauf-mit-befehlen).
+Pipeline runs log with `TRACK=1`. Steps and their order: [`03_evaluation_and_pipeline.md`](evaluation_pipeline_detail.md#4-ablauf-mit-befehlen).
 
 ```bash
 make select MODEL=gbm_quantile TRACK=1 JOBS=2   # split "select": every candidate, the reference and B2
@@ -104,7 +106,7 @@ for model_name, model in candidates.items():
 
 ## Validation without leakage
 
-The prices are strongly autocorrelated, so a random K-fold split leaks the future into training and gives far too good scores. Use time-ordered splits only (expanding or rolling window), fit scalers and encoders inside each training fold, and respect the publication times in [data.md](data.md). Runs whose `config["cv"]` is missing or says anything other than a time-ordered scheme are not comparable.
+The prices are strongly autocorrelated, so a random K-fold split leaks the future into training and gives far too good scores. Use time-ordered splits only (expanding or rolling window), fit scalers and encoders inside each training fold, and respect the publication times in [02_data_and_eda.md](../02_data_and_eda.md). Runs whose `config["cv"]` is missing or says anything other than a time-ordered scheme are not comparable.
 
 ## Trial runs
 

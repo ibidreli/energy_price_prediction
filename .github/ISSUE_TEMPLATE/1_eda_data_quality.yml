@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Use this issue template for exploratory data analysis (EDA), assessing data quality, analyzing distributions, or investigating anomalies.
-        *Remember:* Check [docs/data.md](file:///Users/lucamanna/Documents/00_Coding/fhnw/11_Praxismodule/energy_price_prediction/docs/data.md) for data availability cutoffs (D-1 11:00).
+        *Remember:* Check [docs/02_data_and_eda.md](file:///Users/lucamanna/Documents/00_Coding/fhnw/11_Praxismodule/energy_price_prediction/docs/02_data_and_eda.md) for data availability cutoffs (D-1 11:00).
   - type: dropdown
     id: dataset
     attributes:

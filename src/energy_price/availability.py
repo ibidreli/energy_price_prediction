@@ -4,7 +4,7 @@ Swissgrid data (balance energy prices and the control area balance) is known up 
 of D-2 at the issue time. Daily availability was confirmed by the user in the project
 conversation on 2026-10-22; this is a project confirmation, not a newly collected publication
 log. Earlier snapshot observations remain in ``data/control_area_balance/snapshots/fetch_log.csv``
-(see docs/data.md). If availability changes, move ``swissgrid_cutoff`` back.
+(see docs/02_data_and_eda.md). If availability changes, move ``swissgrid_cutoff`` back.
 
 Use ``known_at_issue`` to select the history for a delivery day. Do not shift by a fixed lag:
 the allowed distance depends on the target quarter hour (24 h 15 min for D 00:00, 48 h for
@@ -36,7 +36,7 @@ def known_at_issue(frame: pd.DataFrame, day: dt.date, time_column: str = "timest
     """Rows of a Swissgrid table that were published when the forecast for ``day`` is issued.
 
     The values are the latest version Swissgrid published, which for past months are final
-    settlement values; at the issue time only provisional values existed (see docs/data.md).
+    settlement values; at the issue time only provisional values existed (see docs/02_data_and_eda.md).
     """
     stamps = frame[time_column]
     if not isinstance(stamps.dtype, pd.DatetimeTZDtype):

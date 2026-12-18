@@ -61,7 +61,7 @@ An item is considered **Done** and merged into `main` only when:
 5. **Peer Review:**
    - Pull Request reviewed and approved by at least **one other team member**.
 6. **Documentation &amp; Traceability:**
-   - Key findings summarized in the PR or relevant docs (`docs/overview.md` or `docs/data.md`).
+   - Key findings summarized in the PR or relevant docs (`docs/00_domain.md` or `docs/02_data_and_eda.md`).
    - Linked issue is referenced (`Closes #123`) and automatically closed.
    - *Note:* Do not create or update `STATUS.md`.
 

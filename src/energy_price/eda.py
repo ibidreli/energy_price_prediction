@@ -1,7 +1,7 @@
 """Reusable calculations of the exploratory analysis (notebooks/01_exploratory_data_analysis.ipynb).
 
 Everything here describes the data. Nothing builds a model feature: where a calculation could become
-one, the docstring says what is known at the issue time (see availability.py and docs/data.md).
+one, the docstring says what is known at the issue time (see availability.py and docs/02_data_and_eda.md).
 """
 
 from __future__ import annotations

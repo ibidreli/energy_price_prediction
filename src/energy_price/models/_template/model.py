@@ -1,7 +1,7 @@
 """TODO: name of the model (issue #<n>). One sentence on the approach and why it should beat the baseline.
 
-Copy this folder to start a new model (docs/models/README.md). Only this file and README.md
-change. Shared building blocks to reuse:
+Copy this folder to start a new model (docs/04_models.md). Only this file
+changes; document the model in a section of docs/04_models.md. Shared building blocks to reuse:
 
 - ``energy_price.features.design``        feature sets B1 and B2, new feature blocks go there
 - ``energy_price.models.shared.base``     ``PerQuantileModel``: one estimator per quantile,

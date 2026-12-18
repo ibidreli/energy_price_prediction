@@ -25,7 +25,7 @@ list of blocks; a new block is a function ``table -> dict of columns`` registere
 The issue #37 columns only have values where ``known_at_issue_entsoe`` allows them. The prices of
 D-1 are allowed in the history: their auction closed on D-2, before any forecast for D. With the
 backfill from 2026-01-01, B5 therefore covers the same days as B4. The load only enters the history once the live check confirmed it
-(``entsoe.HISTORY_RULES``, docs/data.md, section 7); until then B6 has no complete day before the
+(``entsoe.HISTORY_RULES``, docs/archive/data_eda_detail.md, section 7); until then B6 has no complete day before the
 live period, and ``complete_days`` drops those days. The block ``residual_load`` is registered but
 in no numbered set yet: in test fetches on 2026-11-24 at 13:56 and 16:48 the solar and wind forecast for the
 next day was still missing, so it may not be known at 11:00.
