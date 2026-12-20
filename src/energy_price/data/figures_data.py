@@ -1,4 +1,4 @@
-"""Render the figures of docs/data.md from the processed data.
+"""Render the figures of docs/02_data_and_eda.md from the processed data.
 
 Usage: ``python -m energy_price.data.figures_data --out docs/figures``
 """

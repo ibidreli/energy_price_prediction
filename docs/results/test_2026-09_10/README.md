@@ -1,6 +1,6 @@
 # Rohergebnisse des Testlaufs September/Oktober 2026 (#53)
 
-Unveränderte Kopien aus `reports/compare/` (nicht versioniert) des einen Laufs `make final-test UNLOCK_TEST=1 TRACK=1` vom 13.12.2026, 23:00:48 bis 14.12.2026, 00:16:45 auf dem Freeze-Commit `90dd77a`. Das Protokoll dazu ist [`docs/test_protocol.json`](../../test_protocol.json), die Auswertung und Reflexion steht in [`docs/test_evaluation.md`](../../test_evaluation.md).
+Unveränderte Kopien aus `reports/compare/` (nicht versioniert) des einen Laufs `make final-test UNLOCK_TEST=1 TRACK=1` vom 13.12.2026, 23:00:48 bis 14.12.2026, 00:16:45 auf dem Freeze-Commit `90dd77a`. Das Protokoll dazu ist [`docs/test_protocol.json`](../../test_protocol.json), die Auswertung und Reflexion steht in [`docs/05_test_evaluation.md`](../../05_test_evaluation.md).
 
 | Datei | Inhalt |
 |---|---|

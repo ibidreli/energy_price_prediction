@@ -1,6 +1,8 @@
-# Gradient Boosting mit Day-Ahead-Preisen
+# Gradient Boosting mit Day-Ahead-Preisen im Detail
 
-**Status:** abgeschlossen, Hypothese nicht bestätigt, verworfen (#64); im Test (#53) nur zur Information mitgerechnet, siehe [Entscheid](#5-entscheid) · **Verantwortlich:** Elias Pulver · **Issue:** #64 · **Stand der Zahlen:** 13.12.2026 · **Ablauf:** [`docs/training_pipeline.md`](../../../../docs/training_pipeline.md)
+Ausführliche Doku des Modells aus #64. Die gültige Kurzfassung steht in [`04_models.md`](../04_models.md#gradient-boosting-mit-day-ahead-preisen).
+
+**Status:** abgeschlossen, Hypothese nicht bestätigt, verworfen (#64); im Test (#53) nur zur Information mitgerechnet, siehe [Entscheid](#5-entscheid) · **Verantwortlich:** Elias Pulver · **Issue:** #64 · **Stand der Zahlen:** 13.12.2026 · **Ablauf:** [`03_evaluation_and_pipeline.md`](../03_evaluation_and_pipeline.md)
 
 ## 1. Hypothese
 
@@ -8,14 +10,14 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 ## 2. Herleitung
 
-- **Ausgangspunkt:** Ohne Abruf von aFRR und mFRR gilt der Swissix-Day-Ahead-Preis als Ausgleichspreis ([`overview.md`](../../../../docs/overview.md)). Der Preis von D ist um 11:00 noch nicht bekannt, der von D−1 schon. Er ist einen Tag jünger als alle Swissgrid-Daten
+- **Ausgangspunkt:** Ohne Abruf von aFRR und mFRR gilt der Swissix-Day-Ahead-Preis als Ausgleichspreis ([`00_domain.md`](../00_domain.md)). Der Preis von D ist um 11:00 noch nicht bekannt, der von D−1 schon. Er ist einen Tag jünger als alle Swissgrid-Daten
 - **Erwarteter Vorteil:** B2 kennt nur Kalender und Sonne. Das Preisniveau lernt `gbm_quantile` bisher nur indirekt über das Trainingsfenster
 - **Vorwissen:** In einem Probelauf vom 10.12.2026 auf denselben Validierungstagen war B5 (B4 + Day-Ahead-Preise) schlechter als B2: 3.229 gegenüber 3.202. B4 allein lag bei 3.237. Das deutet darauf hin, dass die Daten bis D−2 aus B4 schaden. Deshalb prüft dieses Modell die Day-Ahead-Preise ohne diese Daten
 
 ## 3. Vorgehen
 
-- **Modell:** `GradientBoostingQuantileModel` wie in [`gbm_quantile`](../gbm_quantile/README.md), je ein Modell für P10, P50 und P90
-- **Features:** `B2_DA` = B2 + Block `day_ahead_prices` ([`data.md`, Abschnitt 7](../../../../docs/data.md#merkmale)): CH-Preis von D−1 zur gleichen Uhrzeit, CH-Tagesmittel von D−1 und dessen Abstand zu DE-LU, FR, IT-Nord und AT. Quelle: Energy-Charts. Das Training beginnt am 02.01. statt am 01.01., weil der Preis von D−1 am ersten Tag fehlt
+- **Modell:** `GradientBoostingQuantileModel` wie in [`gbm_quantile`](../04_models.md#gradient-boosting), je ein Modell für P10, P50 und P90
+- **Features:** `B2_DA` = B2 + Block `day_ahead_prices` ([`data_eda_detail.md`, Abschnitt 7](data_eda_detail.md#merkmale)): CH-Preis von D−1 zur gleichen Uhrzeit, CH-Tagesmittel von D−1 und dessen Abstand zu DE-LU, FR, IT-Nord und AT. Quelle: Energy-Charts. Das Training beginnt am 02.01. statt am 01.01., weil der Preis von D−1 am ersten Tag fehlt
 - **Auswahl:** dieselben vier Konfigurationen und Fenster wie `gbm_quantile`, also 4 × 3 + 4 `window_mean` = 16 Kandidaten. Der Vergleich der beiden Modelle zeigt damit nur den Effekt der Day-Ahead-Preise. Gewählt wird der kleinste mittlere tägliche Pinball-Loss über alle Validierungstage
 - **Neutraining:** täglich
 - **Gewählt:** `window_mean`, Lernrate 0.05, 7 Blätter, mindestens 50 Werte pro Blatt, Rang 1 von 16. Dieselbe Konfiguration wie bei `gbm_quantile`
@@ -43,7 +45,7 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 **Auch alle Daten aus #37 zusammen helfen nicht (Obergrenze)**
 
-> `python -m energy_price.exploration.entsoe_upper_bound`, dieselben Tage und Hyperparameter. Der Lauf nimmt an, dass Last-, Solar- und Windprognose um 11:00 bekannt sind. Das ist nicht belegt ([`data.md`, Abschnitt 7](../../../../docs/data.md#7-last-erzeugung-und-day-ahead-preise-energy-charts-und-entso-e)), er ist deshalb kein Modellkandidat.
+> `python -m energy_price.exploration.entsoe_upper_bound`, dieselben Tage und Hyperparameter. Der Lauf nimmt an, dass Last-, Solar- und Windprognose um 11:00 bekannt sind. Das ist nicht belegt ([`data_eda_detail.md`, Abschnitt 7](data_eda_detail.md#7-last-erzeugung-und-day-ahead-preise-energy-charts-und-entso-e)), er ist deshalb kein Modellkandidat.
 
 | Merkmale | Pinball | Differenz zu B2 [95 %] |
 |---|---|---|
@@ -58,7 +60,7 @@ Die Day-Ahead-Preise von D−1 geben dem Boosting das aktuelle Preisniveau, das 
 
 **Vorschlag: nicht übernehmen**, weil `gbm_quantile` mit weniger Daten mindestens gleich gut ist. Den Entscheid trifft das Team in #64. Solange der Ordner besteht, rechnen `make compare` und `make final-test` das Modell mit.
 
-**Test (#53), nur zur Information:** Im einmaligen Testlauf lief das Modell als „verworfen in #64“ mit. Pinball 2.842, Rang 2 von 10 Prognosen, gegenüber der Referenz −0.194 (95 %: −0.363 bis −0.039), gegenüber B2 −0.081 (−0.199 bis +0.030). Im Oktober, als das Preisniveau stark stieg, war es mit 3.006 deutlich besser als `gbm_quantile` (3.391). Das ändert den Entscheid nicht, weil er vor dem Test fiel und eine Auswahl auf dem Test dessen Zahl verzerren würde. Die Vermutung, dass Day-Ahead-Preise bei einem Preistrend helfen, steht in der [Testevaluierung](../../../../docs/test_evaluation.md#73-im-oktober-stieg-das-preisniveau) und braucht neue Daten.
+**Test (#53), nur zur Information:** Im einmaligen Testlauf lief das Modell als „verworfen in #64“ mit. Pinball 2.842, Rang 2 von 10 Prognosen, gegenüber der Referenz −0.194 (95 %: −0.363 bis −0.039), gegenüber B2 −0.081 (−0.199 bis +0.030). Im Oktober, als das Preisniveau stark stieg, war es mit 3.006 deutlich besser als `gbm_quantile` (3.391). Das ändert den Entscheid nicht, weil er vor dem Test fiel und eine Auswahl auf dem Test dessen Zahl verzerren würde. Die Vermutung, dass Day-Ahead-Preise bei einem Preistrend helfen, steht in der [Testevaluierung](../05_test_evaluation.md#73-im-oktober-stieg-das-preisniveau) und braucht neue Daten.
 
 ## 6. Belege
 

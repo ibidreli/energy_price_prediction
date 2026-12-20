@@ -1,6 +1,6 @@
 # Testevaluierung September und Oktober 2026
 
-> Issue #53, Stand 14.12.2026. Ein einziger Lauf `make final-test UNLOCK_TEST=1 TRACK=1` am 13.12.2026 von 23:00 bis 00:17 auf dem Freeze-Commit `90dd77a`. Protokoll: [`test_protocol.json`](test_protocol.json), unveränderte Rohergebnisse: [`results/test_2026-09_10/`](results/test_2026-09_10/README.md). Alle Werte in ct/kWh, tiefer ist besser. Pinball = Mittel der täglichen Pinball-Loss über P10, P50 und P90 ([`evaluation.md`](evaluation.md)). Intervalle: 95 %, Block-Bootstrap über Tage (7-Tage-Blöcke, 5000 Wiederholungen); eine Differenz unter 0 heisst, das Modell ist besser.
+Ein einziger Lauf `make final-test UNLOCK_TEST=1 TRACK=1` am 13.12.2026 von 23:00 bis 00:17 auf dem Freeze-Commit `90dd77a`. Das Protokoll steht in [`test_protocol.json`](test_protocol.json), die unveränderten Rohergebnisse in [`results/test_2026-09_10/`](results/test_2026-09_10/README.md). Alle Werte in ct/kWh, tiefer ist besser. Pinball ist das Mittel der täglichen Pinball-Loss über P10, P50 und P90 ([`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md)). Die Intervalle sind 95 %-Intervalle aus einem Block-Bootstrap über Tage (7-Tage-Blöcke, 5000 Wiederholungen). Eine Differenz unter 0 heisst, das Modell ist besser.
 
 ## Kurzfassung
 
@@ -17,13 +17,13 @@
 |---|---|
 | Testperiode | 01.09. bis 31.10.2026, 61 Liefertage, 5'860 Viertelstunden (25.10. mit 100 wegen der Zeitumstellung) |
 | Prognose | P10, P50 und P90 des Ausgleichsenergiepreises je Viertelstunde, ausgegeben an D−1 um 11:00 |
-| Training | tägliches Walk-forward, je Liefertag neu trainiert mit Daten bis Ende D−2 ([Trainingspipeline](training_pipeline.md#2-wie-ein-ursprung-funktioniert)) |
+| Training | tägliches Walk-forward, je Liefertag neu trainiert mit Daten bis Ende D−2 ([Trainingspipeline](03_evaluation_and_pipeline.md#3-tägliches-walk-forward)) |
 | Modelle | alle `CHOSEN` aus `model.py` (11 Varianten) und die Referenz, also 12 Prognosen auf denselben Viertelstunden |
 | Primärmodell | `calibrated_bands/calibrated_gbm_quantile`, nur seine Zahl gilt als Schätzung für das gelieferte Modell |
 | Kontext | alle übrigen; `gbm_day_ahead` ist in #64 verworfen und läuft nur zur Information |
 | Kennzahlen | vor dem Lauf im Code festgelegt: Pinball, MAE P50, Abdeckung, Bandbreite, Differenz zu Referenz und B2 mit Intervall, je Monat und nach Uhrzeit, Tagtyp und Richtung |
 
-Zwei Varianten sind identische Prognosen unter anderem Namen: `calibrated_bands/raw_B2` = `baseline_B2` und `calibrated_bands/raw_gbm_quantile` = `gbm_quantile`. Die Hülle `calibrated_bands` rechnet ihre Basis ohne Kalibrierung mit. Es gibt also 10 verschiedene Prognosen.
+Zwei Varianten sind identische Prognosen unter anderem Namen, nämlich `calibrated_bands/raw_B2` = `baseline_B2` und `calibrated_bands/raw_gbm_quantile` = `gbm_quantile`. Die Hülle `calibrated_bands` rechnet ihre Basis ohne Kalibrierung mit. Es gibt also 10 verschiedene Prognosen.
 
 ```mermaid
 flowchart LR
@@ -46,13 +46,13 @@ flowchart LR
 | Genau ein Lauf | kein Absturz, kein Neustart, kein `test_protocol_attempt_1.json`. Ein zweiter Lauf bricht ab, solange `docs/test_protocol.json` existiert (Code, nicht erneut ausgeführt) | erfüllt |
 | Nachvollziehbar | 12 W&B-Runs in `fhnw-cds1/energy-price-prediction`, Log `results/test_2026-09_10/run.log` | erfüllt |
 
-**Hinweis zu `git_dirty: true`** in `test_run_info.json`: Das Protokoll wird absichtlich vor den Scores geschrieben. Während des Laufs lag es deshalb als neue, noch nicht committete Datei im Repo. Code und Daten entsprachen dem Freeze-Commit; das Protokoll wurde danach unverändert committet (`845e3bd`).
+**Hinweis zu `git_dirty: true`** in `test_run_info.json`. Das Protokoll wird absichtlich vor den Scores geschrieben. Während des Laufs lag es deshalb als neue, noch nicht committete Datei im Repo. Code und Daten entsprachen dem Freeze-Commit; das Protokoll wurde danach unverändert committet (`845e3bd`).
 
 **Rechenzeit:** 76 Minuten Wanduhrzeit, 1'220 Fits, im Mittel 40.7 s je Fit (`test_runtime.csv`).
 
 ## 3. Das finale Modell und wie gut es ist
 
-`calibrated_gbm_quantile` ist ein Gradient Boosting mit Quantil-Loss auf Kalender und Sonnenprognose (B2), gemittelt über drei Trainingsfenster (`window_mean`). Darüber liegt eine Kalibrierung: Sie verschiebt P10 und P90 um die Fehler der letzten 56 Tage bis D−2 und lässt P50 unverändert ([Steckbrief](../src/energy_price/models/calibrated_bands/README.md)).
+`calibrated_gbm_quantile` ist ein Gradient Boosting mit Quantil-Loss auf Kalender und Sonnenprognose (B2), gemittelt über drei Trainingsfenster (`window_mean`). Darüber liegt eine Kalibrierung. Sie verschiebt P10 und P90 um die Fehler der letzten 56 Tage bis D−2 und lässt P50 unverändert ([Abschnitt in `04_models.md`](04_models.md#kalibrierte-bänder)).
 
 **Kennzahlen**
 
@@ -62,7 +62,7 @@ flowchart LR
 | September | 2.654 | 1.922 | 4.498 | 1.542 | 8.996 | 84.0 % | 7.5 % | 8.5 % | 27.2 |
 | Oktober | 3.163 | 2.243 | 5.258 | 2.005 | 10.515 | 71.4 % | 7.6 % | 21.0 % | 24.7 |
 
-Soll: je 10 % unter P10 und über P90, 80 % dazwischen. „unter P10“ und „über P90“ sind explorativ nach dem Test aus `test_forecasts.parquet` gerechnet, alle übrigen Werte stammen aus den vorab festgelegten Dateien.
+Das Soll sind je 10 % unter P10 und über P90 und 80 % dazwischen. „unter P10“ und „über P90“ sind explorativ nach dem Test aus `test_forecasts.parquet` gerechnet, alle übrigen Werte stammen aus den vorab festgelegten Dateien.
 
 **Vergleich mit den Massstäben**
 
@@ -81,7 +81,7 @@ Die Monatsintervalle sind explorativ aus `test_daily_pinball.csv` mit derselben 
 
 - **Das Modell schlägt die Referenz** in beiden Monaten gesichert, im Oktober deutlicher.
 - **Es ist nicht besser als B2.** Beide Modelle liegen innerhalb von 0.01 ct/kWh, an etwa der Hälfte der Tage gewinnt das eine, an der anderen Hälfte das andere.
-- **Bei den Bändern ist es die beste der zwölf Prognosen:** P10 2.085 und P90 1.777 sind die kleinsten Werte. Beim Median liegt es zurück: P50 4.884 gegenüber 4.707 bei B2 und 4.513 bei `quantile_lasso_d2`.
+- **Bei den Bändern ist es die beste der zwölf Prognosen:** P10 2.085 und P90 1.777 sind die kleinsten Werte. Beim Median liegt es zurück (P50 4.884 gegenüber 4.707 bei B2 und 4.513 bei `quantile_lasso_d2`).
 - **Die Hypothese der Kalibrierung** (Abdeckung 78 bis 82 %, Pinball höchstens 1 % schlechter als die Basis) ist zur Hälfte erfüllt. Die Abdeckung liegt mit 77.6 % knapp darunter, der Pinball ist 4.5 % besser als die Basis statt schlechter.
 
 ## 4. Alle zwölf Modelle
@@ -124,7 +124,7 @@ Sortiert nach Pinball, gleicher Rang bei identischen Prognosen. Δ = mittlere t�
 
 ## 5. Validierung gegen Test
 
-Validierung: `make compare` auf 152 Tagen April bis August ([Trainingspipeline, Abschnitt 7](training_pipeline.md#7-ergebnisse-auf-den-validierungsblöcken)), `gbm_day_ahead` aus `select` (#64). Der Test ist insgesamt leichter: Die Preise schwankten weniger (Standardabweichung 12 bis 13 ct/kWh gegenüber 15 bis 19 im Sommer). Darum vergleichen wir den Skill zur Referenz derselben Periode, nicht den absoluten Pinball.
+Die Validierung stammt aus `make compare` auf 152 Tagen April bis August ([Trainingspipeline, Abschnitt 7](archive/evaluation_pipeline_detail.md#7-ergebnisse-auf-den-validierungsblöcken)), `gbm_day_ahead` aus `select` (#64). Der Test ist insgesamt leichter, weil die Preise weniger schwankten (Standardabweichung 12 bis 13 ct/kWh gegenüber 15 bis 19 im Sommer). Darum vergleichen wir den Skill zur Referenz derselben Periode, nicht den absoluten Pinball.
 
 | Modell | Pinball Validierung | Rang | Skill Validierung | Pinball Test | Rang | Skill Test |
 |---|---|---|---|---|---|---|
@@ -141,7 +141,7 @@ Validierung: `make compare` auf 152 Tagen April bis August ([Trainingspipeline, 
 
 - **Der Skill des Primärmodells hat gehalten:** 3.4 % auf der Validierung, 4.1 % auf dem Test.
 - **Die Rangfolge hat nicht gehalten:** Die Rangkorrelation zwischen Validierung und Test ist nur 0.33 (Spearman, explorativ). Auf der Validierung lagen die Modelle eng beieinander (3.190 bis 3.309), dort war die Auswahl also fast Zufall.
-- **Der Vorsprung auf B2 ist geschrumpft**, von −0.058 (gesichert) auf −0.010 (nicht gesichert). Das passt zur erwarteten Optimismus-Verzerrung: Das Primärmodell war das beste von vielen Settings auf denselben Validierungstagen ([Einschränkungen](training_pipeline.md#8-einschränkungen)).
+- **Der Vorsprung auf B2 ist geschrumpft**, von −0.058 (gesichert) auf −0.010 (nicht gesichert). Das passt zur erwarteten Optimismus-Verzerrung, denn das Primärmodell war das beste von vielen Settings auf denselben Validierungstagen ([Einschränkungen](archive/evaluation_pipeline_detail.md#8-einschränkungen)).
 
 ## 6. Wo das Modell gewinnt und verliert
 
@@ -174,7 +174,7 @@ Vorab festgelegte Aufschlüsselungen aus `test_breakdowns.csv`.
 Zum Teil.
 
 - **Gehalten hat die Aussage gegenüber der Referenz.** Der Skill liegt mit 4.1 % sogar leicht über dem Wert der Validierung, und die Intervalle schliessen die Null in beiden Monaten aus.
-- **Nicht gehalten hat der Vorsprung auf B2.** Für den Use Case heisst das: Das gelieferte Modell ist gesichert besser als die einfache Prognose ohne Modell, aber nicht gesichert besser als eine lineare Quantilregression mit Kalender und Sonne.
+- **Nicht gehalten hat der Vorsprung auf B2.** Für den Use Case heisst das, dass das gelieferte Modell gesichert besser ist als die einfache Prognose ohne Modell, aber nicht gesichert besser als eine lineare Quantilregression mit Kalender und Sonne.
 
 ### 7.2 Die Kalibrierung trägt das Ergebnis
 
@@ -199,7 +199,7 @@ Explorativ nach dem Test, aus `data/processed/balance_prices.parquet`:
 
 - **Seit Juni steigt der mittlere Preis jeden Monat**, im Oktober lag er rund 12 ct/kWh über dem Mittel der Validierung.
 - **Die Bänder lagen deshalb zu tief:** 21 % der Oktoberpreise lagen über P90 (Soll 10 %), nur 7.6 % unter P10. Das Band wurde im Oktober sogar schmaler (24.7 gegenüber 27.2).
-- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau: `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](06_reflection.md#3-was-nicht-funktioniert-hat)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
+- **Vermutung, nicht geprüft:** Gewonnen haben im Oktober die beiden Modelle mit Information über das aktuelle Preisniveau, nämlich `quantile_lasso_d2` mit B3 (Preisniveau bis D−2) und `gbm_day_ahead` mit den Day-Ahead-Preisen von D−1, beide 3.00 gegenüber 3.16. Auf der Validierung halfen diese Merkmale nicht ([Reflexion](07_reflection.md#3-was-nicht-funktioniert-hat)), weil das Niveau dort kaum einen Trend hatte. Bei einem Trend tragen sie offenbar Information. Diese Erklärung ist nach dem Test entstanden und kann nur auf neuen Daten bestätigt werden.
 - **Modelle mit langem Fenster leiden am meisten:** `quantile_lasso` (B2, `expanding`) fällt im Oktober auf 48 % Abdeckung.
 
 ### 7.4 Zwei Kontextmodelle sind besser, wir wechseln trotzdem nicht
@@ -229,15 +229,15 @@ Ein Wechsel zu einem Modell mit Preisniveau ist ein neuer Kandidat. Er braucht e
 ## 8. Einschränkungen
 
 - **Kurz:** 61 Tage in einem Herbst. Lago et al. empfehlen mindestens ein Jahr (Abschn. 5.1). Die Intervalle sind breit, und andere Jahreszeiten sind nicht abgedeckt.
-- **Testperiode mit Vorbehalt:** Die EDA hat TSI und Wetter aus September und Oktober betrachtet (H2, H3), nie Preise oder Prognosen ([`evaluation.md`](evaluation.md)).
-- **Finale statt provisorische Preise:** Um 11:00 wären für vergangene Tage nur provisorische Preise bekannt gewesen. Gemessen wichen im September 10 von 2'880 und im Oktober 8 von 2'980 Werten ab, höchstens um 1.5 ct/kWh ([`data.md`](data.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)). Der Effekt auf Kalibrierung, Referenz und B3 ist damit wohl klein, aber nicht gemessen.
-- **Lernen auf dem Test bis D−2:** Kalibrierung, Referenz und Trainingsfenster nutzen Testpreise bis D−2. Das ist kein Leakage, sondern genau der Betrieb: Diese Preise sind um 11:00 an D−1 publiziert.
+- **Testperiode mit Vorbehalt:** Die EDA hat TSI und Wetter aus September und Oktober betrachtet (H2, H3), nie Preise oder Prognosen ([`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md)).
+- **Finale statt provisorische Preise:** Um 11:00 wären für vergangene Tage nur provisorische Preise bekannt gewesen. Gemessen wichen im September 10 von 2'880 und im Oktober 8 von 2'980 Werten ab, höchstens um 1.5 ct/kWh ([Datendoku im Archiv](archive/data_eda_detail.md#bekanntes-restrisiko-swissgrid-überschreibt-werte)). Der Effekt auf Kalibrierung, Referenz und B3 ist damit wohl klein, aber nicht gemessen.
+- **Lernen auf dem Test bis D−2:** Kalibrierung, Referenz und Trainingsfenster nutzen Testpreise bis D−2. Das ist kein Leakage, sondern genau der Betrieb, denn diese Preise sind um 11:00 an D−1 publiziert.
 - **Bestätigend sind nur zwei Vergleiche:** Primärmodell gegen Referenz und gegen B2. Alle anderen Differenzen und alle als explorativ markierten Zahlen sind beschreibend.
-- **Rückblick, kein Betrieb:** Die Prognosen sind rückwirkend gerechnet, mit Wetterläufen aus dem Archiv ([`data.md`](data.md)).
+- **Rückblick, kein Betrieb:** Die Prognosen sind rückwirkend gerechnet, mit Wetterläufen aus dem Archiv ([`02_data_and_eda.md`](02_data_and_eda.md)).
 
 ## 9. Entscheid und nächste Schritte
 
-- **Das finale Modell bleibt `calibrated_gbm_quantile`.** Die Zahl für den Bericht ist sein Testergebnis: Pinball 2.913, 4.1 % besser als die Referenz (95 %: −0.178 bis −0.045), gleich gut wie B2, Abdeckung 77.6 %.
+- **Das finale Modell bleibt `calibrated_gbm_quantile`.** Die Zahl für den Bericht ist sein Testergebnis mit Pinball 2.913, 4.1 % besser als die Referenz (95 %: −0.178 bis −0.045), gleich gut wie B2 und mit einer Abdeckung von 77.6 %.
 - **Nichts wird auf dem Test nachjustiert:** kein neues `CHOSEN`, keine neue Kalibrierung, kein zweiter Lauf.
 - **Vorschlag für die Zeit nach #53 (Team entscheidet):** Merkmale zum aktuellen Preisniveau (B3, Day-Ahead-Preise) als neuen Kandidaten auf April bis Oktober auswählen und auf einer neuen, gesperrten Periode ab November 2026 testen. Erst dann wäre ein Wechsel begründet.
 
@@ -249,7 +249,7 @@ Ein Wechsel zu einem Modell mit Preisniveau ist ein neuer Kandidat. Er braucht e
 | Rohergebnisse, Prognosen, Log | [`docs/results/test_2026-09_10/`](results/test_2026-09_10/README.md) |
 | Grafiken | `docs/figures/test/test_pinball_by_hour.png`, `test_coverage_by_month.png` |
 | W&B | [Primärmodell](https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/ifi1tm0r), [Referenz](https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/xmrt3kny), [B2](https://wandb.ai/fhnw-cds1/energy-price-prediction/runs/wc1wd3ss), alle in `test_wandb_urls.json` |
-| Code | `final_test` und `preflight` in `src/energy_price/evaluation/experiment.py`, Regeln in der [Trainingspipeline](training_pipeline.md#der-eine-testlauf-53-vor-dem-lauf-festgelegt) |
+| Code | `final_test` und `preflight` in `src/energy_price/evaluation/experiment.py`, Regeln in der [Trainingspipeline](archive/evaluation_pipeline_detail.md#der-eine-testlauf-53-vor-dem-lauf-festgelegt) |
 
 Die explorativen Zahlen lassen sich aus den versionierten Dateien nachrechnen:
 
@@ -275,7 +275,7 @@ print((p["aep_ct_kwh"] > p["q90"]).groupby(p["delivery_day"].dt.month).mean())  
 | Primärmodell vor dem Test festgelegt, kein Wechsel | Eine Auswahl nach dem Test führt zu „overfitting the test dataset“, die Zahl des gewählten Modells wäre zu optimistisch | Lago et al. 5.7; Entscheid Luca 13.12.2026 |
 | Test einmal, am Schluss, gesperrt | Der Test „does never overlap with the training or validation datasets“ und „is always selected as the last segment of the full dataset“ | Lago et al. 5.10 |
 | Alle Modelle berichtet, auch die schwachen | Nur so ist sichtbar, wo das Primärmodell steht und ob ein anderes Modell besser war; verworfene Ansätze bleiben sichtbar | Projektregel |
-| Tägliche Differenz mit Block-Bootstrap | Lago et al. vergleichen Modelle über die tägliche Loss-Differenz (DM-Test). Wir nutzen dieselbe Differenz mit einem Block-Bootstrap über Tage, weil aufeinanderfolgende Tage abhängig sind | Lago et al. 5.5; [`evaluation.md`](evaluation.md) |
+| Tägliche Differenz mit Block-Bootstrap | Lago et al. vergleichen Modelle über die tägliche Loss-Differenz (DM-Test). Wir nutzen dieselbe Differenz mit einem Block-Bootstrap über Tage, weil aufeinanderfolgende Tage abhängig sind | Lago et al. 5.5; [`03_evaluation_and_pipeline.md`](03_evaluation_and_pipeline.md) |
 | Bestätigend gegen explorativ getrennt | Nur die vorab im Code festgelegten Vergleiche des Primärmodells sind ein Test; alles, was nach dem Blick auf die Ergebnisse entstand, ist als explorativ markiert | Entscheid Luca 13.12.2026 |
 | Skill statt absolutem Pinball zwischen den Perioden | Validierung und Test sind verschieden schwer (andere Preisstreuung). Der Skill misst gegen die Referenz derselben Periode | eigene Begründung |
 

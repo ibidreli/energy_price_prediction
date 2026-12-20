@@ -22,7 +22,7 @@ DATASET := $(OUT_DIR)/balance_prices.parquet
 RAW_STAMP := $(OUT_DIR)/.raw_checksums
 SOURCES   := $(shell find src -name '*.py' 2>/dev/null)
 
-# Additional sources (see docs/data.md)
+# Additional sources (see docs/02_data_and_eda.md)
 CAB_DIR      := data/control_area_balance/snapshots
 WEATHER_DIR  := data/weather/ecmwf_ifs
 WEATHER_FROM := 2026-01-01
@@ -103,7 +103,7 @@ fetch-entsoe-api: $(ENV_READY) ## Fetch the same data once from the ENTSO-E API 
 fetch-entsoe-api-history: $(ENV_READY) ## Download the ENTSO-E API history from ENTSOE_FROM (needs ENTSOE_API_TOKEN)
 	$(PY) -m energy_price.data.fetch_entsoe --out $(ENTSOE_DIR)/entsoe_api/backfill --history-from $(ENTSOE_FROM)
 
-entsoe-availability: $(ENV_READY) ## Evaluate the fetch logs of both sources against the availability criterion (docs/data.md, section 7)
+entsoe-availability: $(ENV_READY) ## Evaluate the fetch logs of both sources against the availability criterion (docs/02_data_and_eda.md, section 7)
 	$(PY) -m energy_price.data.entsoe --log $(wildcard $(ENTSOE_DIR)/*/snapshots/fetch_log.csv) --out $(ENTSOE_DIR)/availability.csv
 
 $(REGISTER):
@@ -156,7 +156,7 @@ $(CAB_DATA): $(CAB_STAMP) $(SOURCES) | $(ENV_READY)
 $(WEATHER_DATA): $(WEATHER_STAMP) $(SOURCES) | $(ENV_READY)
 	$(PY) -m energy_price.data.build_sources weather --src $(WEATHER_DIR) --out $@
 
-figures: data $(REGISTER) ## Render the figures of docs/data.md
+figures: data $(REGISTER) ## Render the figures of docs/02_data_and_eda.md
 	$(PY) -m energy_price.data.figures_data --out docs/figures
 
 figures-reservoirs: $(RESERVOIR_DATA) ## Render only the reservoir figures
@@ -206,10 +206,10 @@ test: $(ENV_READY) ## Run unit tests
 test-all: $(ENV_READY) ## Run unit tests and checks against the real data
 	$(PY) -m pytest
 
-tracking-check: $(ENV_READY) ## Check the W&B login and team entity (network, see docs/experiment_tracking.md)
+tracking-check: $(ENV_READY) ## Check the W&B login and team entity (network, see docs/archive/experiment_tracking.md)
 	$(PY) -m energy_price.evaluation.tracking
 
-# Walk-forward backtest (docs/training_pipeline.md). MODEL is a folder in src/energy_price/models/.
+# Walk-forward backtest (docs/03_evaluation_and_pipeline.md). MODEL is a folder in src/energy_price/models/.
 # JOBS parallel folds (-1: all cores), TRACK=1 logs to W&B, REFIT=k refits every k days (default: model).
 MODEL ?= baseline_model
 JOBS  ?= -1
@@ -232,7 +232,7 @@ explain: data ## Importance per quantile and radiation PDP of the final model on
 # The bandit check (#21, tested and rejected) splits the validation period itself: fit-spans on April
 # and May, evaluate-spans on June to August. It never uses test days.
 STEP  ?= evaluate-spans
-bandit-exploration: data ## Rejected bandit check (#21), STEP fit-spans or evaluate-spans (docs/exploration/bandit/README.md)
+bandit-exploration: data ## Rejected bandit check (#21), STEP fit-spans or evaluate-spans (docs/04_models.md)
 	$(PY) -m energy_price.exploration.bandit.run $(STEP) --jobs $(JOBS)
 
 clean-data: ## Delete the processed data (raw data stays untouched)

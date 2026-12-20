@@ -1,6 +1,6 @@
 """Start Weights & Biases runs in the team project with the shared conventions.
 
-Setup once per person (details in docs/experiment_tracking.md):
+Setup once per person (details in docs/archive/experiment_tracking.md):
 
 1. ``wandb login``: stores the personal API key in ~/.netrc, outside the repository.
 2. Copy ``.env.example`` to ``.env`` (ignored by git) and fill in ``WANDB_ENTITY``.
@@ -43,7 +43,7 @@ PROJECT = "energy-price-prediction"
 ENV_KEYS = ("WANDB_ENTITY", "WANDB_PROJECT", "WANDB_MODE")
 # One stamp per data source, written by `make data`; new sources are picked up automatically.
 DATA_STAMP_GLOB = ".*_checksums"
-# Branch naming from docs/project_management.md is <type>/<issue-id>-<description>. Branches in use
+# Branch naming from docs/archive/project_management.md is <type>/<issue-id>-<description>. Branches in use
 # also look like feature/4-..., <user>/exp-15-... or <user>/feat/12-..., so match anywhere after a "/".
 # At most three digits, so a year as in eda/2026-analysis is not read as an issue.
 ISSUE_PATTERN = re.compile(r"(?:^|/)(feat|feature|exp|eda|fix|docs)[/-](\d{1,3})(?:-|$)")
@@ -74,7 +74,7 @@ def resolve_entity(environ: Mapping[str, str]) -> str | None:
     if entity is None and environ.get("WANDB_MODE", "online") != "disabled":
         raise TrackingConfigError(
             "WANDB_ENTITY is not set, so the run would land in your personal account. "
-            "Copy .env.example to .env (docs/experiment_tracking.md)."
+            "Copy .env.example to .env (docs/archive/experiment_tracking.md)."
         )
     return entity
 
@@ -147,7 +147,7 @@ def start_run(
         raise ValueError(f"job_type {job_type!r} is not one of {JOB_TYPES}")
     if reserved := RESERVED_INIT_ARGS & init_kwargs.keys():
         raise TypeError(
-            f"start_run sets {sorted(reserved)} itself, see docs/experiment_tracking.md"
+            f"start_run sets {sorted(reserved)} itself, see docs/archive/experiment_tracking.md"
         )
     if overlap := PROVENANCE_KEYS & (config or {}).keys():
         raise ValueError(

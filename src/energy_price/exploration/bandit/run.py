@@ -3,7 +3,7 @@
 Status: tested and rejected (issue #21). The Thompson bandit reached a pinball loss of 3.207 against
 3.163 of ``gbm_quantile`` (June to August, old pipeline) and chose its arms almost at random. The code
 stays runnable so that the finding can be reproduced; it is not a model candidate and not part of
-``experiment select``/``compare``, see docs/exploration/bandit/README.md.
+``experiment select``/``compare``, see docs/04_models.md.
 
 The check has its own split inside the validation period (``DESIGN.validation``), never the test
 period. ``fit-spans`` sees only April and May and picks the settings per strategy. ``evaluate-spans``

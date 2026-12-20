@@ -10,7 +10,7 @@ def frame(y, q10, q50, q90, day="2026-07-01"):
 
 
 def test_pinball_matches_the_worked_example():
-    # Sunny noon, actual price -30 ct/kWh: P10 = -21, P50 = 7, P90 = 24 (docs/models/baseline_model.md)
+    # Sunny noon, actual price -30 ct/kWh: P10 = -21, P50 = 7, P90 = 24 (docs/04_models.md)
     assert pinball([-30], [-21], 0.1)[0] == pytest.approx(8.1)
     assert pinball([-30], [7], 0.5)[0] == pytest.approx(18.5)
     assert pinball([-30], [24], 0.9)[0] == pytest.approx(5.4)

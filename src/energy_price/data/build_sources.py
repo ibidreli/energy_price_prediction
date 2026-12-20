@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None) -> None:
         table = load_entsoe(args.src)
         write_parquet(table, args.out)
         print(f"wrote {args.out}: {table['snapshot'].nunique()} snapshots, {len(table)} rows"
-              + ("" if len(table) else " (no ENTSO-E snapshots yet, docs/data.md, section 7)"))
+              + ("" if len(table) else " (no ENTSO-E snapshots yet, docs/archive/data_eda_detail.md, section 7)"))
     else:
         table = load_weather(args.src)
         write_parquet(table, args.out)

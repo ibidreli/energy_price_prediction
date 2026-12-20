@@ -9,7 +9,7 @@ issue #27 asks for, on the same quarter hours for all models and on the days of 
 - the share of fits in which a feature keeps a coefficient, per quantile. This describes what the
   model uses, not what causes the price,
 - B2 trained only from the first day with B3 and B4 features. B3 and B4 have fewer training rows than
-  B2 (minimum history, docs/data.md), so a difference to B2 also measures the data. This variant
+  B2 (minimum history, docs/02_data_and_eda.md), so a difference to B2 also measures the data. This variant
   separates the two. It is only reported and never selected.
 
 Nothing is selected here. ``--candidates best`` (default) analyses the select candidate with the lowest
